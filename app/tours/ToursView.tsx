@@ -16,14 +16,19 @@ export type TourWithGallery = Tour & {
   galleryImages: TourImage[];
 };
 
-export default function ToursView() {
-  const [tours, setTours] = useState<TourWithGallery[]>([]);
+type ToursViewProps = {
+  initialTours?: TourWithGallery[];
+};
+
+export default function ToursView({ initialTours }: ToursViewProps) {
+  const [tours, setTours] = useState<TourWithGallery[]>(initialTours ?? []);
   const [selectedTour, setSelectedTour] = useState<TourWithGallery | null>(
     null
   );
-  const [isLoading, setIsLoading] = useState(true);
+  const [isLoading, setIsLoading] = useState(!initialTours);
 
   useEffect(() => {
+    if (initialTours) return;
     const fetchTours = async () => {
       try {
         setIsLoading(true);
@@ -38,7 +43,7 @@ export default function ToursView() {
       }
     };
     fetchTours();
-  }, []);
+  }, [initialTours]);
 
   return (
     <AnimatePresence>
@@ -101,7 +106,6 @@ export default function ToursView() {
               <Paragraph>{selectedTour.longDescription}</Paragraph>
               <Button
                 as="a"
-                // Pass the name of the tour and the image to use
                 href={`/contact?tour=${encodeURIComponent(
                   selectedTour.title
                 )}&image=${encodeURIComponent(

@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Image from "next/image";
 import styles from "./HeroSection.module.scss";
 import Heading from "@/components/atoms/Title";
 import Button from "@/components/atoms/Button";
@@ -21,6 +22,7 @@ const HeroSection = () => {
           loop
           muted
           playsInline
+          preload="none"
           webkit-playsinline="true"
           poster="/placeholder.jpg"
           className={styles.backgroundVideo}
@@ -32,9 +34,12 @@ const HeroSection = () => {
 
       <div className={styles.content}>
         <div className={styles.logoContainer}>
-          <img
+          <Image
             src="/geowonder-text-only.png"
             alt="GeoWonder Logo"
+            width={199}
+            height={26}
+            priority={true}
             className={styles.logo}
           />
         </div>

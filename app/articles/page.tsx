@@ -10,6 +10,9 @@ export const metadata: Metadata = {
   title: "Blog",
   description:
     "Articles and guides about traveling in Georgia, from local culture to hidden gems.",
+  alternates: {
+    canonical: "https://www.geowonder.tours/articles",
+  },
 };
 export const revalidate = 300; // refresh every 5 minutes instead of an hour
 

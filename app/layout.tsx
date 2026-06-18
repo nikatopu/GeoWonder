@@ -2,8 +2,34 @@ import type { Metadata } from "next";
 import Header from "@/components/organisms/Header";
 import Footer from "@/components/organisms/Footer";
 import "./global.scss";
-import { AppProvider } from "@/lib/AppContext"; // Import the provider
+import { AppProvider } from "@/lib/AppContext";
 import { AnimatePresence } from "framer-motion";
+
+const organizationSchema = {
+  "@context": "https://schema.org",
+  "@type": ["TravelAgency", "LocalBusiness"],
+  name: "GeoWonder",
+  url: "https://www.geowonder.tours",
+  logo: "https://www.geowonder.tours/geowonder-round.png",
+  image: "https://www.geowonder.tours/geowonder-full.jpeg",
+  description:
+    "Discover the beauty of Georgia with GeoWonder. We offer unique tours, breathtaking landscapes, and authentic cultural experiences.",
+  address: {
+    "@type": "PostalAddress",
+    addressCountry: "GE",
+    addressLocality: "Tbilisi",
+  },
+  contactPoint: {
+    "@type": "ContactPoint",
+    contactType: "customer service",
+    availableLanguage: ["English", "Georgian"],
+  },
+  sameAs: [
+    "https://www.instagram.com/geowonder",
+    "https://www.facebook.com/geowonder",
+  ],
+  areaServed: "Georgia",
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.geowonder.tours"),
@@ -36,11 +62,16 @@ export const metadata: Metadata = {
       "max-snippet": -1,
     },
   },
-
   icons: {
     icon: "/geowonder-full.jpeg",
   },
-
+  alternates: {
+    canonical: "https://www.geowonder.tours",
+    languages: {
+      en: "https://www.geowonder.tours",
+      ka: "https://www.geowonder.tours/ka",
+    },
+  },
   openGraph: {
     title: "GeoWonder - Unforgettable Tours in Georgia",
     description:
@@ -49,24 +80,22 @@ export const metadata: Metadata = {
     siteName: "GeoWonder",
     images: [
       {
-        url: "/geo-wonder.jpg",
-        width: 1024,
-        height: 1024,
+        url: "/geowonder-full.jpeg",
+        width: 1200,
+        height: 630,
         alt: "A stunning collage of Georgian landscapes and culture.",
       },
     ],
     locale: "en_US",
     type: "website",
   },
-
   twitter: {
     card: "summary_large_image",
     title: "GeoWonder - Unforgettable Tours in Georgia",
     description:
       "Discover the beauty of Georgia with our unique tours, breathtaking landscapes, and authentic cultural experiences.",
-    images: ["/geo-wonder.jpg"],
+    images: ["/geowonder-full.jpeg"],
   },
-
   themeColor: "#6B7D47",
 };
 
@@ -78,10 +107,12 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
+        />
         <AppProvider>
           <AnimatePresence mode="wait">
-            {" "}
-            {/* Wrap everything inside the body with the provider */}
             <Header key={"header"} />
             <main>{children}</main>
             <Footer key={"footer"} />

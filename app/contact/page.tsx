@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Title from "@/components/atoms/Title";
 import ContactForm from "@/components/organisms/ContactForm";
 import styles from "./Contact.module.scss";
@@ -11,6 +12,9 @@ export const metadata: Metadata = {
   title: "Contact Us",
   description:
     "Get in touch with GeoWonder to plan your tour. Call us or message us on WhatsApp or Viber.",
+  alternates: {
+    canonical: "https://www.geowonder.tours/contact",
+  },
 };
 
 export default async function ContactPage({ searchParams }: ContactPageProps) {
@@ -18,7 +22,7 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
   const tourName = resolvedSearchParams?.tour;
   const tourImage =
     resolvedSearchParams?.image ||
-    "https://www.geowonder.tours/_next/image?url=https%3A%2F%2Frbucnusnulj41l89.public.blob.vercel-storage.com%2FWhatsApp%2520Image%25202025-07-27%2520at%252016.35.27.jpeg&w=1080&q=75";
+    "https://rbucnusnulj41l89.public.blob.vercel-storage.com/WhatsApp%20Image%202025-07-27%20at%2016.35.27.jpeg";
 
   return (
     <div className={styles.pageContainer}>
@@ -31,10 +35,12 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
           <ContactForm tourName={tourName} />
         </div>
         <div className={styles.visualPanel}>
-          <img
+          <Image
             src={tourImage}
             alt="Contact Visual"
-            className={styles.visualImage}
+            fill
+            sizes="(max-width: 768px) 100vw, 50vw"
+            style={{ objectFit: "cover" }}
           />
         </div>
       </div>

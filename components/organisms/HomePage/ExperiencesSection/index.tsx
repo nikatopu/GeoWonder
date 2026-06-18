@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import styles from "./ExperiencesSection.module.scss";
 import Title from "@/components/atoms/Title";
 import Paragraph from "@/components/atoms/Paragraph";
@@ -15,7 +16,13 @@ export default function ExperiencesSection() {
       viewport={{ once: true }}
     >
       <div className={styles.backgroundImage}>
-        <img src="/background.jpg" alt="Dramatic Landscape" />
+        <Image
+          src="/background.jpg"
+          alt="Dramatic Landscape"
+          fill
+          sizes="100vw"
+          style={{ objectFit: "cover", opacity: 0.7 }}
+        />
       </div>
       <div className={styles.content}>
         <Title level={2} className={styles.dropShadowFilter}>
@@ -31,7 +38,7 @@ export default function ExperiencesSection() {
           <Paragraph className={styles.dropShadowFilter}>
             For culture and leisure, we offer sightseeing tours of iconic
             landmarks, traditional performances, and gastronomic tours to taste
-            authentic Georgian dishes. Of course, you’ll also enjoy tastings of
+            authentic Georgian dishes. Of course, you'll also enjoy tastings of
             world-famous wines.
           </Paragraph>
         </div>

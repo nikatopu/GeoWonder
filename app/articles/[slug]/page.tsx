@@ -5,6 +5,7 @@ import createDOMPurify from "dompurify";
 import { JSDOM } from "jsdom";
 import Title from "@/components/atoms/Title";
 import Paragraph from "@/components/atoms/Paragraph";
+import Breadcrumb from "@/components/atoms/Breadcrumb";
 import styles from "./Article.module.scss";
 
 // This setup is for the sanitizer
@@ -42,6 +43,16 @@ export async function generateMetadata({
   return {
     title: article.title,
     description: description + "...",
+    alternates: {
+      canonical: `https://www.geowonder.tours/articles/${slug}`,
+    },
+    openGraph: {
+      type: "article",
+      publishedTime: article.createdAt.toISOString(),
+      modifiedTime: article.updatedAt.toISOString(),
+      authors: ["GeoWonder"],
+      siteName: "GeoWonder",
+    },
   };
 }
 
@@ -60,8 +71,37 @@ export default async function ArticlePage({
 
   const sanitizedContent = DOMPurify.sanitize(article.content);
 
+  const articleSchema = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: article.title,
+    datePublished: article.createdAt.toISOString(),
+    dateModified: article.updatedAt.toISOString(),
+    author: { "@type": "Organization", name: "GeoWonder" },
+    publisher: {
+      "@type": "Organization",
+      name: "GeoWonder",
+      logo: {
+        "@type": "ImageObject",
+        url: "https://www.geowonder.tours/geowonder-round.png",
+      },
+    },
+    url: `https://www.geowonder.tours/articles/${slug}`,
+  };
+
   return (
     <div className={styles.articleContainer}>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
+      />
+      <Breadcrumb
+        items={[
+          { name: "Home", url: "/" },
+          { name: "Blog", url: "/articles" },
+          { name: article.title },
+        ]}
+      />
       <header className={styles.articleHeader}>
         <Title level={1} className={styles.title}>
           {article.title}
