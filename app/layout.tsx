@@ -4,6 +4,7 @@ import Footer from "@/components/organisms/Footer";
 import "./global.scss";
 import { AppProvider } from "@/lib/AppContext";
 import { AnimatePresence } from "framer-motion";
+import Script from "next/script";
 
 const organizationSchema = {
   "@context": "https://schema.org",
@@ -107,9 +108,25 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body>
+        <Script
+          async
+          src="https://www.googletagmanager.com/gtag/js?id=G-T535XJ9D4J"
+          strategy="afterInteractive"
+        ></Script>
+        <Script id="google-analytics" strategy="afterInteractive">
+          {`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+
+            gtag('config', 'G-T535XJ9D4J');
+          `}
+        </Script>
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(organizationSchema),
+          }}
         />
         <AppProvider>
           <AnimatePresence mode="wait">
