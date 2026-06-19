@@ -9,22 +9,25 @@ import {
   faHotel,
   faPlaneDeparture,
 } from "@fortawesome/free-solid-svg-icons";
-import { AnimatePresence, motion } from "framer-motion";
+import { motion } from "framer-motion";
 
 const services = [
   {
+    number: "01",
     icon: faCar,
     title: "Comfortable Transport",
     description:
-      "Sedans, off-road vehicles, minivans, and microbuses adapted for Georgia’s roads.",
+      "Sedans, off-road vehicles, minivans, and microbuses adapted for Georgia's roads.",
   },
   {
+    number: "02",
     icon: faPlaneDeparture,
     title: "Seamless Transfers",
     description:
       "We arrange all airport and city-to-city transfers for a stress-free journey.",
   },
   {
+    number: "03",
     icon: faHotel,
     title: "Perfect Accommodations",
     description:
@@ -32,38 +35,61 @@ const services = [
   },
 ];
 
+const cardVariants = {
+  hidden: { opacity: 0, y: 50 },
+  show: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.8, ease: [0.22, 1, 0.36, 1] },
+  },
+};
+
 export default function ServicesSection() {
   return (
     <motion.section
       className={styles.section}
-      initial={{ opacity: 0, y: 50 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.75 }}
-      exit={{ opacity: 0 }}
+      initial={{ opacity: 0 }}
+      whileInView={{ opacity: 1 }}
+      transition={{ duration: 0.6 }}
       viewport={{ once: true }}
     >
       <div className={styles.content}>
-        <Title level={2}>Everything You Need, All in One Place.</Title>
-        <Paragraph>
-          We provide everything you need for a seamless and enjoyable trip.
-        </Paragraph>
-        <div className={styles.grid}>
+        <motion.div
+          className={styles.header}
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+          viewport={{ once: true }}
+        >
+          <span className={styles.eyebrow}>Our Services</span>
+          <Title level={2}>Everything You Need, All in One Place.</Title>
+          <Paragraph>
+            We provide everything you need for a seamless and enjoyable trip.
+          </Paragraph>
+        </motion.div>
+
+        <motion.div
+          className={styles.grid}
+          initial="hidden"
+          whileInView="show"
+          viewport={{ once: true }}
+          transition={{ staggerChildren: 0.15 }}
+        >
           {services.map((service) => (
             <motion.div
-              key={service.title}
+              key={service.number}
               className={styles.card}
-              initial={{ opacity: 0, y: 50 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.75 }}
-              exit={{ opacity: 0 }}
-              viewport={{ once: true }}
+              variants={cardVariants}
             >
-              <FontAwesomeIcon icon={service.icon} className={styles.icon} />
+              <div className={styles.cardTop}>
+                <span className={styles.number}>{service.number}</span>
+                <FontAwesomeIcon icon={service.icon} className={styles.icon} />
+              </div>
               <Title level={3}>{service.title}</Title>
               <Paragraph>{service.description}</Paragraph>
             </motion.div>
           ))}
-        </div>
+        </motion.div>
       </div>
     </motion.section>
   );

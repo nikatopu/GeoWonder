@@ -54,13 +54,17 @@ export default function ToursView({ initialTours }: ToursViewProps) {
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
       >
-        <Heading level={1} className={styles.title}>
-          Our Tours
-        </Heading>
-        <Paragraph className={styles.intro}>
-          Discover the best of Georgia with our expertly crafted tour packages.
-          Each journey is designed to be an unforgettable experience.
-        </Paragraph>
+        <div className={styles.pageHeader}>
+          <span className={styles.eyebrow}>GeoWonder</span>
+          <Heading level={1} className={styles.title}>
+            Our Tours
+          </Heading>
+          <Paragraph className={styles.intro}>
+            Discover the best of Georgia with our expertly crafted tour packages.
+            Each journey is designed to be an unforgettable experience.
+          </Paragraph>
+          <div className={styles.accentLine} />
+        </div>
 
         <div className={styles.grid}>
           <AnimatePresence>
@@ -80,12 +84,12 @@ export default function ToursView({ initialTours }: ToursViewProps) {
         </div>
 
         <section className={styles.ctaSection}>
+          <span className={styles.eyebrow}>Custom Experiences</span>
           <Heading level={2}>Looking for something different?</Heading>
           <Paragraph>
             We specialize in creating custom tours tailored to your interests
-            and schedule.
-            <br />
-            Contact us today to build your dream Georgian adventure.
+            and schedule. Contact us today to build your dream Georgian
+            adventure.
           </Paragraph>
           <Button as="a" href="/contact">
             Plan a Custom Tour

@@ -125,12 +125,8 @@
   padding: 1.5em;
   width: calc(100% - 3em);
   color: #fff;
-  background: linear-gradient(
-    to top,
-    rgba(0, 0, 0, 0.7) 0%,
-    rgba(0, 0, 0, 0) 100%
-  );
-  text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.7);
+  background: rgba(2, 8, 0, 0.55);
+  text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.5);
   z-index: 1;
 }
 

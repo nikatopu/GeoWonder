@@ -1,6 +1,15 @@
 .container {
   background-color: var(--background-color);
-  padding: 3.5rem 2rem 5rem;
+  padding: 5rem 2rem 5rem;
+
+  @media (max-width: 768px) {
+    padding: 3.5rem 1.25rem 4rem;
+  }
+}
+
+.pageHeader {
+  text-align: center;
+  margin-bottom: 3.5rem;
 
   h1 {
     text-align: center;
@@ -10,7 +19,27 @@
 
   p {
     text-align: center;
-    color: rgba(2, 8, 0, 0.6);
-    margin-bottom: 3rem;
+    color: rgba(2, 8, 0, 0.55);
+    max-width: 520px;
+    margin: 0.5rem auto 0;
+    font-size: 1.1rem;
+    line-height: 1.7;
   }
+}
+
+.eyebrow {
+  display: block;
+  font-family: var(--title-font);
+  font-size: 0.68rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--accent-color);
+  margin-bottom: 1.25rem;
+}
+
+.accentLine {
+  width: 40px;
+  height: 2px;
+  background: var(--accent-color);
+  margin: 1.5rem auto 0;
 }

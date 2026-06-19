@@ -1,9 +1,31 @@
 @import "@/components/organisms/Admin/Form.module.scss";
-.field {
-  width: 100%;
 
-  input {
-    width: 100%;
-    max-width: 40em;
+.pageHeader {
+  margin-bottom: 2rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid rgba(2, 8, 0, 0.08);
+
+  h1 {
+    margin: 0;
+    font-family: var(--title-font);
+    font-size: 1.6rem;
+    letter-spacing: 0.04em;
+    color: var(--text-color);
+  }
+}
+
+.field {
+  margin-bottom: 1.5rem;
+  max-width: 480px;
+
+  label {
+    display: block;
+    font-family: var(--title-font);
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(2, 8, 0, 0.55);
+    font-weight: 600;
+    margin-bottom: 0.5rem;
   }
 }

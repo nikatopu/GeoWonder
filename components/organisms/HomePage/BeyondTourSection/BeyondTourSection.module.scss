@@ -1,24 +1,90 @@
 .section {
-  min-height: 70vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
   background-color: var(--background-color);
-  text-align: center;
-  padding: 5rem 2rem;
+  padding: 7rem 2rem;
 }
 
-.content {
-  max-width: 680px;
+.inner {
+  max-width: 1000px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1px 2fr;
+  gap: 4rem;
+  align-items: center;
 
+  @media (max-width: 768px) {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+}
+
+.labelCol {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  text-align: right;
+  gap: 0;
+
+  @media (max-width: 768px) {
+    align-items: flex-start;
+    text-align: left;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 0 0.5rem;
+  }
+}
+
+.sideLabel {
+  font-family: var(--title-font);
+  font-size: clamp(2rem, 4.5vw, 3.5rem);
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  color: rgba(2, 8, 0, 0.1);
+  line-height: 1.2;
+  text-transform: uppercase;
+  display: block;
+}
+
+.sideLabelAccent {
+  font-family: var(--title-font);
+  font-size: clamp(2rem, 4.5vw, 3.5rem);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--secondary-color);
+  line-height: 1.2;
+  text-transform: uppercase;
+  display: block;
+}
+
+.divider {
+  background: rgba(2, 8, 0, 0.1);
+  height: 220px;
+  align-self: center;
+  width: 1px;
+
+  @media (max-width: 768px) {
+    display: none;
+  }
+}
+
+.eyebrow {
+  display: block;
+  font-family: var(--title-font);
+  font-size: 0.68rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--accent-color);
+  margin-bottom: 1rem;
+}
+
+.textCol {
   h2 {
-    color: var(--secondary-color);
-    letter-spacing: 0.05em;
+    color: var(--text-color);
+    letter-spacing: 0.04em;
     margin-bottom: 1.25rem;
   }
 
   p {
     color: rgba(2, 8, 0, 0.65);
-    line-height: 1.8;
+    line-height: 1.85;
   }
 }

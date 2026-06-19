@@ -66,7 +66,9 @@ export default function SettingsPage() {
 
   return (
     <div>
-      <Heading level={1}>Site Settings</Heading>
+      <div className={styles.pageHeader}>
+        <Heading level={1}>Settings</Heading>
+      </div>
       <form onSubmit={handleSubmit(onSubmit)} className={styles.form}>
         <div className={styles.formSection}>
           <Heading level={2}>Company Contact Info</Heading>

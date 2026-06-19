@@ -5,17 +5,20 @@
   align-items: center;
   justify-content: center;
   color: #fff;
-  text-align: center;
-  padding: 6rem 2rem;
+  padding: 7rem 2rem;
 }
 
 .backgroundImage {
   position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
+  inset: 0;
   z-index: 0;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(2, 8, 0, 0.54);
+  z-index: 1;
 }
 
 .content {
@@ -23,11 +26,31 @@
   z-index: 2;
   max-width: 980px;
   width: 100%;
+  text-align: center;
 }
 
-.dropShadowFilter {
+.eyebrow {
+  display: block;
+  font-family: var(--title-font);
+  font-size: 0.68rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--accent-color);
+  margin-bottom: 1.25rem;
+}
+
+.accentLine {
+  width: 40px;
+  height: 2px;
+  background: var(--accent-color);
+  margin: 0 auto 2.25rem;
+}
+
+.mainTitle {
   color: #fff;
-  filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.7));
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  letter-spacing: 0.04em;
+  margin: 0;
 }
 
 .textColumns {
@@ -35,10 +58,17 @@
   grid-template-columns: 1fr 1fr;
   gap: 3rem;
   text-align: left;
-  margin-top: 2.5rem;
+  margin-top: 3.25rem;
 
   @media (max-width: 768px) {
     grid-template-columns: 1fr;
     gap: 1.5rem;
   }
+}
+
+.whiteText {
+  color: rgba(248, 244, 233, 0.82);
+  font-size: 1.1rem;
+  line-height: 1.85;
+  margin: 0;
 }

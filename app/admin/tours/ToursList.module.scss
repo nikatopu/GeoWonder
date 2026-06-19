@@ -4,101 +4,110 @@
   align-items: center;
   margin-bottom: 2rem;
   padding-bottom: 1.5rem;
-  border-bottom: 1px solid #e0e0e0;
+  border-bottom: 1px solid rgba(2, 8, 0, 0.08);
 
   h1 {
-    margin: 0; // Remove default margin from the Heading atom if needed
+    margin: 0 0 0.2rem;
+    font-family: var(--title-font);
+    font-size: 1.6rem;
+    letter-spacing: 0.04em;
+    color: var(--text-color);
+  }
+
+  p {
+    margin: 0;
+    font-family: var(--body-font);
+    font-size: 0.9rem;
+    color: rgba(2, 8, 0, 0.4);
   }
 }
 
 .tableContainer {
   background-color: #fff;
-  border-radius: 12px;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
-  overflow: hidden; // Important for keeping border-radius on the table
+  border: 1px solid rgba(2, 8, 0, 0.08);
+  border-radius: 2px;
+  overflow: hidden;
 }
 
 .table {
   width: 100%;
-  border-collapse: collapse; // Removes space between cells
-  font-family: var(--title-font);
+  border-collapse: collapse;
+  font-family: var(--body-font);
+  font-size: 0.97rem;
 }
 
 .table th,
 .table td {
-  padding: 1rem 1.5rem;
+  padding: 0.9rem 1.25rem;
   text-align: left;
-  border-bottom: 1px solid #f0f0f0;
+  border-bottom: 1px solid rgba(2, 8, 0, 0.05);
 }
 
 .table thead {
-  background-color: #f9f9f9;
+  background-color: #fafaf7;
 
   th {
-    font-weight: 600;
-    color: var(--primary-color);
+    font-family: var(--title-font);
+    font-size: 0.65rem;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
-    font-size: 0.8rem;
-    letter-spacing: 0.5px;
+    font-weight: 600;
+    color: rgba(2, 8, 0, 0.45);
+    border-bottom: 1px solid rgba(2, 8, 0, 0.08);
   }
 }
 
 .table tbody tr {
-  &:last-child {
-    td {
-      border-bottom: none;
-    }
+  &:last-child td {
+    border-bottom: none;
   }
 
   &:hover {
-    background-color: #fafcff;
+    background-color: #fafaf7;
   }
 }
 
 .featureImage {
   width: 80px;
-  height: 50px;
+  height: 52px;
   object-fit: cover;
-  border-radius: 6px;
+  border-radius: 2px;
 }
 
 .actionsCell {
   text-align: right;
 }
 
-// Style for the row being dragged
 .draggableRow {
-  // Styles applied by the library are usually enough,
-  // but you can add custom ones here, e.g., a subtle shadow
   &:focus-within {
-    // Highlight the row when a child element (like a button) is focused
-    background-color: #eef2ff;
+    background-color: rgba(55, 94, 65, 0.03);
   }
 }
 
-// A simple overlay to show while saving the new order
 .savingOverlay {
   position: fixed;
   top: 0;
   left: 0;
   width: 100%;
   height: 100%;
-  background: rgba(255, 255, 255, 0.7);
+  background: rgba(248, 244, 233, 0.75);
   display: flex;
   align-items: center;
   justify-content: center;
   font-family: var(--title-font);
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
   font-weight: 600;
   color: var(--primary-color);
   z-index: 10;
-  border-radius: 12px;
 }
 
 .dragHandle {
-  cursor: grab; // Changes the cursor to indicate draggability
-  width: 60px; // Give it a fixed width
+  cursor: grab;
+  width: 48px;
   text-align: center;
-  color: #999;
+  color: rgba(2, 8, 0, 0.25);
 
   &:active {
     cursor: grabbing;
