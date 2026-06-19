@@ -149,11 +149,11 @@ export function ArticleForm({ initialData }: ArticleFormProps) {
                   .article-quote blockquote { font-style: italic; font-size: 1.6rem; line-height: 1.55; color: #375e41; margin: 0 0 0.75rem; border: none; padding: 0; }
                   .article-quote cite { font-family: 'Cinzel', serif; font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(2,8,0,0.4); font-style: normal; }
                 `,
-                setup: (editor) => {
+                setup: (editor: any) => {
                   editor.ui.registry.addMenuButton("insertBlock", {
                     text: "Insert Block",
                     tooltip: "Insert a styled content block",
-                    fetch: (callback) => {
+                    fetch: (callback: (items: any[]) => void) => {
                       callback([
                         {
                           type: "menuitem",
