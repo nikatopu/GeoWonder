@@ -17,12 +17,12 @@
   height: 100vh;
 
   @media (max-width: 768px) {
-    height: 50vh;
+    height: 55vh;
   }
 }
 
 .content {
-  padding: 4rem;
+  padding: 4rem 4.5rem;
   max-width: 600px;
 
   @media (max-width: 768px) {
@@ -31,5 +31,12 @@
 
   h2 {
     color: var(--primary-color);
+    letter-spacing: 0.05em;
+    margin-bottom: 1.25rem;
+  }
+
+  p {
+    color: rgba(2, 8, 0, 0.7);
+    line-height: 1.8;
   }
 }

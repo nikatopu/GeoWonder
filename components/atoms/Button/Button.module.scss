@@ -1,22 +1,26 @@
 .button {
-  display: inline-flex; // Use flex to align icon and text
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.75rem; // Space between icon and text
-  padding: 12px 24px;
-  border-radius: 8px;
+  gap: 0.6rem;
+  padding: 14px 30px;
+  border-radius: 2px;
   color: #fff;
   text-decoration: none;
   font-weight: 600;
   font-family: var(--title-font);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
   border: none;
   cursor: pointer;
   text-align: center;
-  transition: transform 0.2s ease, background-color 0.2s ease;
+  transition: transform 0.25s ease, background-color 0.25s ease, opacity 0.25s ease;
 
   &:hover {
     transform: translateY(-2px);
     text-decoration: none;
+    opacity: 0.9;
   }
 
   &:disabled {
@@ -26,23 +30,20 @@
   }
 }
 
-// Variant Classes
 .primary {
   background-color: var(--primary-color);
   &:hover {
-    background-color: adjust(#6b7d47, 7%);
+    background-color: #2d4d35;
   }
 }
 
 .secondary {
   background-color: var(--secondary-color);
   &:hover {
-    background-color: adjust(#a73e2b, 10%);
+    background-color: #8e3525;
   }
 }
 
-// Icon style within the button
 .icon {
-  // Styles for the icon wrapper if needed, e.g., font-size
-  font-size: 1.1em;
+  font-size: 1em;
 }

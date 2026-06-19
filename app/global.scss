@@ -16,8 +16,8 @@ body {
   min-height: 100svh;
   margin: 0;
   padding: 0;
-  background-color: #fdfdfd;
-  color: #333;
+  background-color: var(--background-color);
+  color: var(--text-color);
 }
 
 .main-content {
@@ -28,7 +28,7 @@ body {
 }
 
 a {
-  color: #0070f3;
+  color: var(--primary-color);
   text-decoration: none;
 }
 
@@ -38,20 +38,20 @@ a:hover {
 
 /* Masonry Layout Styles */
 .my-masonry-grid {
-  display: -webkit-box; /* Not needed if autoprefixing */
-  display: -ms-flexbox; /* Not needed if autoprefixing */
+  display: -webkit-box;
+  display: -ms-flexbox;
   display: flex;
-  margin-left: -20px; /* gutter size offset */
+  margin-left: -20px;
   width: auto;
 }
+
 .my-masonry-grid_column {
-  padding-left: 20px; /* gutter size */
+  padding-left: 20px;
   background-clip: padding-box;
 }
 
-/* Style your items */
 .my-masonry-grid_column > div {
-  background: #f9f9f9; /* A light background for each item */
+  background: #fff;
   margin-bottom: 20px;
-  border-radius: 8px;
+  border-radius: 4px;
 }

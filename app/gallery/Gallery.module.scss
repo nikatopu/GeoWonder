@@ -1,5 +1,16 @@
 .container {
-  width: calc(100% - 4em);
-  padding: 2em;
   background-color: var(--background-color);
+  padding: 3.5rem 2rem 5rem;
+
+  h1 {
+    text-align: center;
+    letter-spacing: 0.06em;
+    margin-bottom: 0.5rem;
+  }
+
+  p {
+    text-align: center;
+    color: rgba(2, 8, 0, 0.6);
+    margin-bottom: 3rem;
+  }
 }

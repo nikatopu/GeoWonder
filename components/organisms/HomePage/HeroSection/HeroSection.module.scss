@@ -7,9 +7,8 @@
   text-align: center;
   color: #fff;
   padding: 1rem;
-  overflow: hidden; // Prevents any overflow issues
+  overflow: hidden;
 
-  // This pseudo-element creates the dark overlay for text readability
   &::before {
     content: "";
     position: absolute;
@@ -17,12 +16,16 @@
     left: 0;
     right: 0;
     bottom: 0;
-    background: rgba(2, 8, 0, 0.5); // Using your --text color for the overlay
+    background: linear-gradient(
+      to bottom,
+      rgba(2, 8, 0, 0.55) 0%,
+      rgba(2, 8, 0, 0.3) 50%,
+      rgba(2, 8, 0, 0.6) 100%
+    );
     z-index: 1;
   }
 }
 
-// Container for the video element
 .videoContainer {
   position: absolute;
   top: 0;
@@ -32,21 +35,19 @@
   z-index: 0;
 }
 
-// The video element itself
 .backgroundVideo {
   width: 100%;
   height: 100%;
-  // This is the magic property that makes the video cover the area without distortion
   object-fit: cover;
 }
 
 .content {
   position: relative;
-  z-index: 2; // Ensures content is above the overlay and video
+  z-index: 2;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 1.5rem;
+  gap: 2rem;
 }
 
 .logoContainer {
@@ -54,22 +55,28 @@
 
   .logo {
     width: 100%;
-    max-width: 40em;
-    filter: drop-shadow(0 0 2px rgba(0, 0, 0, 0.8));
+    max-width: 38em;
+    filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.6));
+
+    @media (max-width: 768px) {
+      max-width: 22em;
+    }
   }
 }
 
 .tagline {
   font-family: var(--body-font);
-  color: lightgray;
-  font-weight: 400;
-  font-size: 1.75rem;
+  color: rgba(248, 244, 233, 0.82);
+  font-weight: 300;
+  font-size: 1.6rem;
   font-style: italic;
-  line-height: 1.5;
-  text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.6); // Slightly stronger shadow for video
-  margin-top: 0;
+  line-height: 1.6;
+  letter-spacing: 0.01em;
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.5);
+  margin: 0;
+  max-width: 600px;
 
   @media (max-width: 768px) {
-    font-size: 1.25rem;
+    font-size: 1.2rem;
   }
 }

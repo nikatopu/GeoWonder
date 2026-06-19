@@ -14,6 +14,11 @@ type ArticleCardProps = {
 const ArticleCard = ({ article, delay = 0 }: ArticleCardProps) => {
   const plainTextContent = article.content.replace(/<[^>]*>?/gm, "");
   const excerpt = plainTextContent.substring(0, 150) + "...";
+  const date = new Date(article.createdAt).toLocaleDateString("en-US", {
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+  });
 
   return (
     <motion.a
@@ -26,6 +31,7 @@ const ArticleCard = ({ article, delay = 0 }: ArticleCardProps) => {
       viewport={{ once: true }}
     >
       <div className={styles.content}>
+        <p className={styles.date}>{date}</p>
         <Title level={3} className={styles.title}>
           {article.title}
         </Title>
