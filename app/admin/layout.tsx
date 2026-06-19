@@ -9,14 +9,20 @@ export default function AdminLayout({
   return (
     <div className={styles.layout}>
       <aside className={styles.sidebar}>
-        <h2 className={styles.sidebarTitle}>GeoWonder</h2>
+        <div className={styles.sidebarBrand}>
+          <h2 className={styles.sidebarTitle}>GeoWonder</h2>
+          <p className={styles.sidebarSubtitle}>Admin Panel</p>
+        </div>
         <nav className={styles.sidebarNav}>
           <Link href="/admin">Dashboard</Link>
-          <Link href="/admin/articles">Manage Articles</Link>
-          <Link href="/admin/tours">Manage Tours</Link>
-          <Link href="/admin/gallery">Manage Gallery</Link>
-          <Link href="/admin/settings">Site Settings</Link>
+          <Link href="/admin/articles">Articles</Link>
+          <Link href="/admin/tours">Tours</Link>
+          <Link href="/admin/gallery">Gallery</Link>
+          <Link href="/admin/settings">Settings</Link>
         </nav>
+        <div className={styles.sidebarFooter}>
+          <Link href="/" target="_blank">← View Site</Link>
+        </div>
       </aside>
       <main className={styles.mainContent}>{children}</main>
     </div>

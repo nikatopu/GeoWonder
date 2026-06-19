@@ -1,36 +1,75 @@
 .pageContainer {
   max-width: 1200px;
   margin: 0 auto;
-  padding: 4rem 1.5rem;
+  padding: 5rem 2rem 6rem;
+
+  @media (max-width: 768px) {
+    padding: 3.5rem 1.25rem 4rem;
+  }
+}
+
+.pageHeader {
+  text-align: center;
+  margin-bottom: 4rem;
+}
+
+.eyebrow {
+  display: block;
+  font-family: var(--title-font);
+  font-size: 0.68rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--accent-color);
+  margin-bottom: 1.25rem;
 }
 
 .title {
   font-family: var(--title-font);
   color: var(--text-color);
   text-align: center;
-  margin-bottom: 0.5rem;
+  letter-spacing: 0.06em;
+  font-size: 2.75rem;
+  margin: 0 0 0.75rem;
+
+  @media (max-width: 768px) {
+    font-size: 2rem;
+  }
+}
+
+.accentLine {
+  width: 40px;
+  height: 2px;
+  background: var(--accent-color);
+  margin: 1.5rem auto 0;
 }
 
 .intro {
   font-family: var(--body-font);
-  color: var(--primary-color);
+  color: rgba(2, 8, 0, 0.55);
   text-align: center;
-  max-width: 600px;
-  margin: 0 auto 4rem auto;
+  max-width: 580px;
+  margin: 1.5rem auto 0;
+  font-size: 1.2rem;
+  line-height: 1.75;
 }
 
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
   gap: 2rem;
-  align-items: stretch; // Makes sure cards in the same row stretch to the same height
+  align-items: stretch;
+
+  @media (max-width: 600px) {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
 }
 
 .noArticles {
   font-family: var(--body-font);
-  color: var(--text-color);
+  color: rgba(2, 8, 0, 0.5);
   text-align: center;
   width: 100%;
   font-size: 1.2rem;
-  margin-top: 2rem;
+  margin-top: 3rem;
 }

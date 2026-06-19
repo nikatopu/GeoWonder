@@ -16,8 +16,8 @@ body {
   min-height: 100svh;
   margin: 0;
   padding: 0;
-  background-color: #fdfdfd;
-  color: #333;
+  background-color: var(--background-color);
+  color: var(--text-color);
 }
 
 .main-content {
@@ -28,7 +28,7 @@ body {
 }
 
 a {
-  color: #0070f3;
+  color: var(--primary-color);
   text-decoration: none;
 }
 
@@ -36,22 +36,151 @@ a:hover {
   text-decoration: underline;
 }
 
+/* ─── Article Custom Blocks ─────────────────────────────────────────────── */
+
+/* Tour callout — dark green, used to nudge readers toward booking */
+.article-callout {
+  background-color: var(--primary-color);
+  color: var(--background-color);
+  padding: 1.25rem 2rem;
+  margin: 1.5rem 0;
+  border-left: 4px solid var(--accent-color);
+
+  strong {
+    display: block;
+    font-family: var(--title-font);
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent-color) !important;
+    margin-bottom: 0.6rem;
+  }
+
+  p {
+    font-family: var(--body-font);
+    font-size: 1.1rem;
+    line-height: 1.7;
+    color: rgba(248, 244, 233, 0.9);
+    margin: 0 0 1rem !important;
+  }
+
+  a {
+    display: inline-block;
+    font-family: var(--title-font);
+    font-size: 0.7rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--accent-color) !important;
+    text-decoration: none !important;
+    border-bottom: 1px solid rgba(232, 181, 66, 0.45);
+    padding-bottom: 1px;
+    transition: border-color 0.2s ease-in-out, color 0.2s ease-in-out !important;
+
+    &:hover {
+      border-color: var(--accent-color);
+      text-decoration: none;
+    }
+  }
+}
+
+/* Tip box — gold left border, light gold tint */
+.article-tip {
+  border-left: 3px solid var(--accent-color);
+  background: rgba(232, 181, 66, 0.07);
+  padding: 1.25rem 1.5rem;
+  margin: 2.5rem 0;
+
+  strong {
+    display: block;
+    font-family: var(--title-font);
+    font-size: 0.68rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--accent-color);
+    margin-bottom: 0.5rem;
+  }
+
+  p {
+    font-family: var(--body-font);
+    font-size: 1.05rem;
+    line-height: 1.75;
+    color: rgba(2, 8, 0, 0.75);
+    margin: 0;
+  }
+}
+
+/* Info / warning box — rust left border */
+.article-info {
+  border-left: 3px solid var(--secondary-color);
+  background: rgba(167, 62, 43, 0.05);
+  padding: 1.25rem 1.5rem;
+  margin: 2.5rem 0;
+
+  strong {
+    display: block;
+    font-family: var(--title-font);
+    font-size: 0.68rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--secondary-color);
+    margin-bottom: 0.5rem;
+  }
+
+  p {
+    font-family: var(--body-font);
+    font-size: 1.05rem;
+    line-height: 1.75;
+    color: rgba(2, 8, 0, 0.75);
+    margin: 0;
+  }
+}
+
+/* Pull quote — large italic centered quote */
+.article-quote {
+  margin: 3rem auto;
+  max-width: 680px;
+  text-align: center;
+  padding: 0 1rem;
+
+  blockquote {
+    font-family: var(--body-font);
+    font-style: italic;
+    font-size: clamp(1.35rem, 3vw, 1.8rem);
+    line-height: 1.55;
+    color: var(--primary-color);
+    margin: 0 0 0.75rem;
+    border: none;
+    padding: 0;
+  }
+
+  cite {
+    font-family: var(--title-font);
+    font-size: 0.68rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(2, 8, 0, 0.4);
+    font-style: normal;
+  }
+}
+
+/* ─── Masonry Layout Styles ─────────────────────────────────────────────── */
+
 /* Masonry Layout Styles */
 .my-masonry-grid {
-  display: -webkit-box; /* Not needed if autoprefixing */
-  display: -ms-flexbox; /* Not needed if autoprefixing */
+  display: -webkit-box;
+  display: -ms-flexbox;
   display: flex;
-  margin-left: -20px; /* gutter size offset */
+  margin-left: -20px;
   width: auto;
 }
+
 .my-masonry-grid_column {
-  padding-left: 20px; /* gutter size */
+  padding-left: 20px;
   background-clip: padding-box;
 }
 
-/* Style your items */
 .my-masonry-grid_column > div {
-  background: #f9f9f9; /* A light background for each item */
+  background: #fff;
   margin-bottom: 20px;
-  border-radius: 8px;
+  border-radius: 4px;
 }

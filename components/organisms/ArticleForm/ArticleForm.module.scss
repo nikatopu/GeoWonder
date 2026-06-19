@@ -1,0 +1,135 @@
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+
+  label {
+    font-family: var(--title-font);
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(2, 8, 0, 0.55);
+    font-weight: 600;
+  }
+}
+
+.input {
+  width: 100%;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid rgba(2, 8, 0, 0.18);
+  border-radius: 2px;
+  font-family: var(--body-font);
+  font-size: 1rem;
+  color: var(--text-color);
+  background: #fff;
+  transition: border-color 0.2s;
+  box-sizing: border-box;
+
+  &:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(55, 94, 65, 0.12);
+  }
+}
+
+.error {
+  font-family: var(--body-font);
+  font-size: 0.85rem;
+  color: var(--secondary-color);
+  margin: 0;
+}
+
+.ctaSection {
+  background: rgba(55, 94, 65, 0.04);
+  border: 1px solid rgba(55, 94, 65, 0.15);
+  border-radius: 2px;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.ctaSectionTitle {
+  font-family: var(--title-font);
+  font-size: 0.72rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--primary-color);
+  font-weight: 700;
+  margin: 0 0 0.25rem;
+}
+
+.ctaSectionHint {
+  font-family: var(--body-font);
+  font-size: 0.9rem;
+  color: rgba(2, 8, 0, 0.45);
+  margin: 0;
+  line-height: 1.5;
+}
+
+.toggleRow {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  cursor: pointer;
+
+  span {
+    font-family: var(--title-font);
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(2, 8, 0, 0.6);
+  }
+}
+
+.toggle {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 2.4rem;
+  height: 1.3rem;
+  background: rgba(2, 8, 0, 0.15);
+  border-radius: 20px;
+  position: relative;
+  cursor: pointer;
+  transition: background 0.2s;
+  flex-shrink: 0;
+
+  &::after {
+    content: "";
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: calc(1.3rem - 4px);
+    height: calc(1.3rem - 4px);
+    border-radius: 50%;
+    background: #fff;
+    transition: transform 0.2s;
+  }
+
+  &:checked {
+    background: var(--primary-color);
+
+    &::after {
+      transform: translateX(1.1rem);
+    }
+  }
+}
+
+.submitRow {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding-top: 0.5rem;
+}
+
+.divider {
+  height: 1px;
+  background: rgba(2, 8, 0, 0.08);
+  margin: 0.25rem 0;
+}

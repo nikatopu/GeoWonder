@@ -29,10 +29,14 @@ export default async function GalleryPage() {
   return (
     <div className={styles.container}>
       <Breadcrumb items={[{ name: "Home", url: "/" }, { name: "Gallery" }]} />
-      <Title level={1}>Our Gallery</Title>
-      <Paragraph>
-        A collection of beautiful moments captured in Georgia.
-      </Paragraph>
+      <div className={styles.pageHeader}>
+        <span className={styles.eyebrow}>GeoWonder</span>
+        <Title level={1}>Our Gallery</Title>
+        <Paragraph>
+          A collection of beautiful moments captured in Georgia.
+        </Paragraph>
+        <div className={styles.accentLine} />
+      </div>
 
       {/* Pass the initial images to the client component, which will handle infinite scroll */}
       <GalleryClientLayout initialImages={initialImages} />

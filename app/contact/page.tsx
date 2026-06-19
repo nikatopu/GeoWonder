@@ -28,10 +28,11 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
     <div className={styles.pageContainer}>
       <div className={styles.layout}>
         <div className={styles.infoPanel}>
+          <span className={styles.eyebrow}>Get In Touch</span>
           <Title level={1} className={styles.title}>
-            Let's Plan Your Journey
+            Let&apos;s Plan Your Journey
           </Title>
-
+          <div className={styles.divider} />
           <ContactForm tourName={tourName} />
         </div>
         <div className={styles.visualPanel}>

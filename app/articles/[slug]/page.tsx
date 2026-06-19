@@ -6,6 +6,7 @@ import { JSDOM } from "jsdom";
 import Title from "@/components/atoms/Title";
 import Paragraph from "@/components/atoms/Paragraph";
 import Breadcrumb from "@/components/atoms/Breadcrumb";
+import Button from "@/components/atoms/Button";
 import styles from "./Article.module.scss";
 
 // This setup is for the sanitizer
@@ -102,10 +103,15 @@ export default async function ArticlePage({
           { name: article.title },
         ]}
       />
+      <a href="/articles" className={styles.backLink}>
+        Back to Journal
+      </a>
       <header className={styles.articleHeader}>
+        <span className={styles.eyebrow}>GeoWonder Journal</span>
         <Title level={1} className={styles.title}>
           {article.title}
         </Title>
+        <div className={styles.accentLine} />
         <Paragraph className={styles.meta}>
           Published on{" "}
           {new Date(article.createdAt).toLocaleDateString("en-US", {
@@ -120,6 +126,24 @@ export default async function ArticlePage({
         className={styles.articleContent}
         dangerouslySetInnerHTML={{ __html: sanitizedContent }}
       />
+
+      {article.ctaEnabled && (
+        <div className={styles.ctaBlock}>
+          <div className={styles.ctaAccentLine} />
+          <h2 className={styles.ctaHeadline}>
+            {article.ctaText?.trim()
+              ? article.ctaText
+              : "Planning a trip to Georgia?"}
+          </h2>
+          <p className={styles.ctaSubtitle}>
+            Let us create the perfect journey for you — from mountain treks to
+            coastal escapes, every detail handled.
+          </p>
+          <Button as="a" href="/contact" variant="secondary">
+            Contact Us
+          </Button>
+        </div>
+      )}
     </div>
   );
 }

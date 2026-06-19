@@ -1,6 +1,6 @@
-"use client"; // This component is strictly for the client
+"use client";
 
-import { useAppContext } from "@/lib/AppContext"; // Correct path for your context
+import { useAppContext } from "@/lib/AppContext";
 import Button from "@/components/atoms/Button";
 import Title from "@/components/atoms/Title";
 import Paragraph from "@/components/atoms/Paragraph";
@@ -9,18 +9,14 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faPhone, faEnvelope } from "@fortawesome/free-solid-svg-icons";
 import { faWhatsapp } from "@fortawesome/free-brands-svg-icons";
 
-// This component now receives a simple string, not a promise.
 type ContactFormProps = {
   tourName?: string;
 };
 
-// The function is now SYNCHRONOUS. No more 'async'.
 export default function ContactForm({ tourName }: ContactFormProps) {
-  // It's now safe to call client-side hooks.
   const { contactEmail, contactPhone } = useAppContext();
   const phoneNumber = contactPhone.replace(/\s/g, "");
 
-  // The rest of the logic uses the 'tourName' prop directly.
   const whatsappMessage = tourName
     ? `Hello! I'm interested in the "${tourName}" tour.`
     : "Hello! I'm interested in learning more about your tours.";
@@ -33,11 +29,11 @@ export default function ContactForm({ tourName }: ContactFormProps) {
     <>
       {tourName && (
         <Title level={2} className={styles.personalizedTitle}>
-          Inquiring about the "{tourName}" tour?
+          Inquiring about the &ldquo;{tourName}&rdquo; tour?
         </Title>
       )}
       <Paragraph className={styles.intro}>
-        We're excited to help you plan your Georgian adventure. Choose your
+        We&apos;re excited to help you plan your Georgian adventure. Choose your
         preferred way to connect below.
       </Paragraph>
 

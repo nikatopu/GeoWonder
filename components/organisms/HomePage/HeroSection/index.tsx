@@ -1,21 +1,41 @@
 "use client";
 
 import React from "react";
-import Image from "next/image";
 import styles from "./HeroSection.module.scss";
-import Heading from "@/components/atoms/Title";
 import Button from "@/components/atoms/Button";
 import { motion } from "framer-motion";
 
+const container = {
+  hidden: {},
+  show: {
+    transition: {
+      staggerChildren: 0.2,
+      delayChildren: 0.5,
+    },
+  },
+};
+
+const lineReveal = {
+  hidden: { y: "110%", opacity: 0 },
+  show: {
+    y: 0,
+    opacity: 1,
+    transition: { duration: 1.0, ease: [0.22, 1, 0.36, 1] },
+  },
+};
+
+const fadeUp = {
+  hidden: { opacity: 0, y: 24 },
+  show: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.9, ease: [0.22, 1, 0.36, 1] },
+  },
+};
+
 const HeroSection = () => {
   return (
-    <motion.section
-      className={styles.hero}
-      initial={{ opacity: 0 }}
-      whileInView={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      viewport={{ once: true }}
-    >
+    <section className={styles.hero}>
       <div className={styles.videoContainer}>
         <video
           autoPlay
@@ -23,36 +43,58 @@ const HeroSection = () => {
           muted
           playsInline
           preload="none"
-          webkit-playsinline="true"
           poster="/placeholder.jpg"
           className={styles.backgroundVideo}
         >
           <source src="/videos/georgia-hero.mp4" type="video/mp4" />
-          Your browser does not support the video tag.
         </video>
       </div>
+      <div className={styles.overlay} />
 
-      <div className={styles.content}>
-        <div className={styles.logoContainer}>
-          <Image
-            src="/geowonder-text-only.png"
-            alt="GeoWonder Logo"
-            width={199}
-            height={26}
-            priority={true}
-            className={styles.logo}
-          />
+      <motion.div
+        className={styles.content}
+        variants={container}
+        initial="hidden"
+        animate="show"
+      >
+        <div className={styles.lineWrap}>
+          <motion.span variants={lineReveal} className={styles.eyebrow}>
+            GeoWonder &middot; Georgia
+          </motion.span>
         </div>
-        <Heading level={2} className={styles.tagline}>
-          Georgia is not a country you visit.
-          <br />
-          It's an experience you live.
-        </Heading>
-        <Button as="a" href="/tours" variant="primary">
-          Begin Your Journey
-        </Button>
-      </div>
-    </motion.section>
+
+        <div className={styles.lineWrap}>
+          <motion.h1 variants={lineReveal} className={styles.headlinePrimary}>
+            Georgia is not a country
+          </motion.h1>
+        </div>
+        <div className={styles.lineWrap}>
+          <motion.h1 variants={lineReveal} className={styles.headlineSecondary}>
+            you visit.
+          </motion.h1>
+        </div>
+
+        <motion.p variants={fadeUp} className={styles.tagline}>
+          It&apos;s an experience you live.
+        </motion.p>
+
+        <motion.div variants={fadeUp}>
+          <Button as="a" href="/tours" variant="primary">
+            Begin Your Journey
+          </Button>
+        </motion.div>
+      </motion.div>
+
+      <motion.div
+        className={styles.scrollIndicator}
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 2.4, duration: 1.2 }}
+      >
+        <div className={styles.scrollLine} />
+        <span className={styles.scrollLabel}>Scroll</span>
+      </motion.div>
+    </section>
   );
 };
 

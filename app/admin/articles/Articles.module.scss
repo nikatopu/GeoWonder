@@ -1,0 +1,111 @@
+.pageHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid rgba(2, 8, 0, 0.08);
+
+  h1 {
+    margin: 0;
+    font-family: var(--title-font);
+    font-size: 1.6rem;
+    letter-spacing: 0.04em;
+    color: var(--text-color);
+  }
+}
+
+.tableWrap {
+  background: #fff;
+  border: 1px solid rgba(2, 8, 0, 0.08);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--body-font);
+  font-size: 0.97rem;
+
+  thead {
+    background: #fafaf7;
+
+    th {
+      padding: 0.85rem 1.25rem;
+      text-align: left;
+      font-family: var(--title-font);
+      font-size: 0.65rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(2, 8, 0, 0.45);
+      font-weight: 600;
+      border-bottom: 1px solid rgba(2, 8, 0, 0.08);
+    }
+  }
+
+  tbody {
+    tr {
+      border-bottom: 1px solid rgba(2, 8, 0, 0.05);
+
+      &:last-child {
+        border-bottom: none;
+      }
+
+      &:hover {
+        background: #fafaf7;
+      }
+    }
+
+    td {
+      padding: 1rem 1.25rem;
+      color: var(--text-color);
+      vertical-align: middle;
+    }
+  }
+}
+
+.titleCell {
+  font-weight: 500;
+}
+
+.dateCell {
+  color: rgba(2, 8, 0, 0.45);
+  font-size: 0.9rem;
+  white-space: nowrap;
+}
+
+.ctaBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--title-font);
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.25rem 0.6rem;
+  border-radius: 2px;
+  font-weight: 600;
+}
+
+.ctaOn {
+  background: rgba(55, 94, 65, 0.1);
+  color: var(--primary-color);
+}
+
+.ctaOff {
+  background: rgba(2, 8, 0, 0.06);
+  color: rgba(2, 8, 0, 0.35);
+}
+
+.actionsCell {
+  text-align: right;
+}
+
+.emptyState {
+  padding: 3rem;
+  text-align: center;
+  font-family: var(--body-font);
+  color: rgba(2, 8, 0, 0.4);
+  font-size: 1rem;
+}

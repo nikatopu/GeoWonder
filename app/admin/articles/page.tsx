@@ -1,57 +1,67 @@
-// app/admin/page.tsx
 import prisma from "@/lib/prisma";
 import Link from "next/link";
+import Button from "@/components/atoms/Button";
 import { ArticleActions } from "../../../components/organisms/ArticleActions";
-import { TArticle } from "@/lib/types";
+import styles from "./Articles.module.scss";
 
-export const revalidate = 0; // Make sure the page is always dynamic
+export const revalidate = 0;
 
-export default async function AdminDashboardPage() {
-  const articles: TArticle[] = await prisma.article.findMany({
-    orderBy: {
-      createdAt: "desc",
-    },
+export default async function AdminArticlesPage() {
+  const articles = await prisma.article.findMany({
+    orderBy: { createdAt: "desc" },
   });
 
   return (
     <div>
-      <div
-        style={{
-          display: "flex",
-          justifyContent: "space-between",
-          alignItems: "center",
-          marginBottom: "2rem",
-        }}
-      >
-        <h1>Admin Dashboard</h1>
-        <Link href="/admin/new-article" className="contact-button">
-          Create New Article
-        </Link>
+      <div className={styles.pageHeader}>
+        <h1>Articles</h1>
+        <Button as="a" href="/admin/new-article">
+          New Article
+        </Button>
       </div>
 
-      <h2>Manage Articles</h2>
-      <table style={{ width: "100%", borderCollapse: "collapse" }}>
-        <thead>
-          <tr style={{ borderBottom: "1px solid #ccc" }}>
-            <th style={{ textAlign: "left", padding: "8px" }}>Title</th>
-            <th style={{ textAlign: "left", padding: "8px" }}>Created At</th>
-            <th style={{ textAlign: "right", padding: "8px" }}>Actions</th>
-          </tr>
-        </thead>
-        <tbody>
-          {articles.map((article) => (
-            <tr key={article.id} style={{ borderBottom: "1px solid #eee" }}>
-              <td style={{ padding: "8px" }}>{article.title}</td>
-              <td style={{ padding: "8px" }}>
-                {new Date(article.createdAt).toLocaleDateString()}
-              </td>
-              <td style={{ padding: "8px", textAlign: "right" }}>
-                <ArticleActions articleId={article.id} />
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
+      <div className={styles.tableWrap}>
+        {articles.length === 0 ? (
+          <p className={styles.emptyState}>No articles yet. Create your first one.</p>
+        ) : (
+          <table className={styles.table}>
+            <thead>
+              <tr>
+                <th>Title</th>
+                <th>CTA</th>
+                <th>Published</th>
+                <th className={styles.actionsCell}>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              {articles.map((article) => (
+                <tr key={article.id}>
+                  <td className={styles.titleCell}>
+                    <Link href={`/articles/${article.slug}`} target="_blank">
+                      {article.title}
+                    </Link>
+                  </td>
+                  <td>
+                    <span className={`${styles.ctaBadge} ${article.ctaEnabled ? styles.ctaOn : styles.ctaOff}`}>
+                      {article.ctaEnabled ? "CTA On" : "CTA Off"}
+                    </span>
+                  </td>
+                  <td className={styles.dateCell}>
+                    {new Date(article.createdAt).toLocaleDateString("en-US", {
+                      year: "numeric",
+                      month: "short",
+                      day: "numeric",
+                    })}
+                  </td>
+                  <td className={styles.actionsCell}>
+                    <ArticleActions articleId={article.id} />
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        )}
+      </div>
     </div>
   );
 }

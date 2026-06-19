@@ -11,11 +11,13 @@ const CtaSection = () => {
     <section className={styles.section}>
       <motion.div
         className={styles.content}
-        initial={{ opacity: 0, y: 50 }}
+        initial={{ opacity: 0, y: 40 }}
         whileInView={{ opacity: 1, y: 0 }}
-        exit={{ opacity: 0 }}
+        transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
         viewport={{ once: true }}
       >
+        <div className={styles.accentLine} />
+        <span className={styles.eyebrow}>Ready to Travel?</span>
         <Heading level={2}>Your Georgian Story Begins Here.</Heading>
         <Paragraph>
           We look forward to welcoming you to Georgia and making your journey
@@ -28,4 +30,5 @@ const CtaSection = () => {
     </section>
   );
 };
+
 export default CtaSection;

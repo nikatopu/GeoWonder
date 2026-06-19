@@ -1,33 +1,117 @@
 .articleContainer {
-  max-width: 800px; // Optimal width for reading
-  margin: 4rem auto;
+  max-width: 760px;
+  margin: 3rem auto 7rem;
   padding: 0 1.5rem;
 }
 
-.articleHeader {
-  text-align: center;
+.backLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--title-font);
+  font-size: 0.65rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(2, 8, 0, 0.45);
+  text-decoration: none;
   margin-bottom: 3rem;
-  border-bottom: 1px solid #ddd;
-  padding-bottom: 2rem;
+  transition: color 0.2s ease;
+
+  &::before {
+    content: "←";
+    font-size: 0.8rem;
+  }
+
+  &:hover {
+    color: var(--primary-color);
+    text-decoration: none;
+  }
+}
+
+.articleHeader {
+  margin-bottom: 4rem;
+  padding-bottom: 3rem;
+  border-bottom: 1px solid rgba(55, 94, 65, 0.15);
+}
+
+.eyebrow {
+  display: block;
+  font-family: var(--title-font);
+  font-size: 0.65rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--accent-color);
+  margin-bottom: 1.25rem;
 }
 
 .title {
   font-family: var(--title-font);
-  font-size: 3rem;
-  line-height: 1.2;
+  font-size: clamp(2rem, 5vw, 2.75rem);
+  line-height: 1.22;
+  letter-spacing: 0.03em;
+  color: var(--text-color);
+  margin-bottom: 1.5rem;
+}
+
+.accentLine {
+  width: 40px;
+  height: 2px;
+  background: var(--accent-color);
+  margin: 1.75rem 0;
 }
 
 .meta {
   font-family: var(--title-font);
-  color: var(--primary-color);
-  margin-top: 1rem;
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(2, 8, 0, 0.4);
+  margin: 0;
 }
 
-// This is where we style the raw HTML content from the database
+.ctaBlock {
+  margin-top: 4rem;
+  padding: 3rem 2.5rem;
+  background: var(--primary-color);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.25rem;
+
+  @media (max-width: 768px) {
+    padding: 2.25rem 1.5rem;
+  }
+}
+
+.ctaAccentLine {
+  width: 36px;
+  height: 2px;
+  background: var(--accent-color);
+  flex-shrink: 0;
+}
+
+.ctaHeadline {
+  font-family: var(--title-font);
+  font-size: clamp(1.4rem, 3vw, 1.9rem);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.25;
+  color: var(--background-color);
+  margin: 0;
+}
+
+.ctaSubtitle {
+  font-family: var(--body-font);
+  font-size: 1.05rem;
+  color: rgba(248, 244, 233, 0.65);
+  line-height: 1.7;
+  margin: 0;
+}
+
 .articleContent {
   font-family: var(--body-font);
-  font-size: 1.1rem;
-  line-height: 1.8;
+  font-size: 1.15rem;
+  line-height: 1.85;
   color: var(--text-color);
 
   h1,
@@ -36,18 +120,21 @@
   h4 {
     font-family: var(--title-font);
     font-weight: 700;
-    margin: 2.5rem 0 1rem 0;
+    letter-spacing: 0.04em;
+    margin: 3rem 0 1.25rem 0;
+    color: var(--text-color);
   }
 
   h2 {
-    font-size: 2rem;
+    font-size: 1.9rem;
   }
+
   h3 {
-    font-size: 1.5rem;
+    font-size: 1.4rem;
   }
 
   p {
-    margin-bottom: 1.5rem;
+    margin-bottom: 1.75rem;
   }
 
   a {
@@ -57,7 +144,7 @@
     transition: color 0.2s;
 
     &:hover {
-      color: adjust(#a73e2b, 10%);
+      color: var(--primary-color);
     }
   }
 
@@ -69,7 +156,7 @@
   ul,
   ol {
     padding-left: 2rem;
-    margin-bottom: 1.5rem;
+    margin-bottom: 1.75rem;
   }
 
   li {
@@ -77,17 +164,19 @@
   }
 
   blockquote {
-    border-left: 4px solid var(--accent-color);
-    padding-left: 1.5rem;
-    margin: 2rem 0;
+    border-left: 3px solid var(--accent-color);
+    padding-left: 1.75rem;
+    margin: 2.5rem 0;
     font-style: italic;
-    color: #555;
+    color: rgba(2, 8, 0, 0.65);
+    font-size: 1.2rem;
+    line-height: 1.8;
   }
 
   img {
     max-width: 100%;
     height: auto;
-    border-radius: 8px;
-    margin: 2rem 0;
+    border-radius: 2px;
+    margin: 2.5rem 0;
   }
 }

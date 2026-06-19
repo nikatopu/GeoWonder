@@ -23,13 +23,17 @@ export default async function ArticlesPage() {
 
   return (
     <div className={styles.pageContainer}>
-      <Title level={1} className={styles.title}>
-        GeoWonder Journal
-      </Title>
-      <Paragraph className={styles.intro}>
-        Tips, stories, and guides to help you plan your Georgian adventure,
-        written by our local experts.
-      </Paragraph>
+      <div className={styles.pageHeader}>
+        <span className={styles.eyebrow}>GeoWonder</span>
+        <Title level={1} className={styles.title}>
+          GeoWonder Journal
+        </Title>
+        <Paragraph className={styles.intro}>
+          Tips, stories, and guides to help you plan your Georgian adventure,
+          written by our local experts.
+        </Paragraph>
+        <div className={styles.accentLine} />
+      </div>
 
       {articles.length === 0 && (
         <Paragraph className={styles.noArticles}>No articles found.</Paragraph>

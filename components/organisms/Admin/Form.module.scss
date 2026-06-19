@@ -1,58 +1,65 @@
 .form {
   background-color: #fff;
-  padding: 2.5rem;
-  border-radius: 12px;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.07);
+  padding: 2rem 2.5rem;
+  border: 1px solid rgba(2, 8, 0, 0.08);
+  border-radius: 2px;
   max-width: 900px;
-  margin: 2rem auto;
+}
 
-  %input-base {
-    width: 100%;
-    padding: 12px 15px;
-    border-radius: 8px;
-    border: 1px solid #ccc;
+%input-base {
+  width: 100%;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid rgba(2, 8, 0, 0.18);
+  border-radius: 2px;
+  font-family: var(--body-font);
+  font-size: 1rem;
+  color: var(--text-color);
+  background: #fff;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  box-sizing: border-box;
+
+  &:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(55, 94, 65, 0.1);
+  }
+}
+
+input[type="text"],
+input[type="email"],
+input[type="url"],
+input[type="tel"],
+input[type="number"] {
+  @extend %input-base;
+}
+
+textarea {
+  @extend %input-base;
+  resize: vertical;
+  min-height: 80px;
+}
+
+input[type="file"] {
+  @extend %input-base;
+  cursor: pointer;
+
+  &::file-selector-button {
     font-family: var(--title-font);
-    font-size: 1rem;
-    transition: border-color 0.2s, box-shadow 0.2s;
-
-    &:focus {
-      outline: none;
-      border-color: var(--primary-color);
-      box-shadow: 0 0 0 3px rgba(107, 125, 71, 0.2); // Primary color with opacity
-    }
-  }
-
-  input[type="text"] {
-    @extend %input-base;
-  }
-
-  textarea {
-    @extend %input-base;
-    resize: vertical; // Allow vertical resizing
-    min-height: 80px;
-  }
-
-  // Specific styling for file inputs
-  input[type="file"] {
-    border-color: #ddd;
-    padding: 10px;
+    font-weight: 600;
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.5rem 0.9rem;
+    border-radius: 2px;
+    border: none;
+    background-color: var(--primary-color);
+    color: #fff;
     cursor: pointer;
+    margin-right: 1rem;
+    transition: background-color 0.2s;
 
-    &::file-selector-button {
-      font-family: var(--title-font);
-      font-weight: 600;
-      padding: 8px 12px;
-      border-radius: 6px;
-      border: none;
-      background-color: var(--primary-color);
-      color: #fff;
-      cursor: pointer;
-      margin-right: 1rem;
-      transition: background-color 0.2s;
-
-      &:hover {
-        background-color: adjust(#6b7d47, 7%);
-      }
+    &:hover {
+      background-color: #2d4d35;
     }
   }
 }
@@ -60,7 +67,7 @@
 .formSection {
   margin-bottom: 2.5rem;
   padding-bottom: 2.5rem;
-  border-bottom: 1px solid #e0e0e0;
+  border-bottom: 1px solid rgba(2, 8, 0, 0.08);
 
   &:last-of-type {
     border-bottom: none;
@@ -69,10 +76,13 @@
 
   h2 {
     font-family: var(--title-font);
-    font-size: 1.5rem;
-    color: var(--primary-color);
-    margin-top: 0;
-    margin-bottom: 1.5rem;
+    font-size: 0.75rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(2, 8, 0, 0.45);
+    margin: 0 0 1.75rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid rgba(2, 8, 0, 0.06);
   }
 }
 
@@ -81,61 +91,71 @@
 
   label {
     display: block;
-    font-weight: 600;
     font-family: var(--title-font);
-    color: var(--text-color);
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(2, 8, 0, 0.55);
+    font-weight: 600;
     margin-bottom: 0.5rem;
   }
 }
 
-.error {
-  color: var(--secondary-color);
-  font-size: 0.875rem;
-  margin-top: 0.5rem;
-  font-weight: 600;
+.inputText {
+  @extend %input-base;
 }
 
-// Styles for image previews
+.error {
+  color: var(--secondary-color);
+  font-family: var(--body-font);
+  font-size: 0.85rem;
+  margin-top: 0.4rem;
+  font-weight: 500;
+}
+
 .previewImage {
   width: 150px;
   height: 100px;
   object-fit: cover;
-  border-radius: 8px;
-  margin-top: 1rem;
-  border: 2px solid #e0e0e0;
+  border-radius: 2px;
+  margin-top: 0.75rem;
+  border: 1px solid rgba(2, 8, 0, 0.1);
 }
 
 .previewGrid {
   margin-top: 1rem;
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-  gap: 1rem;
+  gap: 0.75rem;
 }
 
 .dynamicFieldset {
-  background: #f9fafb; // A slightly off-white background to distinguish it
-  border: 1px solid #e5e7eb;
-  border-radius: 8px;
+  background: #fafaf7;
+  border: 1px solid rgba(2, 8, 0, 0.08);
+  border-radius: 2px;
   padding: 1.5rem;
   margin-bottom: 1.5rem;
-  display: grid; // Use grid for better control over layout
-  gap: 1.5rem; // Consistent spacing between fields
+  display: grid;
+  gap: 1.25rem;
   position: relative;
 }
 
 .fieldsetTitle {
   font-family: var(--title-font);
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
   font-weight: 600;
-  color: var(--primary-color);
-  margin: -1.5rem -1.5rem 1rem -1.5rem; // Position at the top, bleeding to edges
-  padding: 1rem 1.5rem;
-  border-bottom: 1px solid #e5e7eb;
+  color: rgba(2, 8, 0, 0.45);
+  margin: -1.5rem -1.5rem 1rem -1.5rem;
+  padding: 0.75rem 1.5rem;
+  border-bottom: 1px solid rgba(2, 8, 0, 0.08);
+  background: #f5f4ee;
 }
 
-// Target the remove button specifically within this component
 .removeButton {
-  justify-self: start; // Align the button to the left
-  margin-top: 0; // Remove margin from inline style
-  padding: 8px 16px; // Make it slightly smaller than main buttons
-  font-size: 0.9rem;
+  justify-self: start;
+  margin-top: 0;
+  padding: 0.45rem 0.9rem;
+  font-size: 0.72rem;
 }
