@@ -18,7 +18,7 @@ const CtaSection = () => {
       >
         <div className={styles.accentLine} />
         <span className={styles.eyebrow}>Ready to Travel?</span>
-        <Heading level={2}>Your Georgian Story Begins Here.</Heading>
+        <Heading level={2}>Your Georgian Story Begins Here</Heading>
         <Paragraph>
           We look forward to welcoming you to Georgia and making your journey
           truly unforgettable.

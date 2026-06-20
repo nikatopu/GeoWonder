@@ -70,7 +70,7 @@ const HeroSection = () => {
         </div>
         <div className={styles.lineWrap}>
           <motion.h1 variants={lineReveal} className={styles.headlineSecondary}>
-            you visit.
+            you visit
           </motion.h1>
         </div>
 
