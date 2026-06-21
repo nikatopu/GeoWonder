@@ -163,6 +163,73 @@ a:hover {
   }
 }
 
+/* Q&A block */
+.article-qa {
+  margin: 2.5rem 0;
+  border-top: 2px solid var(--accent-color);
+
+  &::before {
+    content: "Frequently Asked Questions";
+    display: block;
+    font-family: var(--title-font);
+    font-size: 0.65rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--accent-color);
+    padding: 1rem 0 0.75rem;
+  }
+}
+
+.article-qa-item {
+  padding: 1.5rem 0;
+  border-bottom: 1px solid rgba(2, 8, 0, 0.08);
+}
+
+.article-qa-q {
+  font-family: var(--title-font);
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--primary-color);
+  margin: 0 0 0.75rem;
+  padding-left: 2rem;
+  position: relative;
+
+  &::before {
+    content: "Q";
+    position: absolute;
+    left: 0;
+    font-family: var(--title-font);
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    font-weight: 700;
+    color: var(--accent-color);
+    top: 0.2rem;
+  }
+}
+
+.article-qa-a {
+  font-family: var(--body-font);
+  font-size: 1.05rem;
+  line-height: 1.8;
+  color: rgba(2, 8, 0, 0.7);
+  margin: 0;
+  padding-left: 2rem;
+  position: relative;
+
+  &::before {
+    content: "A";
+    position: absolute;
+    left: 0;
+    font-family: var(--title-font);
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    font-weight: 700;
+    color: rgba(2, 8, 0, 0.3);
+    top: 0.2rem;
+  }
+}
+
 /* ─── Masonry Layout Styles ─────────────────────────────────────────────── */
 
 /* Masonry Layout Styles */

@@ -179,4 +179,65 @@
     border-radius: 2px;
     margin: 2.5rem 0;
   }
+
+  // Custom block overrides — higher specificity (module class + global class + element)
+  // beats the plain element rules above (module class + element)
+  :global(.article-callout) {
+    strong {
+      color: var(--accent-color);
+      font-weight: 600;
+    }
+    p {
+      color: rgba(248, 244, 233, 0.9);
+      margin-bottom: 1rem;
+    }
+    a {
+      color: var(--accent-color);
+      text-decoration: none;
+      font-weight: normal;
+      &:hover {
+        color: var(--accent-color);
+        text-decoration: none;
+      }
+    }
+  }
+
+  :global(.article-tip),
+  :global(.article-info) {
+    strong {
+      color: inherit;
+    }
+    p {
+      margin-bottom: 0;
+    }
+  }
+
+  :global(.article-tip) strong {
+    color: var(--accent-color);
+  }
+
+  :global(.article-info) strong {
+    color: var(--secondary-color);
+  }
+
+  :global(.article-quote) {
+    blockquote {
+      border-left: none;
+      padding-left: 0;
+      margin: 0 0 0.75rem;
+      font-size: clamp(1.35rem, 3vw, 1.8rem);
+      line-height: 1.55;
+      color: var(--primary-color);
+      font-style: italic;
+    }
+  }
+
+  :global(.article-qa-q) {
+    color: var(--primary-color);
+    font-weight: 700;
+  }
+
+  :global(.article-qa-a) {
+    color: rgba(2, 8, 0, 0.7);
+  }
 }

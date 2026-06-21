@@ -148,8 +148,73 @@ export function ArticleForm({ initialData }: ArticleFormProps) {
                   .article-quote { margin: 3rem auto; max-width: 680px; text-align: center; padding: 0 1rem; }
                   .article-quote blockquote { font-style: italic; font-size: 1.6rem; line-height: 1.55; color: #375e41; margin: 0 0 0.75rem; border: none; padding: 0; }
                   .article-quote cite { font-family: 'Cinzel', serif; font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(2,8,0,0.4); font-style: normal; }
+                  .article-qa { margin: 2.5rem 0; border-top: 2px solid #e8b542; }
+                  .article-qa::before { content: 'Frequently Asked Questions'; display: block; font-family: 'Cinzel', serif; font-size: 0.65rem; letter-spacing: 0.22em; text-transform: uppercase; color: #e8b542; padding: 1rem 0 0.75rem; }
+                  .article-qa-item { padding: 1.5rem 0; border-bottom: 1px solid rgba(2,8,0,0.08); }
+                  .article-qa-q { font-family: 'Cinzel', serif; font-size: 1.05rem; font-weight: 700; color: #375e41; margin: 0 0 0.75rem; padding-left: 2rem; position: relative; }
+                  .article-qa-q::before { content: 'Q'; position: absolute; left: 0; font-family: 'Cinzel', serif; font-size: 0.65rem; letter-spacing: 0.1em; font-weight: 700; color: #e8b542; top: 0.2rem; }
+                  .article-qa-a { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.05rem; line-height: 1.8; color: rgba(2,8,0,0.7); margin: 0; padding-left: 2rem; position: relative; }
+                  .article-qa-a::before { content: 'A'; position: absolute; left: 0; font-family: 'Cinzel', serif; font-size: 0.65rem; letter-spacing: 0.1em; font-weight: 700; color: rgba(2,8,0,0.3); top: 0.2rem; }
                 `,
                 setup: (editor: any) => {
+                  // Q&A context toolbar — appears when cursor is inside a Q&A item
+                  editor.ui.registry.addButton("qaAddItem", {
+                    text: "+ Add Q&A",
+                    tooltip: "Add a new question & answer below",
+                    onAction: () => {
+                      const node = editor.selection.getNode();
+                      const qaItem = node.closest
+                        ? node.closest(".article-qa-item")
+                        : null;
+                      if (!qaItem) return;
+                      const newItem = editor.dom.create(
+                        "div",
+                        { class: "article-qa-item" },
+                        '<p class="article-qa-q">Your question here?</p><p class="article-qa-a">Your answer here.</p>'
+                      );
+                      editor.dom.insertAfter(newItem, qaItem);
+                      const qEl = newItem.querySelector(".article-qa-q");
+                      if (qEl) editor.selection.setCursorLocation(qEl, 0);
+                      editor.nodeChanged();
+                    },
+                  });
+
+                  editor.ui.registry.addButton("qaRemoveItem", {
+                    text: "✕ Remove",
+                    tooltip: "Remove this Q&A item",
+                    onAction: () => {
+                      const node = editor.selection.getNode();
+                      const qaItem = node.closest
+                        ? node.closest(".article-qa-item")
+                        : null;
+                      if (!qaItem) return;
+                      const siblings =
+                        qaItem.parentElement?.querySelectorAll(
+                          ".article-qa-item"
+                        ) ?? [];
+                      if (siblings.length <= 1) return;
+                      const prev =
+                        qaItem.previousElementSibling ??
+                        qaItem.nextElementSibling;
+                      editor.dom.remove(qaItem);
+                      if (prev) editor.selection.setCursorLocation(prev, 0);
+                      editor.nodeChanged();
+                    },
+                  });
+
+                  editor.ui.registry.addContextToolbar("qaContextToolbar", {
+                    predicate: (node: Element) => {
+                      const el =
+                        node.nodeType === 3
+                          ? (node as any).parentElement
+                          : node;
+                      return !!el?.closest?.(".article-qa-item");
+                    },
+                    items: "qaAddItem qaRemoveItem",
+                    position: "node",
+                    scope: "node",
+                  });
+
                   editor.ui.registry.addMenuButton("insertBlock", {
                     text: "Insert Block",
                     tooltip: "Insert a styled content block",
@@ -188,6 +253,15 @@ export function ArticleForm({ initialData }: ArticleFormProps) {
                           onAction: () => {
                             editor.insertContent(
                               `<div class="article-quote"><blockquote>Enter your pull quote here — something memorable from the article.</blockquote><cite>— Source or attribution</cite></div>`
+                            );
+                          },
+                        },
+                        {
+                          type: "menuitem",
+                          text: "Q&A Block",
+                          onAction: () => {
+                            editor.insertContent(
+                              `<div class="article-qa"><div class="article-qa-item"><p class="article-qa-q">What is the best time to visit Georgia?</p><p class="article-qa-a">Spring (April–June) and autumn (September–November) offer the most pleasant weather for sightseeing and outdoor activities.</p></div><div class="article-qa-item"><p class="article-qa-q">Add your second question here?</p><p class="article-qa-a">Add the answer here.</p></div></div>`
                             );
                           },
                         },
