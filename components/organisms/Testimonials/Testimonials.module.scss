@@ -1,0 +1,118 @@
+.testimonialsSection {
+  padding: 100px 20px;
+  background: var(--background-color);
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: radial-gradient(circle at 20% 50%, rgba(55, 94, 65, 0.03) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(232, 181, 66, 0.03) 0%, transparent 50%);
+    pointer-events: none;
+  }
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 60px;
+
+  h2 {
+    font-family: var(--title-font);
+    letter-spacing: 0.05em;
+    color: var(--text-color);
+    margin-bottom: 16px;
+    font-size: clamp(2rem, 4vw, 2.5rem);
+  }
+
+  p {
+    font-family: var(--body-font);
+    color: rgba(2, 8, 0, 0.5);
+    font-size: 1.125rem;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+}
+
+.testimonialsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 30px;
+
+  @media (max-width: 768px) {
+    grid-template-columns: 1fr;
+  }rgba(255, 255, 255, 0.6);
+  padding: 32px;
+  border: 1px solid rgba(55, 94, 65, 0.1);
+  border-radius: 2px;
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+
+  &:hover {
+    transform: translateY(-4px);
+    border-color: rgba(232, 181, 66, 0.3);
+    box-shadow: 0 8px 24px rgba(55, 94, 65, 0.08 0.3s ease;
+
+  &:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+  }
+}
+
+.rating {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 16px;
+  font-size: 1.25rem;
+}
+
+.starFillvar(--accent-color);
+}
+
+.starEmpty {
+  color: rgba(232, 181, 66, 0.2);
+}
+
+.testimonialText {
+  font-family: var(--body-font);
+  color: var(--text-color);
+  font-style: italic;
+  font-size: 1.05rem;
+  line-height: 1.7;
+  margin-bottom: 20px;
+}
+
+.author {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(55, 94, 65, 0.1);
+}
+
+.authorName {
+  font-family: var(--title-font);
+  font-weight: 400;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--primary-color);
+}
+
+.location {
+  font-family: var(--body-font);
+  font-size: 0.875rem;
+  font-style: italic;
+  color: rgba(2, 8, 0, 0.4)75rem;
+  color: #6b7280;
+}

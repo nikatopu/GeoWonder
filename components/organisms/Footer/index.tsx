@@ -12,6 +12,7 @@ import {
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import style from "./Footer.module.scss";
 import { motion } from "framer-motion";
+import ReviewCTA from "@/components/organisms/ReviewCTA";
 
 const footerLinks = [
   { href: "/tours", label: "Tours" },
@@ -82,6 +83,10 @@ export default function Footer() {
             </a>
           </div>
         </div>
+      </div>
+
+      <div className={style.reviewSection}>
+        <ReviewCTA variant="compact" />
       </div>
 
       <div className={style.bottom}>
