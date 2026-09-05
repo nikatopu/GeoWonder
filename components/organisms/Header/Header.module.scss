@@ -173,3 +173,89 @@
     color: var(--accent-color);
   }
 }
+
+/* ─── Contact affordances ───────────────────────────────────────────────── */
+
+/* Desktop: a visible number is a trust signal whether or not anyone dials it. */
+.phoneLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 8px 16px;
+  border: 1px solid rgba(232, 181, 66, 0.35);
+  border-radius: 2px;
+  color: var(--accent-color) !important;
+  font-family: var(--title-font);
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: background-color 0.25s ease, border-color 0.25s ease;
+
+  /* Cancel the underline sweep the sibling nav links use. */
+  &::after {
+    display: none !important;
+  }
+
+  &:hover {
+    background-color: rgba(232, 181, 66, 0.1);
+    border-color: var(--accent-color);
+    text-decoration: none;
+  }
+
+  svg {
+    font-size: 0.85em;
+  }
+}
+
+.mobileMenuContact {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 3rem;
+  width: 100%;
+  max-width: 320px;
+}
+
+.mobileWhatsapp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 15px 24px;
+  border-radius: 2px;
+  background-color: #25d366;
+  color: #05300f !important;
+  font-family: var(--title-font);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+
+  svg {
+    font-size: 1.2em;
+  }
+
+  &:hover {
+    text-decoration: none;
+  }
+}
+
+.mobileCall {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  color: var(--accent-color) !important;
+  font-family: var(--title-font);
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: none;
+  }
+}

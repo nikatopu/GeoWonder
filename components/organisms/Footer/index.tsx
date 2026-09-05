@@ -13,6 +13,7 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import style from "./Footer.module.scss";
 import { motion } from "framer-motion";
 import ReviewCTA from "@/components/organisms/ReviewCTA";
+import CookiePreferencesButton from "@/components/organisms/CookieBanner/CookiePreferencesButton";
 
 const footerLinks = [
   { href: "/tours", label: "Tours" },
@@ -91,6 +92,12 @@ export default function Footer() {
 
       <div className={style.bottom}>
         <span>© {new Date().getFullYear()} GeoWonder. All rights reserved.</span>
+        <div className={style.legal}>
+          <Link href="/privacy">Privacy &amp; Cookies</Link>
+          <CookiePreferencesButton className={style.legalButton}>
+            Cookie Preferences
+          </CookiePreferencesButton>
+        </div>
       </div>
     </motion.footer>
   );

@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "next lint",
     "postinstall": "prisma generate",
-    "seed": "ts-node lib/scripts/seed.ts"
+    "seed": "ts-node lib/scripts/seed.ts",
+    "backfill-tour-slugs": "ts-node lib/scripts/backfill-tour-slugs.ts"
   },
   "dependencies": {
     "@dnd-kit/core": "^6.3.1",

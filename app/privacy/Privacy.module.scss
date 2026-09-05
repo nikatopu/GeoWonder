@@ -1,0 +1,137 @@
+.pageContainer {
+  background-color: var(--background-color);
+  padding: 6rem 1.5rem 5rem;
+  min-height: 70vh;
+
+  @media (max-width: 768px) {
+    padding: 4rem 1.25rem 3.5rem;
+  }
+}
+
+.content {
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.eyebrow {
+  display: block;
+  font-family: var(--title-font);
+  font-size: 0.68rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--accent-color);
+  margin-bottom: 1.25rem;
+}
+
+.title {
+  font-family: var(--title-font);
+  color: var(--text-color);
+  font-size: clamp(2.1rem, 4vw, 2.9rem);
+  letter-spacing: 0.04em;
+  line-height: 1.2;
+  margin: 0 0 1rem;
+}
+
+.divider {
+  width: 40px;
+  height: 2px;
+  background: var(--accent-color);
+  margin-bottom: 2.5rem;
+}
+
+.lead {
+  font-family: var(--body-font);
+  font-size: 1.25rem;
+  line-height: 1.75;
+  color: rgba(2, 8, 0, 0.7);
+  margin: 0 0 3rem;
+}
+
+.section {
+  margin-bottom: 3rem;
+
+  h2 {
+    font-family: var(--title-font);
+    font-size: 1.35rem;
+    letter-spacing: 0.04em;
+    color: var(--primary-color);
+    margin: 0 0 1rem;
+  }
+
+  p {
+    font-family: var(--body-font);
+    font-size: 1.08rem;
+    line-height: 1.8;
+    color: rgba(2, 8, 0, 0.72);
+    margin: 0 0 1rem;
+  }
+
+  a {
+    color: var(--primary-color);
+    border-bottom: 1px solid rgba(55, 94, 65, 0.3);
+    text-decoration: none;
+
+    &:hover {
+      border-color: var(--primary-color);
+      text-decoration: none;
+    }
+  }
+}
+
+.subheading {
+  font-family: var(--title-font);
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent-color);
+  margin: 2rem 0 0.75rem;
+}
+
+.list {
+  font-family: var(--body-font);
+  font-size: 1.08rem;
+  line-height: 1.8;
+  color: rgba(2, 8, 0, 0.72);
+  padding-left: 1.25rem;
+  margin: 0 0 1rem;
+
+  li {
+    margin-bottom: 0.85rem;
+  }
+
+  strong {
+    color: var(--primary-color);
+  }
+}
+
+.preferencesButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 13px 30px;
+  margin: 0.5rem 0 1.25rem;
+  border: 1px solid var(--primary-color);
+  border-radius: 2px;
+  background-color: transparent;
+  color: var(--primary-color);
+  font-family: var(--title-font);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.25s ease, color 0.25s ease,
+    transform 0.25s ease;
+
+  &:hover {
+    background-color: var(--primary-color);
+    color: var(--background-color);
+    transform: translateY(-2px);
+  }
+}
+
+.note {
+  font-size: 0.98rem !important;
+  color: rgba(2, 8, 0, 0.5) !important;
+  font-style: italic;
+}

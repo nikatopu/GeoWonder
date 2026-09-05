@@ -1,46 +1,52 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import Heading from "@/components/atoms/Title";
 import Paragraph from "@/components/atoms/Paragraph";
 import styles from "./TourCard.module.scss";
 import type { Tour } from "@prisma/client";
+import { tourHref } from "@/lib/tours";
 import { motion } from "framer-motion";
 
 type TourCardProps = {
-  tour: Pick<Tour, "title" | "shortDescription" | "featureImageUrl">;
-  onClick: () => void;
+  tour: Pick<
+    Tour,
+    "id" | "slug" | "title" | "shortDescription" | "featureImageUrl"
+  >;
   delay?: number;
 };
 
-const TourCard = ({ tour, onClick, delay = 0 }: TourCardProps) => {
+/**
+ * Links to the tour's own page rather than opening a modal, so each tour is a
+ * real URL that can be shared, indexed and landed on from search.
+ */
+const TourCard = ({ tour, delay = 0 }: TourCardProps) => {
   return (
     <motion.div
-      className={styles.card}
-      onClick={onClick}
-      onKeyDown={(e) => e.key === "Enter" && onClick()}
-      role="button"
-      tabIndex={0}
+      className={styles.cardWrapper}
       initial={{ opacity: 0, y: 50 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.25, delay }}
       exit={{ opacity: 0 }}
       viewport={{ once: true }}
     >
-      <div className={styles.imageContainer}>
-        <Image
-          src={tour.featureImageUrl}
-          alt={tour.title}
-          fill
-          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-          style={{ objectFit: "cover" }}
-        />
-      </div>
-      <div className={styles.content}>
-        <Heading level={3}>{tour.title}</Heading>
-        <Paragraph>{tour.shortDescription}</Paragraph>
-        <div className={styles.readMore}>Read More →</div>
-      </div>
+      <Link href={tourHref(tour)} className={styles.card}>
+        <div className={styles.imageContainer}>
+          <Image
+            src={tour.featureImageUrl}
+            alt={tour.title}
+            fill
+            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+            style={{ objectFit: "cover" }}
+          />
+        </div>
+        <div className={styles.content}>
+          <Heading level={3}>{tour.title}</Heading>
+          <Paragraph>{tour.shortDescription}</Paragraph>
+          <span className={styles.readMore}>Explore This Tour →</span>
+        </div>
+      </Link>
     </motion.div>
   );
 };

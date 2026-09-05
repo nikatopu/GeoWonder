@@ -1,6 +1,7 @@
 import prisma from "@/lib/prisma";
 import { NextRequest, NextResponse } from "next/server";
 import { del } from "@vercel/blob";
+import { ensureUniqueTourSlug } from "@/lib/tours.server";
 
 // GET a single tour for the edit page
 export async function GET(
@@ -107,6 +108,13 @@ export async function PUT(
       await del(currentTour.featureImageUrl);
     }
 
+    // Keep the URL in step with the title, but leave it alone if the title
+    // has not changed so existing links and search rankings survive edits.
+    const slug =
+      title === currentTour.title && currentTour.slug
+        ? currentTour.slug
+        : await ensureUniqueTourSlug(title, id);
+
     // --- Database Update Logic using a Transaction ---
     const updatedTour = await prisma.$transaction(async (tx) => {
       // 1. Delete all existing gallery images for this tour.
@@ -118,6 +126,7 @@ export async function PUT(
         where: { id },
         data: {
           title,
+          slug,
           shortDescription,
           longDescription,
           featureImageUrl,

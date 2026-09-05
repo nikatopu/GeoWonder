@@ -1,0 +1,294 @@
+/* ─── Hero ──────────────────────────────────────────────────────────────── */
+
+.hero {
+  position: relative;
+  height: 62vh;
+  min-height: 400px;
+  max-height: 640px;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+
+  @media (max-width: 768px) {
+    height: 52vh;
+    min-height: 340px;
+  }
+}
+
+.heroOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(2, 8, 0, 0.85) 0%,
+    rgba(2, 8, 0, 0.45) 45%,
+    rgba(2, 8, 0, 0.2) 100%
+  );
+}
+
+.heroContent {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 2rem 3.5rem;
+
+  @media (max-width: 768px) {
+    padding: 0 1.25rem 2.5rem;
+  }
+}
+
+.eyebrow {
+  display: block;
+  font-family: var(--title-font);
+  font-size: 0.68rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--accent-color);
+  margin-bottom: 1rem;
+}
+
+.heroTitle {
+  font-family: var(--title-font);
+  color: var(--background-color);
+  font-size: clamp(2rem, 5vw, 3.4rem);
+  letter-spacing: 0.03em;
+  line-height: 1.15;
+  margin: 0 0 1.25rem;
+}
+
+.accentLine {
+  width: 40px;
+  height: 2px;
+  background: var(--accent-color);
+  margin-bottom: 1.25rem;
+}
+
+.heroSubtitle {
+  font-family: var(--body-font);
+  font-size: clamp(1.05rem, 2vw, 1.3rem);
+  line-height: 1.7;
+  color: rgba(248, 244, 233, 0.85);
+  max-width: 60ch;
+  margin: 0;
+}
+
+.breadcrumbBar {
+  background-color: var(--background-color);
+  padding-top: 1.25rem;
+}
+
+/* ─── Body: description + enquiry card ──────────────────────────────────── */
+
+.body {
+  background-color: var(--background-color);
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 3rem 2rem 4.5rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  gap: 3.5rem;
+  align-items: start;
+
+  @media (max-width: 900px) {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+    padding: 2.5rem 1.25rem 3.5rem;
+  }
+}
+
+.description {
+  p {
+    font-family: var(--body-font);
+    font-size: 1.12rem;
+    line-height: 1.85;
+    color: rgba(2, 8, 0, 0.75);
+    margin: 0 0 1.5rem;
+  }
+}
+
+.enquiryCard {
+  background-color: var(--primary-color);
+  border-top: 3px solid var(--accent-color);
+  padding: 2.25rem 2rem;
+  position: sticky;
+  top: 90px;
+
+  @media (max-width: 900px) {
+    position: static;
+  }
+}
+
+.enquiryEyebrow {
+  display: block;
+  font-family: var(--title-font);
+  font-size: 0.62rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--accent-color);
+  margin-bottom: 0.85rem;
+}
+
+.enquiryTitle {
+  font-family: var(--title-font);
+  color: var(--background-color);
+  font-size: 1.5rem;
+  letter-spacing: 0.03em;
+  margin: 0 0 1rem;
+}
+
+.enquiryText {
+  font-family: var(--body-font);
+  font-size: 1.02rem;
+  line-height: 1.75;
+  color: rgba(248, 244, 233, 0.78);
+  margin: 0 0 1.75rem;
+}
+
+.enquiryActions {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.85rem;
+
+  a {
+    width: 100%;
+    box-sizing: border-box;
+  }
+}
+
+.whatsappButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 15px 30px;
+  border-radius: 2px;
+  background-color: #25d366;
+  color: #05300f;
+  font-family: var(--title-font);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: transform 0.25s ease, background-color 0.25s ease;
+
+  svg {
+    font-size: 1.25em;
+  }
+
+  &:hover {
+    transform: translateY(-2px);
+    background-color: #1fbe5a;
+    text-decoration: none;
+  }
+}
+
+/* ─── Gallery ───────────────────────────────────────────────────────────── */
+
+.gallery {
+  background-color: #f1ece0;
+  padding: 4.5rem 2rem;
+
+  @media (max-width: 768px) {
+    padding: 3rem 1.25rem;
+  }
+}
+
+.galleryHeader {
+  max-width: 1100px;
+  margin: 0 auto 2.5rem;
+}
+
+.galleryTitle {
+  font-family: var(--title-font);
+  color: var(--text-color);
+  font-size: clamp(1.7rem, 3vw, 2.2rem);
+  letter-spacing: 0.03em;
+  margin: 0 0 1rem;
+}
+
+.galleryInner {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* ─── Closing CTA ───────────────────────────────────────────────────────── */
+
+.closingCta {
+  background-color: var(--primary-color);
+  padding: 5rem 2rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  @media (max-width: 768px) {
+    padding: 3.5rem 1.25rem;
+  }
+
+  .accentLine {
+    margin-bottom: 1.5rem;
+  }
+}
+
+.closingEyebrow {
+  font-family: var(--title-font);
+  font-size: 0.68rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--accent-color);
+  margin-bottom: 1rem;
+}
+
+.closingTitle {
+  font-family: var(--title-font);
+  color: var(--background-color);
+  font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+  letter-spacing: 0.03em;
+  line-height: 1.25;
+  margin: 0 0 1rem;
+  max-width: 20ch;
+}
+
+.closingText {
+  font-family: var(--body-font);
+  font-size: 1.1rem;
+  line-height: 1.8;
+  color: rgba(248, 244, 233, 0.75);
+  max-width: 55ch;
+  margin: 0 0 2rem;
+}
+
+.closingActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+
+  @media (max-width: 560px) {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    max-width: 340px;
+  }
+}
+
+.backLink {
+  margin-top: 2.5rem;
+  font-family: var(--title-font);
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(248, 244, 233, 0.5);
+  text-decoration: none;
+  transition: color 0.25s ease;
+
+  &:hover {
+    color: var(--accent-color);
+    text-decoration: none;
+  }
+}

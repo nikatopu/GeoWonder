@@ -7,8 +7,6 @@ import Button from "@/components/atoms/Button";
 import TourCard from "@/components/organisms/TourCard";
 import TourCardSkeleton from "@/components/organisms/TourCard/TourCardSkeleton";
 import styles from "./Tours.module.scss";
-import Modal from "@/components/atoms/Modal";
-import ImageCarousel from "@/components/organisms/ImageCarousel";
 import type { Tour, TourImage } from "@prisma/client";
 import { AnimatePresence, motion } from "framer-motion";
 
@@ -22,9 +20,6 @@ type ToursViewProps = {
 
 export default function ToursView({ initialTours }: ToursViewProps) {
   const [tours, setTours] = useState<TourWithGallery[]>(initialTours ?? []);
-  const [selectedTour, setSelectedTour] = useState<TourWithGallery | null>(
-    null
-  );
   const [isLoading, setIsLoading] = useState(!initialTours);
 
   useEffect(() => {
@@ -60,8 +55,10 @@ export default function ToursView({ initialTours }: ToursViewProps) {
             Our Tours
           </Heading>
           <Paragraph className={styles.intro}>
-            Discover the best of Georgia with our expertly crafted tour packages.
-            Each journey is designed to be an unforgettable experience.
+            Every journey below is a starting point, not a fixed package. We
+            shape each one around your dates, your pace and the people
+            travelling with you — tell us what appeals and we will build it
+            properly.
           </Paragraph>
           <div className={styles.accentLine} />
         </div>
@@ -73,12 +70,7 @@ export default function ToursView({ initialTours }: ToursViewProps) {
                   <TourCardSkeleton key={index} />
                 ))
               : tours.map((tour, index) => (
-                  <TourCard
-                    key={tour.id}
-                    tour={tour}
-                    onClick={() => setSelectedTour(tour)}
-                    delay={0.15 * index}
-                  />
+                  <TourCard key={tour.id} tour={tour} delay={0.15 * index} />
                 ))}
           </AnimatePresence>
         </div>
@@ -96,33 +88,6 @@ export default function ToursView({ initialTours }: ToursViewProps) {
           </Button>
         </section>
       </motion.div>
-
-      <Modal
-        isOpen={!!selectedTour}
-        onClose={() => setSelectedTour(null)}
-        key={"modal"}
-      >
-        {selectedTour && (
-          <div>
-            <ImageCarousel slides={selectedTour.galleryImages} />
-            <div style={{ paddingTop: "1.5rem" }}>
-              <Heading level={2}>{selectedTour.title}</Heading>
-              <Paragraph>{selectedTour.longDescription}</Paragraph>
-              <Button
-                as="a"
-                href={`/contact?tour=${encodeURIComponent(
-                  selectedTour.title
-                )}&image=${encodeURIComponent(
-                  selectedTour.galleryImages[0]?.url
-                )}`}
-                style={{ marginTop: "1rem" }}
-              >
-                Inquire About This Tour
-              </Button>
-            </div>
-          </div>
-        )}
-      </Modal>
     </AnimatePresence>
   );
 }

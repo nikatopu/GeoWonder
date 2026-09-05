@@ -1,0 +1,266 @@
+.personalizedTitle {
+  font-family: var(--title-font);
+  color: var(--primary-color);
+  margin-top: 0;
+  margin-bottom: 1.5rem;
+  font-size: 1.4rem;
+  letter-spacing: 0.04em;
+}
+
+.intro {
+  font-family: var(--body-font);
+  color: rgba(2, 8, 0, 0.6);
+  font-size: 1.15rem;
+  line-height: 1.8;
+  margin-bottom: 2rem;
+}
+
+/* ─── Form ──────────────────────────────────────────────────────────────── */
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+
+  @media (max-width: 560px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  min-width: 0;
+}
+
+.label {
+  font-family: var(--title-font);
+  font-size: 0.64rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(2, 8, 0, 0.55);
+}
+
+.input,
+.select,
+.textarea {
+  width: 100%;
+  box-sizing: border-box;
+  font-family: var(--body-font);
+  font-size: 1.05rem;
+  color: var(--text-color);
+  background-color: rgba(255, 255, 255, 0.6);
+  border: 1px solid rgba(2, 8, 0, 0.15);
+  border-radius: 2px;
+  padding: 13px 15px;
+  transition: border-color 0.2s ease, background-color 0.2s ease,
+    box-shadow 0.2s ease;
+
+  &::placeholder {
+    color: rgba(2, 8, 0, 0.32);
+  }
+
+  &:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    background-color: #fff;
+    box-shadow: 0 0 0 3px rgba(55, 94, 65, 0.12);
+  }
+
+  &[aria-invalid="true"] {
+    border-color: var(--secondary-color);
+
+    &:focus {
+      box-shadow: 0 0 0 3px rgba(167, 62, 43, 0.12);
+    }
+  }
+}
+
+.select {
+  appearance: none;
+  cursor: pointer;
+  /* Chevron drawn inline so no extra asset request is needed. */
+  background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath fill='none' stroke='%23375e41' stroke-width='1.5' d='M1 1.5 6 6.5l5-5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 15px center;
+  background-size: 12px;
+  padding-right: 40px;
+
+  &:invalid,
+  option[value=""] {
+    color: rgba(2, 8, 0, 0.32);
+  }
+}
+
+.textarea {
+  resize: vertical;
+  min-height: 120px;
+  line-height: 1.6;
+}
+
+.error {
+  font-family: var(--body-font);
+  font-size: 0.92rem;
+  font-style: italic;
+  color: var(--secondary-color);
+}
+
+.submitButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  align-self: flex-start;
+  margin-top: 0.5rem;
+  padding: 16px 38px;
+  border: none;
+  border-radius: 2px;
+  background-color: #25d366; /* WhatsApp green — a recognised, trusted cue. */
+  color: #05300f;
+  font-family: var(--title-font);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform 0.25s ease, background-color 0.25s ease;
+
+  svg {
+    font-size: 1.25em;
+  }
+
+  &:hover {
+    transform: translateY(-2px);
+    background-color: #1fbe5a;
+    text-decoration: none;
+  }
+
+  &:disabled {
+    background-color: #cccccc;
+    color: rgba(2, 8, 0, 0.45);
+    cursor: not-allowed;
+    transform: none;
+  }
+
+  @media (max-width: 560px) {
+    align-self: stretch;
+  }
+}
+
+.reassurance {
+  font-family: var(--body-font);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: rgba(2, 8, 0, 0.45);
+}
+
+/* ─── Direct contact fallbacks ──────────────────────────────────────────── */
+
+.alternatives {
+  margin-top: 2.5rem;
+  padding-top: 1.75rem;
+  border-top: 1px solid rgba(2, 8, 0, 0.1);
+}
+
+.alternativesLabel {
+  display: block;
+  font-family: var(--title-font);
+  font-size: 0.62rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--accent-color);
+  margin-bottom: 1rem;
+}
+
+.alternativeLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 2rem;
+}
+
+.alternativeLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--body-font);
+  font-size: 1.05rem;
+  color: var(--primary-color);
+  text-decoration: none;
+  transition: color 0.2s ease;
+
+  svg {
+    font-size: 0.9em;
+    color: var(--accent-color);
+  }
+
+  &:hover {
+    color: var(--secondary-color);
+    text-decoration: none;
+  }
+}
+
+/* ─── Post-submit confirmation ──────────────────────────────────────────── */
+
+.confirmation {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.confirmationIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background-color: rgba(37, 211, 102, 0.15);
+  color: #1fbe5a;
+  font-size: 1.3rem;
+}
+
+.confirmationTitle {
+  font-family: var(--title-font);
+  color: var(--primary-color);
+  margin: 0;
+  font-size: 1.6rem;
+  letter-spacing: 0.03em;
+}
+
+.confirmationText {
+  font-family: var(--body-font);
+  color: rgba(2, 8, 0, 0.6);
+  font-size: 1.1rem;
+  line-height: 1.75;
+  margin: 0;
+}
+
+.confirmationButton {
+  margin-top: 0.25rem;
+}
+
+.resetLink {
+  background: none;
+  border: none;
+  padding: 0;
+  font-family: var(--body-font);
+  font-size: 1rem;
+  color: rgba(2, 8, 0, 0.5);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  transition: color 0.2s ease;
+
+  &:hover {
+    color: var(--primary-color);
+  }
+}

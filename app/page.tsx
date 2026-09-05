@@ -6,7 +6,6 @@ import ExperiencesSection from "@/components/organisms/HomePage/ExperiencesSecti
 import BeyondTourSection from "@/components/organisms/HomePage/BeyondTourSection";
 import CtaSection from "@/components/organisms/HomePage/CtaSection";
 import HeroSection from "@/components/organisms/HomePage/HeroSection";
-import ReviewCTA from "@/components/organisms/ReviewCTA";
 
 export default function HomePage() {
   return (
@@ -16,7 +15,6 @@ export default function HomePage() {
       <ServicesSection key={"services"} />
       <ExperiencesSection key={"experiences"} />
       <BeyondTourSection key={"beyond"} />
-      <ReviewCTA key={"review"} variant="full" />
       <CtaSection key={"cta"} />
     </main>
   );

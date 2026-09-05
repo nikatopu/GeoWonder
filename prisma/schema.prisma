@@ -48,6 +48,9 @@ model GalleryImage {
 model Tour {
   id               String       @id @default(cuid())
   title            String       @unique
+  // Nullable so it could be added to a populated table without a manual SQL step.
+  // Backfill with: npm run backfill-tour-slugs
+  slug             String?      @unique
   shortDescription String
   longDescription  String       @db.Text
   featureImageUrl  String

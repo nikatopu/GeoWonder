@@ -4,7 +4,10 @@ import Link from "next/link";
 import React, { useState, useEffect } from "react";
 import styles from "./Header.module.scss";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome"; // Make sure this is imported
-import { faXmark } from "@fortawesome/free-solid-svg-icons"; // Import the 'X' icon
+import { faXmark, faPhone } from "@fortawesome/free-solid-svg-icons";
+import { faWhatsapp } from "@fortawesome/free-brands-svg-icons";
+import { useAppContext } from "@/lib/AppContext";
+import { toDialableNumber, whatsappLink } from "@/lib/settings"; // Import the 'X' icon
 import Image from "next/image";
 import { motion } from "framer-motion";
 
@@ -17,6 +20,7 @@ const navLinks = [
 ];
 
 export default function Header() {
+  const { contactPhone } = useAppContext();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [scrolledUp, setScrolledUp] = useState(true);
 
@@ -81,6 +85,15 @@ export default function Header() {
               {link.label}
             </Link>
           ))}
+          {contactPhone && (
+            <a
+              href={`tel:${toDialableNumber(contactPhone)}`}
+              className={styles.phoneLink}
+            >
+              <FontAwesomeIcon icon={faPhone} />
+              {contactPhone}
+            </a>
+          )}
         </nav>
 
         {/* Burger Button for Mobile */}
@@ -115,6 +128,32 @@ export default function Header() {
               </Link>
             ))}
           </nav>
+
+          {contactPhone && (
+            <div className={styles.mobileMenuContact}>
+              <a
+                href={whatsappLink(
+                  contactPhone,
+                  "Hello! I'd like to ask about a tour in Georgia."
+                )}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={styles.mobileWhatsapp}
+                onClick={closeMenu}
+              >
+                <FontAwesomeIcon icon={faWhatsapp} />
+                Message us on WhatsApp
+              </a>
+              <a
+                href={`tel:${toDialableNumber(contactPhone)}`}
+                className={styles.mobileCall}
+                onClick={closeMenu}
+              >
+                <FontAwesomeIcon icon={faPhone} />
+                {contactPhone}
+              </a>
+            </div>
+          )}
         </div>
       )}
     </>

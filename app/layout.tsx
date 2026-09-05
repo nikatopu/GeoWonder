@@ -1,12 +1,17 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
+import type { Settings } from "@prisma/client";
 import Header from "@/components/organisms/Header";
 import Footer from "@/components/organisms/Footer";
 import "./global.scss";
 import { AppProvider } from "@/lib/AppContext";
+import { getSettings } from "@/lib/settings";
+import StickyContactBar from "@/components/organisms/StickyContactBar";
+import { ConsentProvider } from "@/lib/ConsentContext";
+import Analytics from "@/components/organisms/Analytics";
+import CookieBanner from "@/components/organisms/CookieBanner";
 import { AnimatePresence } from "framer-motion";
-import Script from "next/script";
 
-const organizationSchema = {
+const buildOrganizationSchema = (settings: Settings) => ({
   "@context": "https://schema.org",
   "@type": ["TravelAgency", "LocalBusiness"],
   name: "GeoWonder",
@@ -23,14 +28,16 @@ const organizationSchema = {
   contactPoint: {
     "@type": "ContactPoint",
     contactType: "customer service",
+    telephone: settings.contactPhone,
     availableLanguage: ["English", "Georgian"],
   },
-  sameAs: [
-    "https://www.instagram.com/geowonder",
-    "https://www.facebook.com/geowonder",
-  ],
+  telephone: settings.contactPhone,
+  email: settings.contactEmail,
+  sameAs: [settings.instagramUrl, settings.facebookUrl, settings.tiktokUrl].filter(
+    Boolean
+  ),
   areaServed: "Georgia",
-};
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.geowonder.tours"),
@@ -97,44 +104,44 @@ export const metadata: Metadata = {
       "Discover the beauty of Georgia with our unique tours, breathtaking landscapes, and authentic cultural experiences.",
     images: ["/geowonder-full.jpeg"],
   },
+};
+
+export const viewport: Viewport = {
   themeColor: "#6B7D47",
 };
 
-export default function RootLayout({
+// Keeps the settings query on an ISR schedule so pages stay statically
+// rendered instead of going dynamic just to read a phone number.
+export const revalidate = 3600;
+
+export default async function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  const settings = await getSettings();
+
   return (
     <html lang="en">
       <body>
-        <Script
-          async
-          src="https://www.googletagmanager.com/gtag/js?id=G-T535XJ9D4J"
-          strategy="afterInteractive"
-        ></Script>
-        <Script id="google-analytics" strategy="afterInteractive">
-          {`
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            gtag('js', new Date());
-
-            gtag('config', 'G-T535XJ9D4J');
-          `}
-        </Script>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify(organizationSchema),
+            __html: JSON.stringify(buildOrganizationSchema(settings)),
           }}
         />
-        <AppProvider>
-          <AnimatePresence mode="wait">
-            <Header key={"header"} />
-            <main>{children}</main>
-            <Footer key={"footer"} />
-          </AnimatePresence>
-        </AppProvider>
+        <ConsentProvider>
+          <Analytics />
+          <AppProvider initialSettings={settings}>
+            <AnimatePresence mode="wait">
+              <Header key={"header"} />
+              <main>{children}</main>
+              <Footer key={"footer"} />
+            </AnimatePresence>
+            <StickyContactBar />
+          </AppProvider>
+          <CookieBanner />
+        </ConsentProvider>
       </body>
     </html>
   );

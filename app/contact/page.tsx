@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Title from "@/components/atoms/Title";
 import ContactForm from "@/components/organisms/ContactForm";
+import FAQ from "@/components/organisms/FAQ";
+import { contactFaqs } from "@/lib/faqs";
 import styles from "./Contact.module.scss";
 
 type ContactPageProps = {
@@ -45,6 +47,11 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
           />
         </div>
       </div>
+      <FAQ
+        faqs={contactFaqs}
+        eyebrow="Before You Write"
+        heading="Questions people usually have"
+      />
     </div>
   );
 }

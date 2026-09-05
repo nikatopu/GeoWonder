@@ -1,0 +1,71 @@
+/* Mobile only — desktop keeps the phone number in the header instead. */
+
+.bar,
+.spacer {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .bar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 900;
+    display: flex;
+    gap: 1px;
+    background-color: rgba(2, 8, 0, 0.12);
+    box-shadow: 0 -4px 20px rgba(2, 8, 0, 0.16);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  /* Reserves the height the fixed bar covers, so the footer stays reachable. */
+  .spacer {
+    display: block;
+    height: calc(58px + env(safe-area-inset-bottom));
+  }
+
+  .action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    height: 58px;
+    font-family: var(--title-font);
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: background-color 0.2s ease;
+
+    &:hover,
+    &:active {
+      text-decoration: none;
+    }
+
+    svg {
+      font-size: 1.15em;
+    }
+  }
+
+  .whatsapp {
+    flex: 1 1 auto;
+    background-color: #25d366;
+    color: #05300f;
+
+    &:active {
+      background-color: #1fbe5a;
+    }
+  }
+
+  .call {
+    flex: 0 0 34%;
+    background-color: var(--primary-color);
+    color: var(--background-color);
+
+    &:active {
+      background-color: #2d4d35;
+    }
+  }
+}
