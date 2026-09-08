@@ -1,4 +1,4 @@
-%input-base {
+@mixin input-base {
   width: 100%;
   padding: 0.7rem 0.9rem;
   border: 1px solid rgba(2, 8, 0, 0.18);
@@ -31,17 +31,17 @@
   input[type="url"],
   input[type="tel"],
   input[type="number"] {
-    @extend %input-base;
+    @include input-base;
   }
 
   textarea {
-    @extend %input-base;
+    @include input-base;
     resize: vertical;
     min-height: 80px;
   }
 
   input[type="file"] {
-    @extend %input-base;
+    @include input-base;
     cursor: pointer;
 
     &::file-selector-button {
@@ -67,7 +67,7 @@
 }
 
 .inputText {
-  @extend %input-base;
+  @include input-base;
 }
 
 .formSection {
