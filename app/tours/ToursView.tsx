@@ -1,11 +1,14 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo } from "react";
 import Heading from "@/components/atoms/Title";
 import Paragraph from "@/components/atoms/Paragraph";
 import Button from "@/components/atoms/Button";
 import TourCard from "@/components/organisms/TourCard";
 import TourCardSkeleton from "@/components/organisms/TourCard/TourCardSkeleton";
+import SearchBar from "@/components/organisms/SearchBar";
+import Pagination from "@/components/organisms/Pagination";
+import { searchAndRank } from "@/lib/search";
 import styles from "./Tours.module.scss";
 import type { Tour, TourImage } from "@prisma/client";
 import { AnimatePresence, motion } from "framer-motion";
@@ -18,9 +21,13 @@ type ToursViewProps = {
   initialTours?: TourWithGallery[];
 };
 
+const PAGE_SIZE = 6;
+
 export default function ToursView({ initialTours }: ToursViewProps) {
   const [tours, setTours] = useState<TourWithGallery[]>(initialTours ?? []);
   const [isLoading, setIsLoading] = useState(!initialTours);
+  const [query, setQuery] = useState("");
+  const [page, setPage] = useState(1);
 
   useEffect(() => {
     if (initialTours) return;
@@ -39,6 +46,36 @@ export default function ToursView({ initialTours }: ToursViewProps) {
     };
     fetchTours();
   }, [initialTours]);
+
+  const results = useMemo(
+    () =>
+      searchAndRank(tours, query, [
+        (tour) => tour.title,
+        (tour) => tour.shortDescription,
+        (tour) => tour.longDescription,
+      ]),
+    [tours, query],
+  );
+
+  const totalPages = Math.max(1, Math.ceil(results.length / PAGE_SIZE));
+  const currentPage = Math.min(page, totalPages);
+  const visibleTours = results.slice(
+    (currentPage - 1) * PAGE_SIZE,
+    currentPage * PAGE_SIZE,
+  );
+
+  const handleQueryChange = (value: string) => {
+    setQuery(value);
+    setPage(1);
+  };
+
+  function handlePageChange(newPage: number) {
+    setPage(newPage);
+    const tourGrid = document.getElementById("tour-grid");
+    if (tourGrid) {
+      tourGrid.scrollIntoView({ behavior: "smooth" });
+    }
+  }
 
   return (
     <AnimatePresence>
@@ -63,17 +100,42 @@ export default function ToursView({ initialTours }: ToursViewProps) {
           <div className={styles.accentLine} />
         </div>
 
-        <div className={styles.grid}>
+        {!isLoading && (
+          <div className={styles.toolbar}>
+            <SearchBar
+              value={query}
+              onChange={handleQueryChange}
+              placeholder="Search tours..."
+            />
+          </div>
+        )}
+
+        {!isLoading && results.length === 0 && (
+          <Paragraph className={styles.noTours}>
+            {query ? `No tours found for "${query}".` : "No tours found."}
+          </Paragraph>
+        )}
+
+        <div className={styles.grid} id="tour-grid">
           <AnimatePresence>
             {isLoading
               ? Array.from({ length: 6 }).map((_, index) => (
                   <TourCardSkeleton key={index} />
                 ))
-              : tours.map((tour, index) => (
+              : visibleTours.map((tour, index) => (
                   <TourCard key={tour.id} tour={tour} delay={0.15 * index} />
                 ))}
           </AnimatePresence>
         </div>
+
+        {!isLoading && (
+          <Pagination
+            currentPage={currentPage}
+            totalPages={totalPages}
+            onPageChange={handlePageChange}
+            className={styles.pagination}
+          />
+        )}
 
         <section className={styles.ctaSection}>
           <span className={styles.eyebrow}>Custom Experiences</span>

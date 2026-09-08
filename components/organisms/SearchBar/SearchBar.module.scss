@@ -1,0 +1,62 @@
+.searchBar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  max-width: 420px;
+  margin: 0 auto;
+}
+
+.icon {
+  position: absolute;
+  left: 1rem;
+  font-size: 0.9rem;
+  color: rgba(2, 8, 0, 0.4);
+  pointer-events: none;
+}
+
+.input {
+  width: 100%;
+  padding: 0.8rem 2.6rem;
+  border: 1px solid rgba(2, 8, 0, 0.18);
+  border-radius: 2px;
+  background: #fff;
+  font-family: var(--body-font);
+  font-size: 1.05rem;
+  color: var(--text-color);
+  transition: border-color 0.2s, box-shadow 0.2s;
+  box-sizing: border-box;
+
+  &::placeholder {
+    color: rgba(2, 8, 0, 0.4);
+  }
+
+  &::-webkit-search-cancel-button {
+    display: none;
+  }
+
+  &:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(55, 94, 65, 0.1);
+  }
+}
+
+.clearButton {
+  position: absolute;
+  right: 0.9rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: none;
+  padding: 0.3rem;
+  font-size: 0.8rem;
+  color: rgba(2, 8, 0, 0.4);
+  cursor: pointer;
+  transition: color 0.2s;
+
+  &:hover {
+    color: var(--secondary-color);
+  }
+}

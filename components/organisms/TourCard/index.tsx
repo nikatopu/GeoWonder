@@ -28,7 +28,6 @@ const TourCard = ({ tour, delay = 0 }: TourCardProps) => {
       initial={{ opacity: 0, y: 50 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.25, delay }}
-      exit={{ opacity: 0 }}
       viewport={{ once: true }}
     >
       <Link href={tourHref(tour)} className={styles.card}>

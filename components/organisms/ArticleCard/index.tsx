@@ -27,7 +27,6 @@ const ArticleCard = ({ article, delay = 0 }: ArticleCardProps) => {
       initial={{ opacity: 0, y: 50 }}
       whileInView={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.25, delay }}
-      exit={{ opacity: 0 }}
       viewport={{ once: true }}
     >
       <div className={styles.content}>

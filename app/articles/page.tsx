@@ -2,9 +2,8 @@ import type { Metadata } from "next";
 import prisma from "@/lib/prisma";
 import Title from "@/components/atoms/Title";
 import Paragraph from "@/components/atoms/Paragraph";
-import ArticleCard from "@/components/organisms/ArticleCard";
+import ArticlesView from "./ArticlesView";
 import styles from "./Articles.module.scss";
-import { AnimatePresence } from "framer-motion";
 
 export const metadata: Metadata = {
   title: "Blog",
@@ -35,21 +34,7 @@ export default async function ArticlesPage() {
         <div className={styles.accentLine} />
       </div>
 
-      {articles.length === 0 && (
-        <Paragraph className={styles.noArticles}>No articles found.</Paragraph>
-      )}
-
-      <div className={styles.grid}>
-        {articles &&
-          articles.length > 0 &&
-          articles.map((article, index) => (
-            <ArticleCard
-              key={article.id}
-              article={article}
-              delay={index * 0.15}
-            />
-          ))}
-      </div>
+      <ArticlesView articles={articles} />
     </div>
   );
 }
