@@ -107,7 +107,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#6B7D47",
+  themeColor: "#375E41",
 };
 
 // Keeps the settings query on an ISR schedule so pages stay statically

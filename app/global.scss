@@ -1,11 +1,36 @@
 @import url("https://fonts.googleapis.com/css2?family=Cinzel:wght@400..900&family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&display=swap");
 
 :root {
-  --text-color: #020800;
+  --text-color: #14170f;
+  --text-muted: #6b6656;
   --background-color: #f8f4e9;
+  --background-deep: #f1ead9;
+
   --primary-color: #375e41;
+  --primary-color-dark: #24402b;
+  --primary-color-tint: #e8efe8;
+
   --secondary-color: #a73e2b;
+  --secondary-color-dark: #7e2f20;
+
   --accent-color: #e8b542;
+  --accent-color-dark: #c79a34;
+
+  /* WhatsApp's own brand green — a fixed exception, defined once instead of
+     hand-copied hex pairs scattered across every WhatsApp CTA. */
+  --whatsapp-color: #25d366;
+  --whatsapp-text: #05300f;
+
+  /* Radius scale: sharp/architectural (buttons, inputs, badges), a touch
+     softer for photography (cards, images), and fully round for icon
+     controls. Nothing outside this scale should hardcode its own radius. */
+  --radius-sm: 2px;
+  --radius-md: 6px;
+  --radius-full: 999px;
+
+  /* The site's one motion signature — reused by hand across every
+     scroll-reveal; documented here so new work matches it. */
+  --ease-signature: cubic-bezier(0.22, 1, 0.36, 1);
 
   --body-font: "Cormorant Garamond", serif;
   --title-font: "Cinzel", serif;
@@ -250,5 +275,5 @@ a:hover {
 .my-masonry-grid_column > div {
   background: #fff;
   margin-bottom: 20px;
-  border-radius: 4px;
+  border-radius: var(--radius-md);
 }

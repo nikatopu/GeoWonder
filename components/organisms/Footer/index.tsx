@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import Image from "next/image";
 import { useAppContext } from "@/lib/AppContext";
 import React from "react";
 import {
@@ -36,12 +35,7 @@ export default function Footer() {
       <div className={style.inner}>
         <div className={style.brand}>
           <Link href="/" className={style.logoLink}>
-            <Image
-              src="/geowonder-text-only.png"
-              alt="GeoWonder"
-              width={180}
-              height={23}
-            />
+            <span className={style.wordmark}>GeoWonder</span>
           </Link>
           <p className={style.tagline}>
             Unforgettable journeys through the heart of Georgia.

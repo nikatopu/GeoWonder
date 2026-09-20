@@ -1,20 +1,20 @@
 @keyframes pulse {
   0% {
-    background-color: #e0e0e0;
+    background-color: var(--background-deep);
   }
   50% {
-    background-color: #f0f0f0;
+    background-color: var(--background-color);
   }
   100% {
-    background-color: #e0e0e0;
+    background-color: var(--background-deep);
   }
 }
 
 .skeletonCard {
   background-color: #fff;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   overflow: hidden;
-  border: 1px solid #eee;
+  border: 1px solid rgba(20, 23, 15, 0.08);
   height: 100%;
   display: flex;
   flex-direction: column;
@@ -23,7 +23,7 @@
 .imagePlaceholder {
   height: 220px;
   width: 100%;
-  background-color: #e0e0e0;
+  background-color: var(--background-deep);
   animation: pulse 1.5s ease-in-out infinite;
 }
 
@@ -33,8 +33,8 @@
 }
 
 .textPlaceholder {
-  background-color: #e0e0e0;
-  border-radius: 4px;
+  background-color: var(--background-deep);
+  border-radius: var(--radius-sm);
   animation: pulse 1.5s ease-in-out infinite;
 }
 

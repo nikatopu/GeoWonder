@@ -1,6 +1,6 @@
 .embla {
   position: relative;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   overflow: hidden;
   max-width: 100%;
 }

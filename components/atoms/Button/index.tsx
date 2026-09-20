@@ -5,7 +5,7 @@ import Link from "next/link";
 type BaseProps = {
   children: React.ReactNode;
   className?: string;
-  variant?: "primary" | "secondary"; // New variant prop
+  variant?: "primary" | "secondary" | "whatsapp" | "ghost"; // New variant prop
   icon?: React.ReactNode; // New icon prop
 };
 

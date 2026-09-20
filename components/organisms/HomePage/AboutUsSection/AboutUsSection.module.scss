@@ -114,3 +114,21 @@
   color: rgba(2, 8, 0, 0.5);
   letter-spacing: 0.04em;
 }
+
+.softLink {
+  display: inline-block;
+  margin-top: 1.75rem;
+  font-family: var(--body-font);
+  font-style: italic;
+  font-weight: 600;
+  font-size: 1.05rem;
+  color: var(--secondary-color);
+  text-decoration: none;
+  position: relative;
+  z-index: 1;
+
+  &:hover {
+    color: var(--secondary-color-dark);
+    text-decoration: underline;
+  }
+}

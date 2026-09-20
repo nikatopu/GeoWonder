@@ -8,7 +8,6 @@ import { faXmark, faPhone } from "@fortawesome/free-solid-svg-icons";
 import { faWhatsapp } from "@fortawesome/free-brands-svg-icons";
 import { useAppContext } from "@/lib/AppContext";
 import { toDialableNumber, whatsappLink } from "@/lib/settings"; // Import the 'X' icon
-import Image from "next/image";
 import { motion } from "framer-motion";
 
 const navLinks = [
@@ -70,12 +69,7 @@ export default function Header() {
         exit={{ opacity: 0 }}
       >
         <Link href="/" className={styles.logo} onClick={closeMenu}>
-          <Image
-            src="/geowonder-text-only.png"
-            alt="GeoWonder Logo"
-            width={199}
-            height={25.5}
-          />
+          <span className={styles.wordmark}>GeoWonder</span>
         </Link>
 
         {/* Desktop Navigation */}

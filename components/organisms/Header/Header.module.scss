@@ -30,6 +30,17 @@
   }
 }
 
+/* Set in Cinzel rather than shipped as an image, so the wordmark actually
+   matches every headline on the site instead of the mismatched serif the
+   old logo file used. */
+.wordmark {
+  font-family: var(--title-font);
+  font-weight: 600;
+  font-size: 1.2rem;
+  letter-spacing: 0.06em;
+  color: var(--background-color);
+}
+
 .desktopNav {
   display: none;
   gap: 2.5rem;
@@ -96,7 +107,7 @@
     width: 1.6rem;
     height: 0.13rem;
     background: rgba(248, 244, 233, 0.8);
-    border-radius: 2px;
+    border-radius: var(--radius-sm);
     transition: all 0.3s linear;
     position: relative;
     transform-origin: 1px;
@@ -183,7 +194,7 @@
   gap: 0.5rem;
   padding: 8px 16px;
   border: 1px solid rgba(232, 181, 66, 0.35);
-  border-radius: 2px;
+  border-radius: var(--radius-sm);
   color: var(--accent-color) !important;
   font-family: var(--title-font);
   font-size: 0.68rem;
@@ -226,9 +237,9 @@
   width: 100%;
   box-sizing: border-box;
   padding: 15px 24px;
-  border-radius: 2px;
-  background-color: #25d366;
-  color: #05300f !important;
+  border-radius: var(--radius-sm);
+  background-color: var(--whatsapp-color);
+  color: var(--whatsapp-text) !important;
   font-family: var(--title-font);
   font-size: 0.72rem;
   font-weight: 700;

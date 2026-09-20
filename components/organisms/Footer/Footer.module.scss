@@ -42,6 +42,14 @@
   }
 }
 
+.wordmark {
+  font-family: var(--title-font);
+  font-weight: 600;
+  font-size: 1.35rem;
+  letter-spacing: 0.06em;
+  color: var(--background-color);
+}
+
 .tagline {
   font-family: var(--body-font);
   font-style: italic;

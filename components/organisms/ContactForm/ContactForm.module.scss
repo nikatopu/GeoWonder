@@ -121,9 +121,9 @@
   margin-top: 0.5rem;
   padding: 16px 38px;
   border: none;
-  border-radius: 2px;
-  background-color: #25d366; /* WhatsApp green — a recognised, trusted cue. */
-  color: #05300f;
+  border-radius: var(--radius-sm);
+  background-color: var(--whatsapp-color); /* WhatsApp green — a recognised, trusted cue. */
+  color: var(--whatsapp-text);
   font-family: var(--title-font);
   font-size: 0.74rem;
   font-weight: 700;

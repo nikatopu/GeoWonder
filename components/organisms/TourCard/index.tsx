@@ -43,7 +43,7 @@ const TourCard = ({ tour, delay = 0 }: TourCardProps) => {
         <div className={styles.content}>
           <Heading level={3}>{tour.title}</Heading>
           <Paragraph>{tour.shortDescription}</Paragraph>
-          <span className={styles.readMore}>Explore This Tour →</span>
+          <span className={styles.readMore}>Explore This Tour</span>
         </div>
       </Link>
     </motion.div>

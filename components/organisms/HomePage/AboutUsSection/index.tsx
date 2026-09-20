@@ -35,7 +35,7 @@ export default function AboutUsSection() {
         viewport={{ once: true }}
       >
         <Image
-          src="/geowonder-full.jpeg"
+          src="/background.jpg"
           alt="A beautiful Georgian landscape"
           fill
           sizes="50vw"
@@ -83,6 +83,10 @@ export default function AboutUsSection() {
             </motion.div>
           ))}
         </motion.div>
+
+        <a href="/tours" className={styles.softLink}>
+          Curious how we build an itinerary? See our tours &#8594;
+        </a>
       </div>
     </section>
   );

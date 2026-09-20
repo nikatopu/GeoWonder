@@ -4,9 +4,23 @@
   align-items: center;
   justify-content: center;
   text-align: center;
-  background-color: var(--text-color);
+  background-color: var(--primary-color-dark);
   color: var(--background-color);
   padding: 7rem 2rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.watermark {
+  position: absolute;
+  right: -60px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 420px;
+  height: 420px;
+  opacity: 0.06;
+  border-radius: 50%;
+  pointer-events: none;
 }
 
 .content {
@@ -38,6 +52,27 @@
   width: 40px;
   height: 2px;
   background: var(--accent-color);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  margin-top: 0.5rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.softLink {
+  font-family: var(--body-font);
+  font-style: italic;
+  font-size: 0.95rem;
+  color: rgba(248, 244, 233, 0.75);
+  text-decoration: underline;
+
+  &:hover {
+    color: var(--accent-color);
+  }
 }
 
 .eyebrow {

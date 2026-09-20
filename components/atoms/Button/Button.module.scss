@@ -4,7 +4,7 @@
   justify-content: center;
   gap: 0.6rem;
   padding: 14px 30px;
-  border-radius: 2px;
+  border-radius: var(--radius-sm);
   color: #fff;
   text-decoration: none;
   font-weight: 600;
@@ -33,14 +33,31 @@
 .primary {
   background-color: var(--primary-color);
   &:hover {
-    background-color: #2d4d35;
+    background-color: var(--primary-color-dark);
   }
 }
 
 .secondary {
   background-color: var(--secondary-color);
   &:hover {
-    background-color: #8e3525;
+    background-color: var(--secondary-color-dark);
+  }
+}
+
+.whatsapp {
+  background-color: var(--whatsapp-color);
+  color: var(--whatsapp-text);
+  &:hover {
+    background-color: var(--whatsapp-color);
+  }
+}
+
+.ghost {
+  background-color: transparent;
+  color: var(--primary-color);
+  border: 1px solid var(--primary-color);
+  &:hover {
+    background-color: var(--primary-color-tint);
   }
 }
 
