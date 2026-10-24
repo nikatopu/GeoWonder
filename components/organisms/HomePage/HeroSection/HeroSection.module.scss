@@ -42,7 +42,9 @@
 
 .eyebrow {
   display: block;
+  margin-top: 0;
   font-family: var(--title-font);
+  font-weight: 400;
   font-size: 0.72rem;
   letter-spacing: 0.24em;
   text-transform: uppercase;
@@ -63,6 +65,26 @@
 
 .headlineSecondary {
   margin-bottom: 1.75rem;
+}
+
+/* Movement only — the text is never transparent, so it counts for LCP at first paint. */
+.rise {
+  animation: rise 1s var(--ease-signature) both;
+}
+
+.riseLate {
+  animation-delay: 0.12s;
+}
+
+@keyframes rise {
+  from { transform: translateY(0.4em); }
+  to   { transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rise {
+    animation: none;
+  }
 }
 
 .tagline {

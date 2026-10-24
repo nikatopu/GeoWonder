@@ -1,6 +1,7 @@
 import prisma from "@/lib/prisma";
 import { NextRequest, NextResponse } from "next/server";
-import { ensureUniqueTourSlug } from "@/lib/tours.server";
+import { ensureUniqueTourSlug, seoFields } from "@/lib/tours.server";
+import { refreshSite } from "@/lib/revalidate";
 
 export async function POST(req: NextRequest) {
   try {
@@ -16,6 +17,7 @@ export async function POST(req: NextRequest) {
         shortDescription: data.shortDescription,
         longDescription: data.longDescription,
         featureImageUrl: data.featureImageUrl,
+        ...seoFields(data),
         galleryImages: {
           createMany: {
             data: data.galleryImages, // Expects an array of { url, title, description }
@@ -27,6 +29,7 @@ export async function POST(req: NextRequest) {
       },
     });
 
+    refreshSite(["/tours", `/tours/${newTour.slug}`]);
     return NextResponse.json(newTour, { status: 201 });
   } catch (error) {
     console.error(error);

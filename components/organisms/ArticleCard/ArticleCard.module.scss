@@ -77,3 +77,10 @@
     transition: transform 0.2s ease;
   }
 }
+
+.imageContainer {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  background-color: var(--background-deep);
+}

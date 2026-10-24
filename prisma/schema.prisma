@@ -20,6 +20,13 @@ model Article {
   content    String   // The HTML content
   ctaEnabled Boolean  @default(true)
   ctaText    String?
+  // SEO overrides — all optional; pages fall back to title/content when empty.
+  metaTitle       String?
+  metaDescription String?
+  featureImageUrl String?
+  featureImageAlt String?
+  // Old slugs 301 to the current one, so renames never break links or rankings.
+  previousSlugs   String[] @default([])
   createdAt  DateTime @default(now())
   updatedAt  DateTime @updatedAt
 
@@ -58,6 +65,15 @@ model Tour {
   createdAt        DateTime     @default(now())
   updatedAt        DateTime     @updatedAt
   position         Int          @default(0)
+  // SEO overrides — all optional; pages fall back to title/shortDescription.
+  metaTitle        String?
+  metaDescription  String?
+  // Short place name ("Kazbegi") used to find related articles.
+  region           String?
+  // Tour-specific questions: [{ question, answer }]. Falls back to lib/faqs.ts.
+  faqs             Json?
+  // Old slugs 301 to the current one, so renames never break links or rankings.
+  previousSlugs    String[]     @default([])
   
   @@map("tours")
 }

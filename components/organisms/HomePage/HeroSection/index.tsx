@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import { preload } from "react-dom";
 import styles from "./HeroSection.module.scss";
 import Button from "@/components/atoms/Button";
 import { motion } from "framer-motion";
@@ -16,6 +17,8 @@ import { whatsappLink } from "@/lib/settings";
  * full-size file anyway.
  */
 const HERO_VIDEO_DESKTOP = "/videos/georgia-hero.mp4";
+/** Painted before the video starts — usually the page's LCP, so it is preloaded. */
+const HERO_POSTER = "/hero-poster.webp";
 const HERO_VIDEO_MOBILE = "/videos/georgia-hero-lower.mp4";
 const DESKTOP_QUERY = "(min-width: 768px)";
 
@@ -25,18 +28,6 @@ const container = {
     transition: {
       staggerChildren: 0.2,
       delayChildren: 0.5,
-    },
-  },
-};
-
-const lineReveal = {
-  hidden: { y: "110%", opacity: 0 },
-  show: {
-    y: 0,
-    opacity: 1,
-    transition: {
-      duration: 1.0,
-      ease: [0.22, 1, 0.36, 1] as [number, number, number, number],
     },
   },
 };
@@ -55,6 +46,7 @@ const fadeUp = {
 
 const HeroSection = () => {
   const { contactPhone } = useAppContext();
+  preload(HERO_POSTER, { as: "image", fetchPriority: "high" });
   // Null until mounted, so the server never commits to the wrong file and no
   // video bytes are requested before we know which one to ask for.
   const [videoSrc, setVideoSrc] = useState<string | null>(null);
@@ -78,7 +70,7 @@ const HeroSection = () => {
           muted
           playsInline
           preload="none"
-          poster="/placeholder.jpg"
+          poster={HERO_POSTER}
           className={styles.backgroundVideo}
         />
       </div>
@@ -90,21 +82,25 @@ const HeroSection = () => {
         initial="hidden"
         animate="show"
       >
+        {/*
+          The headline is visible in the server HTML: it is the largest thing
+          on screen, so hiding it until hydration would hold back LCP. It
+          rises in with a CSS animation (transform only) instead.
+        */}
+        <h1 className={styles.eyebrow}>
+          Private Tours &amp; Local Guides in Georgia
+        </h1>
         <div className={styles.lineWrap}>
-          <motion.span variants={lineReveal} className={styles.eyebrow}>
-            GeoWonder &middot; Georgia
-          </motion.span>
-        </div>
-
-        <div className={styles.lineWrap}>
-          <motion.h1 variants={lineReveal} className={styles.headlinePrimary}>
+          <p className={`${styles.headlinePrimary} ${styles.rise}`}>
             Georgia is not a country
-          </motion.h1>
+          </p>
         </div>
         <div className={styles.lineWrap}>
-          <motion.h1 variants={lineReveal} className={styles.headlineSecondary}>
+          <p
+            className={`${styles.headlineSecondary} ${styles.rise} ${styles.riseLate}`}
+          >
             you visit
-          </motion.h1>
+          </p>
         </div>
 
         <motion.p variants={fadeUp} className={styles.tagline}>
@@ -124,6 +120,7 @@ const HeroSection = () => {
               target="_blank"
               rel="noopener noreferrer"
               className={styles.whatsappCta}
+              data-track="home_hero"
             >
               <FontAwesomeIcon icon={faWhatsapp} />
               Message us on WhatsApp

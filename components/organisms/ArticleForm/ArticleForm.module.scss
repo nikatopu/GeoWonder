@@ -133,3 +133,10 @@
   background: rgba(2, 8, 0, 0.08);
   margin: 0.25rem 0;
 }
+
+.hint {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-top: 0.35rem;
+}

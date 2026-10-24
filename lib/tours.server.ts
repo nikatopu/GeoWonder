@@ -1,4 +1,6 @@
+import { Prisma } from "@prisma/client";
 import prisma from "@/lib/prisma";
+import { parseFaqs } from "@/lib/faqs";
 import { toTourSlug } from "@/lib/tours";
 
 /**
@@ -25,4 +27,31 @@ export async function ensureUniqueTourSlug(
     candidate = `${base}-${suffix}`;
     suffix += 1;
   }
+}
+
+const optionalText = (value: unknown): string | null =>
+  typeof value === "string" && value.trim() ? value.trim() : null;
+
+/**
+ * The optional SEO fields from an admin form submission, sanitised. Only keys
+ * the form actually sent are returned, so older clients cannot wipe them.
+ */
+export function seoFields(data: Record<string, unknown>) {
+  const fields: {
+    metaTitle?: string | null;
+    metaDescription?: string | null;
+    region?: string | null;
+    faqs?: Prisma.InputJsonValue | typeof Prisma.DbNull;
+  } = {};
+
+  if ("metaTitle" in data) fields.metaTitle = optionalText(data.metaTitle);
+  if ("metaDescription" in data) {
+    fields.metaDescription = optionalText(data.metaDescription);
+  }
+  if ("region" in data) fields.region = optionalText(data.region);
+  if ("faqs" in data) {
+    const faqs = parseFaqs(data.faqs);
+    fields.faqs = faqs ?? Prisma.DbNull;
+  }
+  return fields;
 }

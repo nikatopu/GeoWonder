@@ -1,5 +1,6 @@
 "use client";
 
+import type React from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   faChevronLeft,
@@ -11,6 +12,11 @@ type PaginationProps = {
   currentPage: number;
   totalPages: number;
   onPageChange: (page: number) => void;
+  /**
+   * When given, pages render as real links (e.g. "/articles?page=2") so
+   * crawlers can reach every page; clicks are still handled client-side.
+   */
+  hrefForPage?: (page: number) => string;
   className?: string;
 };
 
@@ -39,11 +45,54 @@ function getPageItems(currentPage: number, totalPages: number) {
   return items;
 }
 
+type PageControlProps = {
+  page: number;
+  disabled?: boolean;
+  hrefForPage?: (page: number) => string;
+  onPageChange: (page: number) => void;
+  className: string;
+  "aria-label": string;
+  "aria-current"?: "page";
+  rel?: string;
+  children: React.ReactNode;
+};
+
+/** A page control: an anchor when `hrefForPage` is set, a button otherwise. */
+function PageControl({
+  page,
+  disabled,
+  hrefForPage,
+  onPageChange,
+  ...rest
+}: PageControlProps) {
+  if (hrefForPage && !disabled) {
+    return (
+      <a
+        {...rest}
+        href={hrefForPage(page)}
+        onClick={(event) => {
+          event.preventDefault();
+          onPageChange(page);
+        }}
+      />
+    );
+  }
+  return (
+    <button
+      {...rest}
+      type="button"
+      disabled={disabled}
+      onClick={() => onPageChange(page)}
+    />
+  );
+}
+
 /** Simple page-number pagination — used on the Articles and Tours listing pages. */
 const Pagination = ({
   currentPage,
   totalPages,
   onPageChange,
+  hrefForPage,
   className,
 }: PaginationProps) => {
   if (totalPages <= 1) return null;
@@ -55,15 +104,17 @@ const Pagination = ({
       className={`${styles.pagination} ${className || ""}`}
       aria-label="Pagination"
     >
-      <button
-        type="button"
+      <PageControl
+        hrefForPage={hrefForPage}
+        onPageChange={onPageChange}
+        page={currentPage - 1}
         className={styles.navButton}
-        onClick={() => onPageChange(currentPage - 1)}
         disabled={currentPage === 1}
         aria-label="Previous page"
+        rel="prev"
       >
         <FontAwesomeIcon icon={faChevronLeft} />
-      </button>
+      </PageControl>
 
       {pageItems.map((item, index) =>
         item === "ellipsis" ? (
@@ -71,30 +122,33 @@ const Pagination = ({
             …
           </span>
         ) : (
-          <button
+          <PageControl
             key={item}
-            type="button"
+            hrefForPage={hrefForPage}
+            onPageChange={onPageChange}
+            page={item}
             className={`${styles.pageButton} ${
               item === currentPage ? styles.active : ""
             }`}
-            onClick={() => onPageChange(item)}
             aria-current={item === currentPage ? "page" : undefined}
             aria-label={`Page ${item}`}
           >
             {item}
-          </button>
+          </PageControl>
         )
       )}
 
-      <button
-        type="button"
+      <PageControl
+        hrefForPage={hrefForPage}
+        onPageChange={onPageChange}
+        page={currentPage + 1}
         className={styles.navButton}
-        onClick={() => onPageChange(currentPage + 1)}
         disabled={currentPage === totalPages}
         aria-label="Next page"
+        rel="next"
       >
         <FontAwesomeIcon icon={faChevronRight} />
-      </button>
+      </PageControl>
     </nav>
   );
 };

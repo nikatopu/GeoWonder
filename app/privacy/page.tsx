@@ -1,16 +1,15 @@
 import type { Metadata } from "next";
+import { buildMetadata } from "@/lib/seo";
 import Title from "@/components/atoms/Title";
 import CookiePreferencesButton from "@/components/organisms/CookieBanner/CookiePreferencesButton";
 import styles from "./Privacy.module.scss";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildMetadata({
   title: "Privacy & Cookie Policy",
   description:
     "How GeoWonder handles your data and which cookies we use. We measure nothing until you agree.",
-  alternates: {
-    canonical: "https://www.geowonder.tours/privacy",
-  },
-};
+  path: "/privacy",
+});
 
 export default function PrivacyPage() {
   return (

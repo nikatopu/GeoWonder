@@ -1,5 +1,6 @@
 import prisma from "@/lib/prisma";
 import { NextRequest, NextResponse } from "next/server";
+import { refreshSite } from "@/lib/revalidate";
 
 // This route should be protected by your admin middleware
 export async function POST(req: NextRequest) {
@@ -22,6 +23,7 @@ export async function POST(req: NextRequest) {
     );
 
     await prisma.$transaction(updatePromises);
+    refreshSite();
 
     return NextResponse.json({ message: "Tour order updated successfully" });
   } catch (error) {

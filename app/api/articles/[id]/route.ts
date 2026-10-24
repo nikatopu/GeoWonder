@@ -1,5 +1,7 @@
 import prisma from "@/lib/prisma";
 import { NextRequest, NextResponse } from "next/server";
+import { refreshSite } from "@/lib/revalidate";
+import { articleSeoFields } from "@/lib/articles.server";
 
 export async function PUT(req: NextRequest) {
   const url = new URL(req.url);
@@ -10,7 +12,8 @@ export async function PUT(req: NextRequest) {
   }
 
   try {
-    const { title, content, ctaEnabled, ctaText } = await req.json();
+    const body = await req.json();
+    const { title, content, ctaEnabled, ctaText } = body;
 
     if (!title || !content) {
       return NextResponse.json({ error: "Missing fields" }, { status: 400 });
@@ -23,9 +26,11 @@ export async function PUT(req: NextRequest) {
         content,
         ctaEnabled: ctaEnabled ?? true,
         ctaText: ctaText?.trim() || null,
+        ...articleSeoFields(body),
       },
     });
 
+    refreshSite(["/articles", `/articles/${updatedArticle.slug}`]);
     return NextResponse.json(updatedArticle);
   } catch (error) {
     console.error("PUT Error:", error);
@@ -42,7 +47,8 @@ export async function DELETE(req: NextRequest) {
   }
 
   try {
-    await prisma.article.delete({ where: { id } });
+    const deleted = await prisma.article.delete({ where: { id } });
+    refreshSite(["/articles", `/articles/${deleted.slug}`]);
     return new NextResponse(null, { status: 204 });
   } catch (error) {
     console.error("DELETE Error:", error);

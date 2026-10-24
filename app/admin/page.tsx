@@ -22,7 +22,7 @@ export default function AdminDashboardPage() {
         <Link href="/admin/tours" className={styles.card}>
           <Heading level={3}>Tours</Heading>
           <Paragraph>
-            Add new tour packages, update details, and manage photos.
+            Add new tours, update details, and manage photos.
           </Paragraph>
         </Link>
         <Link href="/admin/gallery" className={styles.card}>

@@ -23,10 +23,11 @@ type TourCardProps = {
  */
 const TourCard = ({ tour, delay = 0 }: TourCardProps) => {
   return (
+    // Visible in the server HTML; the entrance only moves the card.
     <motion.div
       className={styles.cardWrapper}
-      initial={{ opacity: 0, y: 50 }}
-      animate={{ opacity: 1, y: 0 }}
+      initial={{ y: 30 }}
+      animate={{ y: 0 }}
       transition={{ duration: 0.25, delay }}
       viewport={{ once: true }}
     >

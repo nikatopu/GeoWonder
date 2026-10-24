@@ -1,7 +1,8 @@
 import prisma from "@/lib/prisma";
 import { NextRequest, NextResponse } from "next/server";
 import { del } from "@vercel/blob";
-import { ensureUniqueTourSlug } from "@/lib/tours.server";
+import { ensureUniqueTourSlug, seoFields } from "@/lib/tours.server";
+import { refreshSite } from "@/lib/revalidate";
 
 // GET a single tour for the edit page
 export async function GET(
@@ -57,6 +58,7 @@ export async function DELETE(
     // The `onDelete: Cascade` in your schema will handle deleting the TourImage records.
     await prisma.tour.delete({ where: { id } });
 
+    refreshSite(["/tours", `/tours/${tourToDelete.slug ?? id}`]);
     return new NextResponse(null, { status: 204 });
   } catch (error) {
     console.error("DELETE Error:", error);
@@ -73,13 +75,14 @@ export async function PUT(
 ) {
   const { id } = await context.params;
   try {
+    const body = await req.json();
     const {
       title,
       shortDescription,
       longDescription,
       featureImageUrl,
       galleryImages,
-    } = await req.json();
+    } = body;
 
     // Get the current state of the tour from the database
     const currentTour = await prisma.tour.findUnique({
@@ -115,6 +118,14 @@ export async function PUT(
         ? currentTour.slug
         : await ensureUniqueTourSlug(title, id);
 
+    // The old address keeps working: the tour page 301s previous slugs.
+    const previousSlugs =
+      currentTour.slug && currentTour.slug !== slug
+        ? [...new Set([...currentTour.previousSlugs, currentTour.slug])].filter(
+            (s) => s !== slug
+          )
+        : currentTour.previousSlugs.filter((s) => s !== slug);
+
     // --- Database Update Logic using a Transaction ---
     const updatedTour = await prisma.$transaction(async (tx) => {
       // 1. Delete all existing gallery images for this tour.
@@ -130,6 +141,8 @@ export async function PUT(
           shortDescription,
           longDescription,
           featureImageUrl,
+          previousSlugs,
+          ...seoFields(body),
           galleryImages: {
             createMany: {
               data: galleryImages.map(
@@ -146,6 +159,7 @@ export async function PUT(
       });
     });
 
+    refreshSite(["/tours", `/tours/${updatedTour.slug ?? id}`]);
     return NextResponse.json(updatedTour);
   } catch (error) {
     console.error("PUT Error:", error);

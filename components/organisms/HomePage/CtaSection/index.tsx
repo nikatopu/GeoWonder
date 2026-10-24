@@ -49,6 +49,7 @@ const CtaSection = () => {
               target="_blank"
               rel="noopener noreferrer"
               className={styles.softLink}
+              data-track="home_closing_cta"
             >
               or message us on WhatsApp
             </a>

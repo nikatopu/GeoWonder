@@ -15,6 +15,12 @@ const articleSchema = z.object({
   content: z.string().min(20, "Content must be at least 20 characters"),
   ctaEnabled: z.boolean(),
   ctaText: z.string().optional(),
+  metaTitle: z.string().max(60, "Keep it under 60 characters.").optional(),
+  metaDescription: z
+    .string()
+    .max(170, "Keep it under 160 characters.")
+    .optional(),
+  featureImageAlt: z.string().optional(),
 });
 
 type ArticleFormData = z.infer<typeof articleSchema>;
@@ -28,9 +34,17 @@ type ArticleFormProps = {
   initialData?: Article | null;
 };
 
+/** Live length readout, so admins can see when Google would cut a snippet off. */
+const CharCount = ({ value, ideal }: { value?: string; ideal: string }) => (
+  <span className={styles.hint}>
+    {(value ?? "").length} characters · ideal {ideal}
+  </span>
+);
+
 export function ArticleForm({ initialData }: ArticleFormProps) {
   const router = useRouter();
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [featureImageFile, setFeatureImageFile] = useState<File | null>(null);
 
   const {
     control,
@@ -45,6 +59,9 @@ export function ArticleForm({ initialData }: ArticleFormProps) {
       content: initialData?.content ?? "",
       ctaEnabled: initialData?.ctaEnabled ?? true,
       ctaText: initialData?.ctaText ?? "",
+      metaTitle: initialData?.metaTitle ?? "",
+      metaDescription: initialData?.metaDescription ?? "",
+      featureImageAlt: initialData?.featureImageAlt ?? "",
     },
   });
 
@@ -58,6 +75,16 @@ export function ArticleForm({ initialData }: ArticleFormProps) {
     const method = initialData ? "PUT" : "POST";
 
     try {
+      let featureImageUrl = initialData?.featureImageUrl ?? null;
+      if (featureImageFile) {
+        const upload = await fetch(
+          `/api/upload?filename=${encodeURIComponent(featureImageFile.name)}`,
+          { method: "POST", body: featureImageFile }
+        );
+        if (!upload.ok) throw new Error("Feature image upload failed");
+        featureImageUrl = (await upload.json()).url;
+      }
+
       const response = await fetch(apiEndpoint, {
         method,
         headers: { "Content-Type": "application/json" },
@@ -66,6 +93,10 @@ export function ArticleForm({ initialData }: ArticleFormProps) {
           content: data.content,
           ctaEnabled: data.ctaEnabled,
           ctaText: data.ctaText || null,
+          metaTitle: data.metaTitle,
+          metaDescription: data.metaDescription,
+          featureImageUrl,
+          featureImageAlt: data.featureImageAlt,
         }),
       });
 
@@ -110,6 +141,54 @@ export function ArticleForm({ initialData }: ArticleFormProps) {
         {errors.title && (
           <p className={styles.error}>{errors.title.message}</p>
         )}
+      </div>
+
+      {/* Search & sharing */}
+      <div className={styles.field}>
+        <label htmlFor="metaTitle">SEO Title (optional)</label>
+        <input id="metaTitle" {...register("metaTitle")} className={styles.input} />
+        <CharCount value={watch("metaTitle")} ideal="30–50 (“| GeoWonder” is added)" />
+        {errors.metaTitle && (
+          <p className={styles.error}>{errors.metaTitle.message}</p>
+        )}
+      </div>
+      <div className={styles.field}>
+        <label htmlFor="metaDescription">
+          SEO Description (optional — shown under the title in Google)
+        </label>
+        <textarea
+          id="metaDescription"
+          {...register("metaDescription")}
+          className={styles.input}
+          rows={3}
+        />
+        <CharCount value={watch("metaDescription")} ideal="140–160" />
+        {errors.metaDescription && (
+          <p className={styles.error}>{errors.metaDescription.message}</p>
+        )}
+      </div>
+      <div className={styles.field}>
+        <label htmlFor="featureImage">Feature Image (optional)</label>
+        <input
+          id="featureImage"
+          type="file"
+          accept="image/jpeg,image/png,image/webp"
+          onChange={(event) => setFeatureImageFile(event.target.files?.[0] ?? null)}
+        />
+        <span className={styles.hint}>
+          Used on the article card and when the article is shared. If empty,
+          the first image in the article is used.
+          {initialData?.featureImageUrl && " An image is already set — choose a file only to replace it."}
+        </span>
+      </div>
+      <div className={styles.field}>
+        <label htmlFor="featureImageAlt">Feature Image Description (alt text)</label>
+        <input
+          id="featureImageAlt"
+          {...register("featureImageAlt")}
+          className={styles.input}
+          placeholder="e.g. Gergeti Trinity Church above Stepantsminda in autumn"
+        />
       </div>
 
       {/* Content Editor */}

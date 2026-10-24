@@ -229,6 +229,33 @@
   max-width: 320px;
 }
 
+.whatsappLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 8px 16px;
+  border-radius: var(--radius-sm);
+  background-color: var(--whatsapp-color);
+  color: var(--whatsapp-text) !important;
+  font-family: var(--title-font);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: filter 0.25s ease;
+
+  /* Cancel the underline sweep the sibling nav links use. */
+  &::after {
+    display: none !important;
+  }
+
+  &:hover {
+    filter: brightness(0.95);
+    text-decoration: none;
+  }
+}
+
 .mobileWhatsapp {
   display: inline-flex;
   align-items: center;

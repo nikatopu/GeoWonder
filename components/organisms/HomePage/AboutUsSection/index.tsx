@@ -75,7 +75,7 @@ export default function AboutUsSection() {
           {[
             { value: `${countYears}+`, label: "Years Active" },
             { value: "500+", label: "Happy Travelers" },
-            { value: "50+", label: "Unique Tours" },
+            { value: "100%", label: "Customizable Tours" },
           ].map((stat) => (
             <motion.div key={stat.label} className={styles.stat} variants={statItem}>
               <span className={styles.statValue}>{stat.value}</span>

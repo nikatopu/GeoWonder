@@ -1,6 +1,7 @@
 // app/api/settings/route.ts
 import prisma from "@/lib/prisma";
 import { NextRequest, NextResponse } from "next/server";
+import { refreshSite } from "@/lib/revalidate";
 
 // This route should be protected by your admin middleware
 export async function PUT(req: NextRequest) {
@@ -16,6 +17,8 @@ export async function PUT(req: NextRequest) {
         tiktokUrl: data.tiktokUrl,
       },
     });
+    // Phone and email are in every page's HTML and schema.
+    refreshSite();
     return NextResponse.json(updatedSettings);
   } catch (error) {
     return NextResponse.json(

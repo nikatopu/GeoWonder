@@ -95,3 +95,64 @@
     min-height: 320px;
   }
 }
+
+/* ─── Direct contact, above the form ─────────────────────────────────────── */
+
+.quickContact {
+  margin-bottom: 2.25rem;
+}
+
+.quickContactText {
+  font-family: var(--body-font);
+  font-size: 1.1rem;
+  color: var(--text-muted);
+  margin: 0 0 1rem;
+}
+
+.quickContactActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.quickWhatsapp,
+.quickCall {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 14px 24px;
+  border-radius: var(--radius-sm);
+  font-family: var(--title-font);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+
+  svg {
+    font-size: 1.2em;
+  }
+
+  &:hover {
+    text-decoration: none;
+  }
+}
+
+.quickWhatsapp {
+  background-color: var(--whatsapp-color);
+  color: var(--whatsapp-text);
+
+  &:hover {
+    background-color: #1fbe5a;
+  }
+}
+
+.quickCall {
+  border: 1px solid var(--primary-color);
+  color: var(--primary-color);
+
+  &:hover {
+    background-color: var(--primary-color-tint);
+  }
+}

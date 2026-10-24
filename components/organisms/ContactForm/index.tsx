@@ -89,6 +89,12 @@ export default function ContactForm({ tourName }: ContactFormProps) {
       subject: values.subject,
       tour: tourName ?? "(none)",
     });
+    window.gtag?.("event", "generate_lead", {
+      lead_type: "contact_form",
+      placement: "contact_form",
+      tour: tourName,
+      page_path: window.location.pathname,
+    });
 
     // Popup blockers can stop window.open when it follows an await, so fall
     // back to navigating this tab — WhatsApp still takes over on mobile.
@@ -114,6 +120,7 @@ export default function ContactForm({ tourName }: ContactFormProps) {
           target="_blank"
           rel="noopener noreferrer"
           className={`${styles.submitButton} ${styles.confirmationButton}`}
+          data-track="contact_form_confirmation"
         >
           <FontAwesomeIcon icon={faWhatsapp} />
           Didn&apos;t open? Tap here
@@ -245,7 +252,11 @@ export default function ContactForm({ tourName }: ContactFormProps) {
       <div className={styles.alternatives}>
         <span className={styles.alternativesLabel}>Or reach us directly</span>
         <div className={styles.alternativeLinks}>
-          <a href={`tel:${businessNumber}`} className={styles.alternativeLink}>
+          <a
+            href={`tel:+${businessNumber}`}
+            className={styles.alternativeLink}
+            data-track="contact_form_alternatives"
+          >
             <FontAwesomeIcon icon={faPhone} />
             {contactPhone || FALLBACK_PHONE}
           </a>
@@ -257,6 +268,7 @@ export default function ContactForm({ tourName }: ContactFormProps) {
                   : "Inquiry about GeoWonder Tours"
               )}`}
               className={styles.alternativeLink}
+              data-track="contact_form_alternatives"
             >
               <FontAwesomeIcon icon={faEnvelope} />
               {contactEmail}

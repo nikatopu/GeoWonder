@@ -12,6 +12,7 @@ import Heading from "@/components/atoms/Title";
 import styles from "./Form.module.scss";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faTrash } from "@fortawesome/free-solid-svg-icons";
+import { parseFaqs } from "@/lib/faqs";
 
 // --- TYPE AND SCHEMA DEFINITIONS ---
 const MAX_FILE_SIZE = 5 * 1024 * 1024; // 5MB
@@ -47,8 +48,20 @@ const existingGalleryImageSchema = z.object({
   description: z.string().min(1, "Description is required."),
 });
 
+const faqSchema = z.object({
+  question: z.string().min(1, "Question is required."),
+  answer: z.string().min(1, "Answer is required."),
+});
+
 const tourFormSchema = z.object({
   title: z.string().min(3, "Title is required."),
+  metaTitle: z.string().max(60, "Keep it under 60 characters.").optional(),
+  metaDescription: z
+    .string()
+    .max(170, "Keep it under 160 characters.")
+    .optional(),
+  region: z.string().optional(),
+  faqs: z.array(faqSchema).optional(),
   shortDescription: z.string().min(10, "Short description is required."),
   longDescription: z.string().min(50, "A detailed description is required."),
   featureImage: z.any(),
@@ -58,6 +71,13 @@ const tourFormSchema = z.object({
 
 type TourFormData = z.infer<typeof tourFormSchema>;
 type TourWithImages = Tour & { galleryImages: TourImage[] };
+
+/** Live length readout, so admins can see when Google would cut a snippet off. */
+const CharCount = ({ value, ideal }: { value?: string; ideal: string }) => (
+  <span className={styles.hint}>
+    {(value ?? "").length} characters · ideal {ideal}
+  </span>
+);
 type TourFormProps = { initialData?: TourWithImages };
 
 const ImagePreview = ({ file }: { file: File }) => (
@@ -94,6 +114,10 @@ export function TourForm({ initialData }: TourFormProps) {
       title: initialData?.title || "",
       shortDescription: initialData?.shortDescription || "",
       longDescription: initialData?.longDescription || "",
+      metaTitle: initialData?.metaTitle || "",
+      metaDescription: initialData?.metaDescription || "",
+      region: initialData?.region || "",
+      faqs: parseFaqs(initialData?.faqs) ?? [],
       newGalleryImages: [],
       existingGalleryImages: initialData?.galleryImages || [], // Pre-fill existing images
     },
@@ -113,6 +137,15 @@ export function TourForm({ initialData }: TourFormProps) {
       control,
       name: "existingGalleryImages",
     });
+
+  const {
+    fields: faqFields,
+    append: appendFaq,
+    remove: removeFaq,
+  } = useFieldArray({
+    control,
+    name: "faqs",
+  });
 
   const featureImageFiles = watch("featureImage");
 
@@ -157,6 +190,10 @@ export function TourForm({ initialData }: TourFormProps) {
         shortDescription: data.shortDescription,
         longDescription: data.longDescription,
         featureImageUrl: featureImageUrl,
+        metaTitle: data.metaTitle,
+        metaDescription: data.metaDescription,
+        region: data.region,
+        faqs: data.faqs ?? [],
         // The gallery payload now includes the edited existing images + the newly uploaded ones
         galleryImages: [
           ...(data.existingGalleryImages || []),
@@ -215,8 +252,13 @@ export function TourForm({ initialData }: TourFormProps) {
         </div>
         <div className={styles.field}>
           <label htmlFor="longDescription">
-            Detailed Description (for modal)
+            Detailed Description (tour page)
           </label>
+          <span className={styles.hint}>
+            Markdown works: a blank line starts a new paragraph, &quot;## &quot;
+            makes a section heading, &quot;### &quot; a sub-heading, and
+            &quot;- &quot; a bullet point.
+          </span>
           <textarea
             id="longDescription"
             {...register("longDescription")}
@@ -226,6 +268,72 @@ export function TourForm({ initialData }: TourFormProps) {
             <p className={styles.error}>{errors.longDescription.message}</p>
           )}
         </div>
+      </div>
+
+      {/* --- SEO SECTION --- */}
+      <div className={styles.formSection}>
+        <Heading level={2}>Search &amp; Sharing</Heading>
+        <div className={styles.field}>
+          <label htmlFor="metaTitle">SEO Title (optional)</label>
+          <input id="metaTitle" {...register("metaTitle")} />
+          <CharCount value={watch("metaTitle")} ideal="30–50 (“| GeoWonder” is added)" />
+          {errors.metaTitle && (
+            <p className={styles.error}>{errors.metaTitle.message}</p>
+          )}
+        </div>
+        <div className={styles.field}>
+          <label htmlFor="metaDescription">
+            SEO Description (optional — shown under the title in Google)
+          </label>
+          <textarea id="metaDescription" {...register("metaDescription")} rows={3} />
+          <CharCount value={watch("metaDescription")} ideal="140–160" />
+          {errors.metaDescription && (
+            <p className={styles.error}>{errors.metaDescription.message}</p>
+          )}
+        </div>
+        <div className={styles.field}>
+          <label htmlFor="region">
+            Place (used to link related articles, e.g. &quot;Kazbegi&quot;)
+          </label>
+          <input id="region" {...register("region")} />
+        </div>
+
+        <fieldset className={styles.dynamicFieldset}>
+          <legend className={styles.fieldsetTitle}>
+            Questions About This Tour
+          </legend>
+          <span className={styles.hint}>
+            Shown on this tour&apos;s page. Leave empty to show the general tour
+            FAQs instead.
+          </span>
+          {faqFields.map((field, index) => (
+            <div key={field.id} className={styles.field}>
+              <input
+                placeholder="Question"
+                {...register(`faqs.${index}.question`)}
+              />
+              <textarea
+                placeholder="Answer"
+                rows={3}
+                {...register(`faqs.${index}.answer`)}
+              />
+              <Button
+                type="button"
+                variant="secondary"
+                onClick={() => removeFaq(index)}
+              >
+                Remove question
+              </Button>
+            </div>
+          ))}
+          <Button
+            type="button"
+            variant="ghost"
+            onClick={() => appendFaq({ question: "", answer: "" })}
+          >
+            + Add question
+          </Button>
+        </fieldset>
       </div>
 
       {/* --- IMAGES SECTION --- */}

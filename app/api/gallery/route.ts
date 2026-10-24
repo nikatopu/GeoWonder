@@ -1,6 +1,7 @@
 // app/api/gallery/route.ts
 import prisma from "@/lib/prisma";
 import { NextRequest, NextResponse } from "next/server";
+import { refreshSite } from "@/lib/revalidate";
 
 const IMAGES_PER_PAGE = 12;
 
@@ -47,6 +48,7 @@ export async function POST(req: NextRequest) {
       data: imagesData,
       skipDuplicates: true,
     });
+    refreshSite(["/gallery"]);
     return NextResponse.json(
       { message: `${result.count} images saved successfully.` },
       { status: 201 }

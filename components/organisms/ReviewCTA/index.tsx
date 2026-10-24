@@ -5,6 +5,7 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faGoogle } from "@fortawesome/free-brands-svg-icons";
 import { faStar } from "@fortawesome/free-solid-svg-icons";
 import styles from "./ReviewCTA.module.scss";
+import { GOOGLE_REVIEW_URL } from "@/lib/settings";
 
 interface ReviewCTAProps {
   variant?: "compact" | "full";
@@ -12,8 +13,6 @@ interface ReviewCTAProps {
 }
 
 export default function ReviewCTA({ variant = "compact", className = "" }: ReviewCTAProps) {
-  const GOOGLE_REVIEW_URL = "https://g.page/r/Cd6fTVEcZ7w4EAE/review";
-
   const handleClick = () => {
     window.open(GOOGLE_REVIEW_URL, "_blank", "noopener,noreferrer");
   };

@@ -49,7 +49,7 @@ export const tourFaqs: Faq[] = [
   {
     question: "Do your guides speak English?",
     answer:
-      "Yes. Our guides work in English and Georgian, and we can usually arrange other languages with a little notice. Just let us know what you would prefer when you get in touch.",
+      "Yes. Our guides work in English, Russian and Georgian. Just let us know which you would prefer when you get in touch.",
   },
   {
     question: "Can you collect us from the airport?",
@@ -119,3 +119,16 @@ export const contactFaqs: Faq[] = [
       "It is never too early. Knowing what you would like to do helps us tell you which months actually suit it, and the best guides and mountain guesthouses do book up in high season. Getting in touch early usually means more choice, not less.",
   },
 ];
+
+/** Reads a tour's own FAQs from its JSON column; null when there are none. */
+export function parseFaqs(value: unknown): Faq[] | null {
+  if (!Array.isArray(value)) return null;
+  const faqs = value.filter(
+    (item): item is Faq =>
+      typeof item?.question === "string" &&
+      typeof item?.answer === "string" &&
+      item.question.trim() !== "" &&
+      item.answer.trim() !== ""
+  );
+  return faqs.length > 0 ? faqs : null;
+}

@@ -21,6 +21,17 @@ const footerLinks = [
   { href: "/contact", label: "Contact" },
 ];
 
+/** Landing pages — linked site-wide so they gather internal links from every page. */
+const serviceLinks = [
+  { href: "/private-tour-guide-tbilisi", label: "Private Guide in Tbilisi" },
+  { href: "/private-driver-georgia", label: "Private Driver" },
+  { href: "/tbilisi-airport-transfer", label: "Airport Transfers" },
+  { href: "/day-trips-from-tbilisi", label: "Day Trips from Tbilisi" },
+  { href: "/tours-from-batumi", label: "Tours from Batumi" },
+  { href: "/tours-from-kutaisi", label: "Tours from Kutaisi" },
+  { href: "/georgia-wine-tours", label: "Wine Tours" },
+];
+
 export default function Footer() {
   const { facebookUrl, instagramUrl, tiktokUrl } = useAppContext();
 
@@ -38,12 +49,21 @@ export default function Footer() {
             <span className={style.wordmark}>GeoWonder</span>
           </Link>
           <p className={style.tagline}>
-            Unforgettable journeys through the heart of Georgia.
+            Private, fully customizable tours across Georgia — with guides in
+            English, Russian and Georgian. We answer on WhatsApp 24/7.
           </p>
         </div>
 
-        <nav className={style.links}>
+        <nav className={style.links} aria-label="Site">
           {footerLinks.map((link) => (
+            <Link key={link.href} href={link.href}>
+              {link.label}
+            </Link>
+          ))}
+        </nav>
+
+        <nav className={style.links} aria-label="Services">
+          {serviceLinks.map((link) => (
             <Link key={link.href} href={link.href}>
               {link.label}
             </Link>

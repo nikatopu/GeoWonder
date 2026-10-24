@@ -1,0 +1,296 @@
+/* Mirrors the tour page so landing pages feel like part of the same site. */
+
+/* ─── Hero ──────────────────────────────────────────────────────────────── */
+
+.hero {
+  position: relative;
+  min-height: 520px;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  background-color: var(--primary-color-dark);
+  padding-top: 110px;
+
+  @media (max-width: 768px) {
+    min-height: 0;
+    padding-top: 100px;
+  }
+}
+
+.heroOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(2, 8, 0, 0.88) 0%,
+    rgba(2, 8, 0, 0.55) 50%,
+    rgba(2, 8, 0, 0.3) 100%
+  );
+}
+
+.heroContent {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 2rem 3.5rem;
+
+  @media (max-width: 768px) {
+    padding: 0 1.25rem 2.5rem;
+  }
+}
+
+.eyebrow,
+.eyebrowDark {
+  display: block;
+  font-family: var(--title-font);
+  font-size: 0.68rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--accent-color);
+  margin-bottom: 1rem;
+}
+
+.eyebrowDark {
+  color: var(--secondary-color);
+}
+
+.heroTitle {
+  font-family: var(--title-font);
+  color: var(--background-color);
+  font-size: clamp(2rem, 5vw, 3.4rem);
+  letter-spacing: 0.03em;
+  line-height: 1.15;
+  margin: 0 0 1.25rem;
+}
+
+.accentLine {
+  width: 40px;
+  height: 2px;
+  background: var(--accent-color);
+  margin-bottom: 1.25rem;
+}
+
+.heroIntro {
+  font-family: var(--body-font);
+  font-size: clamp(1.05rem, 2vw, 1.3rem);
+  line-height: 1.7;
+  color: rgba(248, 244, 233, 0.88);
+  max-width: 62ch;
+  margin: 0;
+}
+
+.quickFacts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  list-style: none;
+  padding: 0;
+  margin: 1.5rem 0 0;
+
+  li {
+    padding: 6px 12px;
+    border: 1px solid rgba(232, 181, 66, 0.45);
+    border-radius: var(--radius-full);
+    color: var(--background-color);
+    font-family: var(--body-font);
+    font-size: 0.95rem;
+    background-color: rgba(20, 23, 15, 0.35);
+  }
+}
+
+.heroActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.75rem;
+
+  @media (max-width: 560px) {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+.whatsappButton,
+.callButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 15px 28px;
+  border-radius: var(--radius-sm);
+  font-family: var(--title-font);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: transform 0.25s ease, background-color 0.25s ease;
+
+  svg {
+    font-size: 1.25em;
+  }
+
+  &:hover {
+    transform: translateY(-2px);
+    text-decoration: none;
+  }
+}
+
+.whatsappButton {
+  background-color: var(--whatsapp-color);
+  color: var(--whatsapp-text);
+
+  &:hover {
+    background-color: #1fbe5a;
+  }
+}
+
+.callButton {
+  border: 1px solid rgba(248, 244, 233, 0.6);
+  color: var(--background-color);
+
+  &:hover {
+    background-color: rgba(248, 244, 233, 0.1);
+  }
+}
+
+.breadcrumbBar {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 1.25rem 2rem 0;
+
+  @media (max-width: 768px) {
+    padding: 1rem 1.25rem 0;
+  }
+}
+
+/* ─── Body copy ─────────────────────────────────────────────────────────── */
+
+.body {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 2.5rem 2rem 3rem;
+
+  @media (max-width: 768px) {
+    padding: 2rem 1.25rem 2.5rem;
+  }
+
+  p,
+  li {
+    font-family: var(--body-font);
+    font-size: 1.12rem;
+    line-height: 1.85;
+    color: rgba(2, 8, 0, 0.78);
+  }
+
+  p {
+    margin: 0 0 1.25rem;
+  }
+
+  h3 {
+    font-family: var(--title-font);
+    font-size: 1.05rem;
+    color: var(--text-color);
+    margin: 1.75rem 0 0.5rem;
+  }
+
+  ul {
+    margin: 0 0 1.25rem;
+    padding-left: 1.25rem;
+  }
+
+  li {
+    margin-bottom: 0.5rem;
+  }
+
+  a {
+    color: var(--primary-color);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
+
+.section + .section {
+  margin-top: 2.75rem;
+}
+
+.sectionTitle {
+  font-size: clamp(1.35rem, 2.6vw, 1.75rem);
+  color: var(--primary-color);
+  margin: 0 0 1rem;
+}
+
+/* ─── Tours ─────────────────────────────────────────────────────────────── */
+
+.tours {
+  background-color: var(--background-deep);
+  padding: 4rem 2rem;
+  text-align: center;
+
+  @media (max-width: 768px) {
+    padding: 3rem 1.25rem;
+  }
+}
+
+.toursTitle {
+  margin: 0 0 1rem;
+}
+
+.toursIntro {
+  max-width: 60ch;
+  margin: 0 auto 2rem;
+}
+
+.toursGrid {
+  max-width: 1100px;
+  margin: 2rem auto 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+  text-align: left;
+
+  @media (max-width: 900px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @media (max-width: 600px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ─── Closing call to action ────────────────────────────────────────────── */
+
+.closing {
+  background-color: var(--primary-color);
+  padding: 5rem 2rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  @media (max-width: 768px) {
+    padding: 3.5rem 1.25rem;
+  }
+
+  .accentLine {
+    margin-bottom: 1.5rem;
+  }
+}
+
+.closingTitle {
+  color: var(--background-color);
+  font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+  line-height: 1.25;
+  margin: 0 0 1rem;
+  max-width: 22ch;
+}
+
+.closingText {
+  font-size: 1.1rem;
+  line-height: 1.8;
+  color: rgba(248, 244, 233, 0.78) !important;
+  max-width: 55ch;
+  margin: 0 0 2rem;
+}

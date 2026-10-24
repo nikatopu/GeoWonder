@@ -1,45 +1,65 @@
-// Define the structure of an article
-export interface Article {
-  slug: string;
+import { htmlToText, truncate } from "@/lib/seo";
+
+/** Pure article helpers. Safe to import from client components — no Prisma here. */
+
+/** Articles per listing page — shared by the server page and the client view. */
+export const ARTICLES_PAGE_SIZE = 9;
+
+type ArticleLike = {
   title: string;
-  description: string;
   content: string;
+  metaDescription?: string | null;
+};
+
+/** The first <img> in rich-text HTML, used as a fallback feature image. */
+export function firstImageInHtml(
+  html: string
+): { src: string; alt: string } | null {
+  const tag = html.match(/<img\b[^>]*>/i)?.[0];
+  if (!tag) return null;
+  const src = tag.match(/\bsrc="([^"]+)"/i)?.[1];
+  if (!src) return null;
+  const alt = tag.match(/\balt="([^"]*)"/i)?.[1] ?? "";
+  return { src: src.replace(/&amp;/g, "&"), alt };
 }
 
-// Mock data for our articles
-const articles: Article[] = [
-  {
-    slug: "top-5-hikes-in-svaneti",
-    title: "Top 5 Hikes in Svaneti",
-    description:
-      "Discover the most breathtaking hiking trails in the majestic Svaneti region.",
-    content:
-      "Svaneti is a hiker's paradise. Here are our top 5 recommended trails...",
-  },
-  {
-    slug: "georgian-wine-making-kakheti",
-    title: "A Guide to Georgian Wine in Kakheti",
-    description:
-      "Explore the ancient traditions of qvevri wine-making in Georgia's primary wine region, Kakheti.",
-    content:
-      "The Kakheti region is the heart of Georgian viticulture. For 8,000 years...",
-  },
-  {
-    slug: "exploring-old-tbilisi",
-    title: "Exploring the Charm of Old Tbilisi",
-    description:
-      "Wander through the cobblestone streets, historic bathhouses, and vibrant culture of Old Tbilisi.",
-    content:
-      "Old Tbilisi is a city of contrasts, where ancient churches stand alongside modern architecture...",
-  },
+/**
+ * Meta description: the admin's own if set, otherwise the opening of the
+ * body — skipping a heading that just repeats the title, and cut on a word.
+ */
+export function articleDescription(article: ArticleLike): string {
+  if (article.metaDescription?.trim()) return article.metaDescription.trim();
+
+  // Drop leading headings: they tend to repeat the title rather than describe.
+  const body = article.content.replace(/^(\s*(<p>(&nbsp;|\s)*<\/p>|<h[1-6][^>]*>[\s\S]*?<\/h[1-6]>))+/i, "");
+  return truncate(htmlToText(body), 158);
+}
+
+/** Short teaser for article cards. */
+export function articleExcerpt(article: ArticleLike, max = 150): string {
+  return truncate(articleDescription(article), max);
+}
+
+/**
+ * Tidies editor HTML for the public page:
+ *  - the page title is the only <h1>, so any in the body become <h2>;
+ *  - empty `&nbsp;` paragraphs the editor leaves behind are removed;
+ *  - images load lazily and decode off the main thread.
+ */
+export function prepareArticleHtml(html: string): string {
+  return html
+    .replace(/<h1(\s[^>]*)?>/gi, "<h2$1>")
+    .replace(/<\/h1>/gi, "</h2>")
+    .replace(/<p>(\s|&nbsp;)*<\/p>/gi, "")
+    .replace(/<img\b(?![^>]*\bloading=)/gi, '<img loading="lazy" decoding="async"');
+}
+
+const OWN_IMAGE_HOSTS = [
+  "https://rbucnusnulj41l89.public.blob.vercel-storage.com/",
+  "https://www.geowonder.tours/",
 ];
 
-// CORRECTED: This function is synchronous, so we remove 'async' and 'Promise'.
-export const getArticles = (): Article[] => {
-  return articles;
-};
-
-// CORRECTED: This function is also synchronous.
-export const getArticleBySlug = (slug: string): Article | undefined => {
-  return articles.find((article) => article.slug === slug);
-};
+/** Images we host ourselves — the only ones next/image is allowed to optimise. */
+export function isOwnImage(src: string): boolean {
+  return src.startsWith("/") || OWN_IMAGE_HOSTS.some((host) => src.startsWith(host));
+}

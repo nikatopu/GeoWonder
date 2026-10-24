@@ -1,5 +1,6 @@
 import Link from "next/link";
 import styles from "./Breadcrumb.module.scss";
+import { BASE_URL } from "@/lib/seo";
 
 type BreadcrumbItem = {
   name: string;
@@ -11,8 +12,6 @@ type BreadcrumbProps = {
 };
 
 export default function Breadcrumb({ items }: BreadcrumbProps) {
-  const baseUrl = "https://www.geowonder.tours";
-
   const ldJson = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
@@ -20,7 +19,7 @@ export default function Breadcrumb({ items }: BreadcrumbProps) {
       "@type": "ListItem",
       position: index + 1,
       name: item.name,
-      ...(item.url ? { item: `${baseUrl}${item.url}` } : {}),
+      ...(item.url ? { item: `${BASE_URL}${item.url}` } : {}),
     })),
   };
 
@@ -34,7 +33,8 @@ export default function Breadcrumb({ items }: BreadcrumbProps) {
         <ol className={styles.list}>
           {items.map((item, index) => (
             <li key={index} className={styles.item}>
-              {item.url ? (
+              {/* The current page is plain text; its URL is only for the schema. */}
+              {item.url && index < items.length - 1 ? (
                 <Link href={item.url} className={styles.link}>
                   {item.name}
                 </Link>

@@ -1,6 +1,7 @@
 import prisma from "@/lib/prisma";
 import { del } from "@vercel/blob";
 import { NextRequest, NextResponse } from "next/server";
+import { refreshSite } from "@/lib/revalidate";
 
 export async function DELETE(
   req: NextRequest,
@@ -22,6 +23,7 @@ export async function DELETE(
 
     // Step 3: Delete the image record from the database.
     await prisma.galleryImage.delete({ where: { id } });
+    refreshSite();
 
     // Step 4: Return a success response.
     return new NextResponse(null, { status: 204 }); // 204 No Content

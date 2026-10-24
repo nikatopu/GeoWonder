@@ -31,9 +31,21 @@ export const getSettings = cache(async (): Promise<Settings> => {
   }
 });
 
-/** Digits only — the shape wa.me and tel: links need. */
+/** Google Business Profile — the review link minus `/review` opens the profile. */
+export const GOOGLE_REVIEW_URL = "https://g.page/r/Cd6fTVEcZ7w4EAE/review";
+export const GOOGLE_BUSINESS_URL = "https://g.page/r/Cd6fTVEcZ7w4EAE";
+
+/** Digits only — the shape wa.me links need. */
 export function toDialableNumber(phone: string): string {
   return phone.replace(/[^\d]/g, "");
+}
+
+/**
+ * International tel: link. The leading + matters: without it a phone on a
+ * foreign SIM treats the number as local and dials the wrong place.
+ */
+export function telLink(phone: string): string {
+  return `tel:+${toDialableNumber(phone)}`;
 }
 
 /** Pre-filled WhatsApp deep link for a given phone number and opening message. */

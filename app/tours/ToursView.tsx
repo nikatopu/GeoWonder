@@ -21,7 +21,9 @@ type ToursViewProps = {
   initialTours?: TourWithGallery[];
 };
 
-const PAGE_SIZE = 6;
+// Large enough that every tour is linked from /tours in the server HTML;
+// pagination only appears once the catalogue outgrows it.
+const PAGE_SIZE = 24;
 
 export default function ToursView({ initialTours }: ToursViewProps) {
   const [tours, setTours] = useState<TourWithGallery[]>(initialTours ?? []);
@@ -79,23 +81,17 @@ export default function ToursView({ initialTours }: ToursViewProps) {
 
   return (
     <AnimatePresence>
-      <motion.div
-        className={styles.pageContainer}
-        key={"page"}
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        exit={{ opacity: 0 }}
-      >
+      <motion.div className={styles.pageContainer} key={"page"}>
         <div className={styles.pageHeader}>
-          <span className={styles.eyebrow}>GeoWonder</span>
+          <span className={styles.eyebrow}>Our Tours</span>
           <Heading level={1} className={styles.title}>
-            Our Tours
+            Private Tours in Georgia
           </Heading>
           <Paragraph className={styles.intro}>
             Every journey below is a starting point, not a fixed package. We
             shape each one around your dates, your pace and the people
-            travelling with you — tell us what appeals and we will build it
-            properly.
+            travelling with you, with guides in English, Russian and Georgian —
+            tell us what appeals and we will build it properly.
           </Paragraph>
           <div className={styles.accentLine} />
         </div>

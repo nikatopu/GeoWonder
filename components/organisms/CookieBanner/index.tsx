@@ -1,18 +1,25 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { isContactBarSuppressed } from "@/components/organisms/StickyContactBar";
 import { AnimatePresence, motion } from "framer-motion";
 import { useConsent } from "@/lib/ConsentContext";
 import styles from "./CookieBanner.module.scss";
 
 export default function CookieBanner() {
   const { isBannerOpen, hasDecided, acceptAll, rejectAll } = useConsent();
+  const pathname = usePathname();
+  // On mobile the sticky WhatsApp/Call bar owns the bottom edge; sit above it.
+  const liftAboveBar = !isContactBarSuppressed(pathname);
 
   return (
     <AnimatePresence>
       {isBannerOpen && (
         <motion.div
-          className={styles.banner}
+          className={`${styles.banner} ${
+            liftAboveBar ? styles.aboveContactBar : ""
+          }`}
           role="dialog"
           aria-live="polite"
           aria-label="Cookie preferences"
