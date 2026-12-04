@@ -1,8 +1,8 @@
 import { MetadataRoute } from 'next';
 import prisma from '@/lib/prisma';
 import { tourHref } from '@/lib/tours';
-import { BASE_URL } from '@/lib/seo';
-import { landingPages } from '@/content/landing';
+import { BASE_URL, languageAlternates } from '@/lib/seo';
+import { itineraryPages, landingPages, russianPages } from '@/content/landing';
 
 // Rebuilt hourly (and on demand after admin edits), so new tours and articles
 // reach Google without waiting for a deploy.
@@ -47,14 +47,27 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     lastModified: article.updatedAt,
   }));
 
+  // Pages in both languages list each other, mirroring their hreflang links.
+  const withAlternates = (path: string) => {
+    const languages = languageAlternates(path);
+    return languages ? { alternates: { languages } } : {};
+  };
+
   // Landing pages list tours, so they change when the tours do.
-  const landingEntries = landingPages.map((page) => ({
-    url: `${BASE_URL}${page.path}`,
-    lastModified: toursUpdated,
-  }));
+  const landingEntries = [...landingPages, ...itineraryPages, ...russianPages].map(
+    (page) => ({
+      url: `${BASE_URL}${page.path}`,
+      lastModified: toursUpdated,
+      ...withAlternates(page.path),
+    })
+  );
 
   return [
-    { url: BASE_URL, lastModified: latest([toursUpdated, articlesUpdated]) },
+    {
+      url: BASE_URL,
+      lastModified: latest([toursUpdated, articlesUpdated]),
+      ...withAlternates('/'),
+    },
     { url: `${BASE_URL}/tours`, lastModified: toursUpdated },
     ...landingEntries,
     { url: `${BASE_URL}/articles`, lastModified: articlesUpdated },

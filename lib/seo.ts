@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { type Locale, translationPair } from "@/lib/i18n";
 
 /** Single source for absolute URLs and shared metadata. */
 
@@ -34,7 +35,25 @@ type BuildMetadataInput = {
   absoluteTitle?: boolean;
   publishedTime?: string;
   modifiedTime?: string;
+  /** Language of the page; Russian pages live under /ru. */
+  locale?: Locale;
 };
+
+const OG_LOCALES: Record<Locale, string> = { en: "en_US", ru: "ru_RU" };
+
+/**
+ * hreflang links for a page that exists in both languages, emitted on both
+ * versions so each points at the other. English is the x-default.
+ */
+export function languageAlternates(path: string) {
+  const pair = translationPair(path);
+  if (!pair) return undefined;
+  return {
+    en: absoluteUrl(pair.en),
+    ru: absoluteUrl(pair.ru),
+    "x-default": absoluteUrl(pair.en),
+  };
+}
 
 /**
  * Next.js replaces — rather than merges — `openGraph` and `twitter` from the
@@ -51,6 +70,7 @@ export function buildMetadata({
   absoluteTitle = false,
   publishedTime,
   modifiedTime,
+  locale = "en",
 }: BuildMetadataInput): Metadata {
   const url = absoluteUrl(path);
   const fullTitle = absoluteTitle ? title : `${title} | ${SITE_NAME}`;
@@ -70,13 +90,16 @@ export function buildMetadata({
   return {
     title: absoluteTitle ? { absolute: title } : title,
     description,
-    alternates: { canonical: url },
+    alternates: { canonical: url, languages: languageAlternates(path) },
     openGraph: {
       title: fullTitle,
       description,
       url,
       siteName: SITE_NAME,
-      locale: "en_US",
+      locale: OG_LOCALES[locale],
+      ...(translationPair(path)
+        ? { alternateLocale: locale === "en" ? OG_LOCALES.ru : OG_LOCALES.en }
+        : {}),
       type,
       ...(images ? { images } : {}),
       ...(type === "article" ? { publishedTime, modifiedTime } : {}),

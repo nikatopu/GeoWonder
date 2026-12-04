@@ -105,6 +105,20 @@ Also: in **Bing Webmaster Tools**, use "Import from Google Search Console". It t
 
 ## Progress log
 
+### 2026-12-05: Session 2 (committed and pushed to main)
+Context: GA4 showed about 11 users and 0 key events in 30 days. A full market and site analysis is in `reports/Georgia tourism and GeoWonder growth.md` (notes in `research_notes/`, both untracked). Its action plan supersedes §11 for ordering: measurement, then GBP and reviews, then OTAs, partners and Russian marketplaces, then content and ads.
+
+**Done in code (owner-approved):**
+- **Cookieless Vercel Web Analytics** (`@vercel/analytics`, in `app/layout.tsx`) counts every visit without consent. `LeadTracker` also sends `whatsapp_click`, `phone_click` and `email_click` as Vercel custom events; these are recorded only on a Vercel Pro plan. The privacy page and cookie banner now disclose it. **[OWNER]:** switch on Web Analytics in Vercel → Project → Analytics.
+- **Russian section (Phase 6 started):** `lib/i18n.ts` holds the EN↔RU page pairs and the interface strings. Pages: `/ru` (hub), `/ru/gid-v-tbilisi`, `/ru/voditel-v-gruzii`, `/ru/transfer-aeroport-tbilisi` and `/ru/ekskursii-iz-tbilisi`; content is in `content/landing/ru/*.ts`.
+  - `buildMetadata` emits hreflang (en, ru, x-default) and the og:locale pair for any path listed in `TRANSLATIONS`. The sitemap carries the same alternates.
+  - The header, footer, sticky bar and cookie banner switch to Russian under /ru. The header has an RU/EN switch that goes to the counterpart page.
+  - `<html lang>` stays "en" in the server HTML because the root layout is shared. Russian content carries `lang="ru"`, and `HtmlLang` fixes the `<html>` element in the browser.
+  - Russian pages show no tour cards, because the tour pages are English; their hero photo comes from `heroTour`.
+- **Itinerary pages:** `/georgia-itinerary-5-days`, `-7-days` and `-10-days` (`content/landing/georgia-itinerary-*.ts`). They emit TouristTrip schema with the stops as `itinerary` and the tours as `subTrip`. They are linked from the footer, from each other, from the private-driver and day-trips pages, and from llms.txt.
+
+**Next in code:** WhatsApp source tags in pre-filled messages (1.13); tour-page carousel H2s and duplicate "make it your own" block; alt text in the competitor article; Russian versions of the top tours (Kazbegi, Kakheti, Mtskheta), then the Batumi, Kutaisi and wine pages; About/Guides page and testimonials once the owner supplies them.
+
 ### 2026-10-24: Session 1 (implemented, not yet committed or deployed)
 **Done in code** (boxes ticked below):
 - **Security fix (urgent, not SEO):** `/api/*` write routes had no authentication. Anyone could edit or delete tours and articles, upload files, or change the site's phone number. `middleware.ts` now requires the admin session for every `/api` route except login and the three public GETs.

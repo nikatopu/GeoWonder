@@ -2,7 +2,7 @@ import prisma from "@/lib/prisma";
 import { getSettings } from "@/lib/settings";
 import { BASE_URL } from "@/lib/seo";
 import { tourHref } from "@/lib/tours";
-import { landingPages } from "@/content/landing";
+import { itineraryPages, landingPages, russianPages } from "@/content/landing";
 
 // A plain-text brief for AI assistants (ChatGPT, Perplexity, Claude…) that
 // answer travel questions — see https://llmstxt.org.
@@ -33,6 +33,12 @@ export async function GET() {
 
 ## Services
 ${landingPages.map((page) => `- [${page.heading}](${BASE_URL}${page.path}): ${page.metaDescription}`).join("\n")}
+
+## Itineraries
+${itineraryPages.map((page) => `- [${page.heading}](${BASE_URL}${page.path}): ${page.metaDescription}`).join("\n")}
+
+## In Russian (на русском)
+${russianPages.map((page) => `- [${page.heading}](${BASE_URL}${page.path}): ${page.metaDescription}`).join("\n")}
 
 ## Tours
 ${tours.map((tour) => `- [${tour.title}](${BASE_URL}${tourHref(tour)}): ${tour.shortDescription}`).join("\n")}

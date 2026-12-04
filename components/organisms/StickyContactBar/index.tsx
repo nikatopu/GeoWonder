@@ -6,10 +6,8 @@ import { faPhone } from "@fortawesome/free-solid-svg-icons";
 import { faWhatsapp } from "@fortawesome/free-brands-svg-icons";
 import { useAppContext } from "@/lib/AppContext";
 import { telLink, whatsappLink } from "@/lib/settings";
+import { UI, localeFromPath } from "@/lib/i18n";
 import styles from "./StickyContactBar.module.scss";
-
-const OPENING_MESSAGE =
-  "Hello! I'd like to ask about a tour in Georgia.";
 
 /** Routes where the bar is redundant (contact) or out of place (admin). */
 export function isContactBarSuppressed(pathname: string): boolean {
@@ -30,6 +28,8 @@ export function isContactBarSuppressed(pathname: string): boolean {
 export default function StickyContactBar() {
   const { contactPhone } = useAppContext();
   const pathname = usePathname();
+  const locale = localeFromPath(pathname);
+  const ui = UI[locale];
 
   // Stays visible while the cookie banner is open — the banner lifts itself
   // above the bar, so a first-time visitor is never without a way to reach us.
@@ -38,25 +38,25 @@ export default function StickyContactBar() {
   return (
     <>
       <div className={styles.spacer} aria-hidden="true" />
-      <div className={styles.bar}>
+      <div className={styles.bar} lang={locale === "en" ? undefined : locale}>
         <a
-          href={whatsappLink(contactPhone, OPENING_MESSAGE)}
+          href={whatsappLink(contactPhone, ui.whatsappMessage)}
           target="_blank"
           rel="noopener noreferrer"
           className={`${styles.action} ${styles.whatsapp}`}
           data-track="sticky_bar"
         >
           <FontAwesomeIcon icon={faWhatsapp} />
-          <span>WhatsApp Us</span>
+          <span>{ui.stickyWhatsapp}</span>
         </a>
         <a
           href={telLink(contactPhone)}
           className={`${styles.action} ${styles.call}`}
           data-track="sticky_bar"
-          aria-label={`Call GeoWonder on ${contactPhone}`}
+          aria-label={ui.callAria(contactPhone)}
         >
           <FontAwesomeIcon icon={faPhone} />
-          <span>Call</span>
+          <span>{ui.stickyCall}</span>
         </a>
       </div>
     </>

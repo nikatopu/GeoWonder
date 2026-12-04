@@ -50,6 +50,11 @@
     align-items: center;
   }
 
+  /* Room for the language switch on tablets and small laptops. */
+  @media (min-width: 768px) and (max-width: 1180px) {
+    gap: 1.4rem;
+  }
+
   a {
     color: rgba(248, 244, 233, 0.6);
     text-decoration: none;
@@ -182,6 +187,21 @@
 
   &:hover {
     color: var(--accent-color);
+  }
+}
+
+/* Language switch: same type as the nav, boxed so it reads as a control. */
+.languageLink {
+  padding: 4px 8px !important;
+  border: 1px solid rgba(248, 244, 233, 0.25);
+  border-radius: var(--radius-sm);
+
+  &::after {
+    display: none !important;
+  }
+
+  &:hover {
+    border-color: var(--background-color);
   }
 }
 

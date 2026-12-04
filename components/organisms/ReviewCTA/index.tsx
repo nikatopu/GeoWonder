@@ -10,9 +10,15 @@ import { GOOGLE_REVIEW_URL } from "@/lib/settings";
 interface ReviewCTAProps {
   variant?: "compact" | "full";
   className?: string;
+  /** Text of the compact button (the footer passes the page language's). */
+  label?: string;
 }
 
-export default function ReviewCTA({ variant = "compact", className = "" }: ReviewCTAProps) {
+export default function ReviewCTA({
+  variant = "compact",
+  className = "",
+  label = "Review us on Google",
+}: ReviewCTAProps) {
   const handleClick = () => {
     window.open(GOOGLE_REVIEW_URL, "_blank", "noopener,noreferrer");
   };
@@ -22,10 +28,10 @@ export default function ReviewCTA({ variant = "compact", className = "" }: Revie
       <button
         onClick={handleClick}
         className={`${styles.compactCta} ${className}`}
-        aria-label="Leave a Google Review"
+        aria-label={label}
       >
         <FontAwesomeIcon icon={faGoogle} className={styles.icon} />
-        <span>Review us on Google</span>
+        <span>{label}</span>
         <div className={styles.stars}>
           {[...Array(5)].map((_, i) => (
             <FontAwesomeIcon key={i} icon={faStar} />

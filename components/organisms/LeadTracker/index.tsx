@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { track } from "@vercel/analytics";
 
 type LeadKind = "whatsapp" | "phone" | "email";
 
@@ -19,8 +20,10 @@ function leadKind(href: string): LeadKind | null {
  * Tag a link with `data-track="<placement>"` to say where it sits, and with
  * `data-track-tour="<tour title>"` when it belongs to a tour.
  *
- * Nothing is sent without analytics consent: `gtag` and `clarity` only exist
- * once the visitor has accepted.
+ * Google Analytics and Clarity only receive it with analytics consent: `gtag`
+ * and `clarity` only exist once the visitor has accepted. Vercel Web Analytics
+ * is cookieless and anonymous, so it counts every tap (custom events need a
+ * Vercel Pro plan; on Hobby the call is simply not recorded).
  */
 export default function LeadTracker() {
   useEffect(() => {
@@ -41,6 +44,11 @@ export default function LeadTracker() {
       window.gtag?.("event", `${kind}_click`, params);
       window.gtag?.("event", "generate_lead", params);
       window.clarity?.("event", `${kind}_click`);
+      track(`${kind}_click`, {
+        placement: params.placement,
+        page: params.page_path,
+        ...(params.tour ? { tour: params.tour } : {}),
+      });
     };
 
     document.addEventListener("click", handleClick, { capture: true });

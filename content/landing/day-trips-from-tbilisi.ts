@@ -66,7 +66,7 @@ If you still cannot decide, tell us what you enjoy and we will suggest the trip 
 - **Mtskheta and Kazbegi:** Mtskheta sits at the start of the Georgian Military Road, so the two fit naturally into the same journey.
 - **Kakheti over two days:** Sighnaghi and the Alazani Valley one day, Telavi, Gremi and Kvareli the next.
 
-We can arrange the overnight stays for you, whether hotels, guesthouses or apartments, or leave them to you. If you want a car for several days, see our [private driver](/private-driver-georgia) page.`,
+We can arrange the overnight stays for you, whether hotels, guesthouses or apartments, or leave them to you. If you want a car for several days, see our [private driver](/private-driver-georgia) page, and for whole-trip routes our [7-day Georgia itinerary](/georgia-itinerary-7-days).`,
     },
     {
       heading: "Every day trip is private and customizable",

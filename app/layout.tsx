@@ -10,6 +10,8 @@ import { ConsentProvider } from "@/lib/ConsentContext";
 import Analytics from "@/components/organisms/Analytics";
 import LeadTracker from "@/components/organisms/LeadTracker";
 import CookieBanner from "@/components/organisms/CookieBanner";
+import HtmlLang from "@/components/organisms/HtmlLang";
+import { Analytics as VercelAnalytics } from "@vercel/analytics/next";
 import { AnimatePresence } from "framer-motion";
 import {
   BASE_URL,
@@ -93,7 +95,7 @@ const websiteSchema = {
   name: SITE_NAME,
   alternateName: "GeoWonder Tours",
   url: BASE_URL,
-  inLanguage: "en",
+  inLanguage: ["en", "ru"],
   publisher: { "@id": ORGANIZATION_ID },
 };
 
@@ -170,6 +172,9 @@ export default async function RootLayout({
           </AppProvider>
           <CookieBanner />
         </ConsentProvider>
+        <HtmlLang />
+        {/* Cookieless page counts for every visitor, consent or not. */}
+        <VercelAnalytics />
       </body>
     </html>
   );

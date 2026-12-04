@@ -9,17 +9,17 @@ import { faWhatsapp } from "@fortawesome/free-brands-svg-icons";
 import { useAppContext } from "@/lib/AppContext";
 import { telLink, whatsappLink } from "@/lib/settings";
 import { motion } from "framer-motion";
-
-const navLinks = [
-  { href: "/", label: "Home" },
-  { href: "/tours", label: "Tours" },
-  { href: "/gallery", label: "Gallery" },
-  { href: "/articles", label: "Articles" },
-  { href: "/contact", label: "Contact" },
-];
+import { usePathname } from "next/navigation";
+import { UI, localeFromPath, switchLanguageHref } from "@/lib/i18n";
 
 export default function Header() {
   const { contactPhone } = useAppContext();
+  const pathname = usePathname();
+  const locale = localeFromPath(pathname);
+  const ui = UI[locale];
+  const navLinks = ui.nav;
+  const languageHref = switchLanguageHref(pathname);
+  const lang = locale === "en" ? undefined : locale;
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [scrolledUp, setScrolledUp] = useState(true);
 
@@ -63,12 +63,13 @@ export default function Header() {
     <>
       <motion.header
         className={styles.header}
+        lang={lang}
         style={{ top: scrolledUp ? "0" : "-100px" }}
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
       >
-        <Link href="/" className={styles.logo} onClick={closeMenu}>
+        <Link href={ui.home} className={styles.logo} onClick={closeMenu}>
           <span className={styles.wordmark}>GeoWonder</span>
         </Link>
 
@@ -79,6 +80,15 @@ export default function Header() {
               {link.label}
             </Link>
           ))}
+          <a
+            href={languageHref}
+            hrefLang={ui.switchLang}
+            lang={ui.switchLang}
+            title={ui.switchTitle}
+            className={styles.languageLink}
+          >
+            {ui.switchLabel}
+          </a>
           {contactPhone && (
             <>
               <a
@@ -90,10 +100,7 @@ export default function Header() {
                 {contactPhone}
               </a>
               <a
-                href={whatsappLink(
-                  contactPhone,
-                  "Hello! I'd like to ask about a tour in Georgia."
-                )}
+                href={whatsappLink(contactPhone, ui.whatsappMessage)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className={styles.whatsappLink}
@@ -110,7 +117,7 @@ export default function Header() {
         <button
           className={styles.burgerButton}
           onClick={toggleMenu}
-          aria-label="Toggle menu"
+          aria-label={ui.menuToggle}
         >
           <div />
           <div />
@@ -120,12 +127,12 @@ export default function Header() {
 
       {/* Mobile Menu Overlay */}
       {isMenuOpen && (
-        <div className={styles.mobileMenu}>
+        <div className={styles.mobileMenu} lang={lang}>
           {/* --- THIS IS THE NEW BUTTON --- */}
           <button
             className={styles.closeButton}
             onClick={closeMenu} // Reuses the existing closeMenu function
-            aria-label="Close menu"
+            aria-label={ui.menuClose}
           >
             <FontAwesomeIcon icon={faXmark} />
           </button>
@@ -137,15 +144,20 @@ export default function Header() {
                 {link.label}
               </Link>
             ))}
+            <a
+              href={languageHref}
+              hrefLang={ui.switchLang}
+              lang={ui.switchLang}
+              onClick={closeMenu}
+            >
+              {ui.switchTitle}
+            </a>
           </nav>
 
           {contactPhone && (
             <div className={styles.mobileMenuContact}>
               <a
-                href={whatsappLink(
-                  contactPhone,
-                  "Hello! I'd like to ask about a tour in Georgia."
-                )}
+                href={whatsappLink(contactPhone, ui.whatsappMessage)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className={styles.mobileWhatsapp}
@@ -153,7 +165,7 @@ export default function Header() {
                 onClick={closeMenu}
               >
                 <FontAwesomeIcon icon={faWhatsapp} />
-                Message us on WhatsApp
+                {ui.mobileWhatsappCta}
               </a>
               <a
                 href={telLink(contactPhone)}

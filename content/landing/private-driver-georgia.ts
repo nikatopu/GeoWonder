@@ -57,7 +57,7 @@ Not sure? Tell us what you are planning and we will suggest the simpler option.`
     },
     {
       heading: "Multi-day road trips and city-to-city transfers",
-      body: `A driver for several days is the easiest way to cover a lot of Georgia without changing buses or worrying about directions. A classic road trip might link Tbilisi, Kakheti and Kazbegi in the east, then cross west to Kutaisi, Svaneti or Racha, and finish on the Black Sea coast in Batumi. Our list of the [top 10 places to visit in Georgia](/articles/top-10-places-to-visit-in-georgia) is a good place to start picking stops.
+      body: `A driver for several days is the easiest way to cover a lot of Georgia without changing buses or worrying about directions. A classic road trip might link Tbilisi, Kakheti and Kazbegi in the east, then cross west to Kutaisi, Svaneti or Racha, and finish on the Black Sea coast in Batumi. For ready-made routes, see our day-by-day itineraries for [5 days](/georgia-itinerary-5-days), [7 days](/georgia-itinerary-7-days) and [10 days](/georgia-itinerary-10-days) in Georgia, or our list of the [top 10 places to visit in Georgia](/articles/top-10-places-to-visit-in-georgia).
 
 We plan the route with you, including where to break long drives, and we can arrange accommodation along the way (hotels, guesthouses or apartments), entrance fees and meals, or leave all of that to you.
 

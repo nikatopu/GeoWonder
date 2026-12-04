@@ -7,7 +7,7 @@ import styles from "./Privacy.module.scss";
 export const metadata: Metadata = buildMetadata({
   title: "Privacy & Cookie Policy",
   description:
-    "How GeoWonder handles your data and which cookies we use. We measure nothing until you agree.",
+    "How GeoWonder handles your data and which cookies we use. No analytics cookies unless you agree; visits are otherwise only counted anonymously.",
   path: "/privacy",
 });
 
@@ -22,8 +22,9 @@ export default function PrivacyPage() {
         <div className={styles.divider} />
 
         <p className={styles.lead}>
-          GeoWonder keeps this simple: we collect as little as possible, and we
-          measure nothing at all unless you have told us we may.
+          GeoWonder keeps this simple: we collect as little as possible. We set
+          no analytics cookies unless you have told us we may, and without
+          them we only count visits anonymously.
         </p>
 
         <section className={styles.section}>
@@ -61,6 +62,21 @@ export default function PrivacyPage() {
               confusing parts of the site.
             </li>
           </ul>
+        </section>
+
+        <section className={styles.section}>
+          <Title level={2}>Anonymous visit counts</Title>
+          <p>
+            Whatever you choose above, we count page views with{" "}
+            <strong>Vercel Web Analytics</strong>, the analytics built into our
+            hosting. It sets no cookies and stores nothing in your browser, it
+            keeps nothing that identifies you, and it cannot recognise you from
+            one day to the next or follow you to other sites. It gives us totals
+            only: how many visits each page had, which site or search engine
+            sent them, and roughly which country and type of device they came
+            from. It may also count taps on our WhatsApp, call and email links,
+            in the same anonymous way.
+          </p>
         </section>
 
         <section className={styles.section}>
