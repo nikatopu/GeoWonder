@@ -13,7 +13,7 @@ export const FALLBACK_SETTINGS: Settings = {
   id: 1,
   updatedAt: new Date(0),
   contactEmail: "info@geowonder.tours",
-  contactPhone: "+995 598 420 242",
+  contactPhone: "+995 591 275 008",
   instagramUrl: "https://www.instagram.com/geowonder",
   facebookUrl: "https://www.facebook.com/geowonder",
   tiktokUrl: "https://www.tiktok.com/@geowonder",
@@ -51,6 +51,6 @@ export function telLink(phone: string): string {
 /** Pre-filled WhatsApp deep link for a given phone number and opening message. */
 export function whatsappLink(phone: string, message: string): string {
   return `https://wa.me/${toDialableNumber(phone)}?text=${encodeURIComponent(
-    message
+    message,
   )}`;
 }
