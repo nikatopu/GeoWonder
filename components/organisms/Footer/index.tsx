@@ -13,60 +13,38 @@ import style from "./Footer.module.scss";
 import { motion } from "framer-motion";
 import ReviewCTA from "@/components/organisms/ReviewCTA";
 import CookiePreferencesButton from "@/components/organisms/CookieBanner/CookiePreferencesButton";
-import { usePathname } from "next/navigation";
-import { UI, localeFromPath, switchLanguageHref } from "@/lib/i18n";
-
-type FooterLink = { href: string; label: string; hrefLang?: string };
+import { LOCALES, LOCALE_INFO, localizePath } from "@/lib/i18n";
+import { saveLocale, useI18n } from "@/lib/i18n/client";
 
 /** Landing and itinerary pages — linked site-wide so they gather internal links from every page. */
-const footerLinks: Record<"en" | "ru", { site: FooterLink[]; services: FooterLink[] }> = {
-  en: {
-    site: [
-      { href: "/tours", label: "Tours" },
-      { href: "/georgia-itinerary-5-days", label: "Georgia in 5 Days" },
-      { href: "/georgia-itinerary-7-days", label: "Georgia in 7 Days" },
-      { href: "/georgia-itinerary-10-days", label: "Georgia in 10 Days" },
-      { href: "/articles", label: "Journal" },
-      { href: "/gallery", label: "Gallery" },
-      { href: "/contact", label: "Contact" },
-    ],
-    services: [
-      { href: "/private-tour-guide-tbilisi", label: "Private Guide in Tbilisi" },
-      { href: "/private-driver-georgia", label: "Private Driver" },
-      { href: "/tbilisi-airport-transfer", label: "Airport Transfers" },
-      { href: "/day-trips-from-tbilisi", label: "Day Trips from Tbilisi" },
-      { href: "/tours-from-batumi", label: "Tours from Batumi" },
-      { href: "/tours-from-kutaisi", label: "Tours from Kutaisi" },
-      { href: "/georgia-wine-tours", label: "Wine Tours" },
-      { href: "/ru", label: "На русском", hrefLang: "ru" },
-    ],
-  },
-  ru: {
-    site: [
-      { href: "/ru", label: "Туры по Грузии" },
-      { href: "/tours", label: "Все туры (англ.)", hrefLang: "en" },
-      { href: "/contact", label: "Контакты (англ.)", hrefLang: "en" },
-    ],
-    services: [
-      { href: "/ru/gid-v-tbilisi", label: "Гид в Тбилиси" },
-      { href: "/ru/voditel-v-gruzii", label: "Водитель в Грузии" },
-      { href: "/ru/transfer-aeroport-tbilisi", label: "Трансфер из аэропорта" },
-      { href: "/ru/ekskursii-iz-tbilisi", label: "Экскурсии из Тбилиси" },
-    ],
-  },
-};
+const SITE_LINKS = [
+  { href: "/tours", key: "tours" },
+  { href: "/georgia-itinerary-5-days", key: "itinerary5" },
+  { href: "/georgia-itinerary-7-days", key: "itinerary7" },
+  { href: "/georgia-itinerary-10-days", key: "itinerary10" },
+  { href: "/articles", key: "journal" },
+  { href: "/gallery", key: "gallery" },
+  { href: "/contact", key: "contact" },
+] as const;
+
+const SERVICE_LINKS = [
+  { href: "/private-tour-guide-tbilisi", key: "guide" },
+  { href: "/private-driver-georgia", key: "driver" },
+  { href: "/tbilisi-airport-transfer", key: "transfer" },
+  { href: "/day-trips-from-tbilisi", key: "dayTrips" },
+  { href: "/tours-from-batumi", key: "batumi" },
+  { href: "/tours-from-kutaisi", key: "kutaisi" },
+  { href: "/georgia-wine-tours", key: "wine" },
+] as const;
 
 export default function Footer() {
   const { facebookUrl, instagramUrl, tiktokUrl } = useAppContext();
-  const pathname = usePathname();
-  const locale = localeFromPath(pathname);
-  const ui = UI[locale];
-  const links = footerLinks[locale];
+  const { locale, t } = useI18n();
+  const ui = t.footer;
 
   return (
     <motion.footer
       className={style.footer}
-      lang={locale === "en" ? undefined : locale}
       initial={{ opacity: 0, y: 50 }}
       whileInView={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0 }}
@@ -74,31 +52,26 @@ export default function Footer() {
     >
       <div className={style.inner}>
         <div className={style.brand}>
-          <Link href={ui.home} className={style.logoLink}>
+          <Link href={localizePath("/", locale)} className={style.logoLink}>
             <span className={style.wordmark}>GeoWonder</span>
           </Link>
-          <p className={style.tagline}>{ui.footerTagline}</p>
+          <p className={style.tagline}>{ui.tagline}</p>
         </div>
 
-        <nav className={style.links} aria-label="Site">
-          {links.site.map((link) => (
-            <Link key={link.href} href={link.href} hrefLang={link.hrefLang}>
-              {link.label}
+        <nav className={style.links} aria-label={ui.siteNavLabel}>
+          {SITE_LINKS.map((link) => (
+            <Link key={link.href} href={localizePath(link.href, locale)}>
+              {ui.links[link.key]}
             </Link>
           ))}
         </nav>
 
-        <nav className={style.links} aria-label="Services">
-          {links.services.map((link) => (
-            <Link key={link.href} href={link.href} hrefLang={link.hrefLang}>
-              {link.label}
+        <nav className={style.links} aria-label={ui.servicesNavLabel}>
+          {SERVICE_LINKS.map((link) => (
+            <Link key={link.href} href={localizePath(link.href, locale)}>
+              {ui.links[link.key]}
             </Link>
           ))}
-          {locale === "ru" && (
-            <Link href={switchLanguageHref(pathname)} hrefLang="en" lang="en">
-              English version
-            </Link>
-          )}
         </nav>
 
         <div className={style.socialColumn}>
@@ -135,12 +108,29 @@ export default function Footer() {
         <ReviewCTA variant="compact" label={ui.reviewCta} />
       </div>
 
+      {/* Every language's homepage: plain links, so crawlers find each version. */}
+      <nav className={style.languages} aria-label={ui.languagesLabel}>
+        {LOCALES.map((target) => (
+          <a
+            key={target}
+            href={localizePath("/", target)}
+            hrefLang={target}
+            lang={target}
+            dir={LOCALE_INFO[target].dir}
+            aria-current={target === locale ? "true" : undefined}
+            onClick={() => saveLocale(target)}
+          >
+            {LOCALE_INFO[target].nativeName}
+          </a>
+        ))}
+      </nav>
+
       <div className={style.bottom}>
         <span>
           © {new Date().getFullYear()} GeoWonder. {ui.rights}
         </span>
         <div className={style.legal}>
-          <Link href="/privacy">{ui.privacy}</Link>
+          <Link href={localizePath("/privacy", locale)}>{ui.privacy}</Link>
           <CookiePreferencesButton className={style.legalButton}>
             {ui.cookiePreferences}
           </CookiePreferencesButton>

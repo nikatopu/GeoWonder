@@ -1,0 +1,210 @@
+{
+  "tours": {
+    "meta": {
+      "title": "Privattouren in Georgien",
+      "description": "Private, frei gestaltbare Touren durch Georgien: Tiflis, Kasbegi, Kachetien, Swanetien, Batumi und mehr. Guides auf Englisch, Russisch oder Georgisch."
+    },
+    "eyebrow": "Unsere Touren",
+    "title": "Privattouren in Georgien",
+    "intro": "Jede Reise auf dieser Seite ist ein Ausgangspunkt, kein festes Paket. Wir gestalten sie nach Ihren Reisedaten, Ihrem Tempo und den Menschen, mit denen Sie unterwegs sind, mit Guides, die Englisch, Russisch oder Georgisch sprechen (nicht Deutsch). Sagen Sie uns, was Sie reizt, und wir planen es richtig.",
+    "searchPlaceholder": "Touren suchen …",
+    "noResultsFor": "Keine Touren gefunden für „{query}“.",
+    "noResults": "Keine Touren gefunden.",
+    "cta": {
+      "eyebrow": "Individuelle Erlebnisse",
+      "title": "Suchen Sie etwas anderes?",
+      "text": "Wir sind darauf spezialisiert, Touren ganz nach Ihren Interessen und Ihrem Zeitplan zu gestalten. Schreiben Sie uns, und wir planen gemeinsam Ihr Traumabenteuer in Georgien.",
+      "button": "Individuelle Tour planen"
+    }
+  },
+  "tour": {
+    "metaTitle": "{title} | Privattour",
+    "metaDescription": "{description} Privat und frei gestaltbar – schreiben Sie uns auf WhatsApp für ein Angebot.",
+    "eyebrow": "Privattour in Georgien",
+    "quickFacts": [
+      "Privat – nur Ihre Gruppe",
+      "Route & Tempo frei gestaltbar",
+      "Guides nur auf Englisch, Russisch & Georgisch",
+      "Antworten auf WhatsApp rund um die Uhr"
+    ],
+    "whatsappMessage": "Hello! I'd like to ask about the \"{tour}\" tour.",
+    "askCta": "Diese Tour anfragen",
+    "enquiry": {
+      "eyebrow": "Ihre Reiseplanung",
+      "title": "Machen Sie diese Tour zu Ihrer eigenen",
+      "text": "Diese Route ist ein Ausgangspunkt, kein festes Paket. Die Stopps, das Tempo und wie lange Sie an jedem Ort bleiben, richten sich nach Ihrer Gruppe. Die Details und den Preis klären wir deshalb in einem kurzen Gespräch statt über ein Buchungsformular.",
+      "detailsCta": "Details senden"
+    },
+    "gallery": {
+      "eyebrow": "Unterwegs",
+      "title": "Highlights dieser Tour"
+    },
+    "faqHeading": "Fragen zu dieser Tour",
+    "related": {
+      "eyebrow": "Weiter entdecken",
+      "title": "Touren, die gut dazu passen",
+      "guidesTitle": "Vor der Reise lesen"
+    },
+    "closing": {
+      "eyebrow": "Bereit, wenn Sie es sind",
+      "title": "Planen wir Ihre Reise",
+      "text": "Sagen Sie uns ungefähr, wann Sie reisen und wie viele Sie sind. Wir melden uns mit einer Route und einem Preis, meist noch am selben Tag.",
+      "whatsappCta": "Auf WhatsApp schreiben",
+      "formCta": "Kontaktformular nutzen",
+      "back": "Alle Touren ansehen"
+    }
+  },
+  "articles": {
+    "meta": {
+      "title": "Georgien-Reiseführer & Reisetipps",
+      "titlePage": "Georgien-Reiseführer & Reisetipps (Seite {page})",
+      "description": "Reisetipps für Georgien von Einheimischen: beste Reisezeit, Essen, georgischer Wein, Tiflis, Kasbegi, Kachetien und mehr – geschrieben vom GeoWonder-Team."
+    },
+    "eyebrow": "GeoWonder-Magazin",
+    "title": "Reiseratgeber Georgien",
+    "intro": "Tipps, Geschichten und Ratgeber für die Planung Ihrer Georgienreise, geschrieben von unseren Experten vor Ort.",
+    "searchPlaceholder": "Artikel suchen …",
+    "noResultsFor": "Keine Artikel gefunden für „{query}“.",
+    "noResults": "Keine Artikel gefunden.",
+    "englishSection": "Auch auf Englisch verfügbar"
+  },
+  "article": {
+    "back": "Zurück zum Magazin",
+    "eyebrow": "GeoWonder-Magazin",
+    "publishedOn": "Veröffentlicht am {date}",
+    "updatedOn": "Aktualisiert am {date}",
+    "relatedTitle": "In diesem Ratgeber erwähnte Touren",
+    "ctaDefault": "Planen Sie eine Reise nach Georgien?",
+    "ctaText": "Nennen Sie uns Ihre Reisedaten und wer mitreist – wir gestalten eine private Route für Sie, mit einem Guide, der Englisch, Russisch oder Georgisch spricht (Deutsch leider nicht).",
+    "whatsappMessage": "Hello! I read your guide \"{title}\" and I'd like to plan a trip.",
+    "whatsappCta": "Auf WhatsApp schreiben",
+    "formCta": "Kontaktformular"
+  },
+  "gallery": {
+    "meta": {
+      "title": "Fotos aus Georgien",
+      "description": "Fotos von unseren Privattouren durch Georgien: der Kaukasus, Tiflis, die Weinberge Kachetiens und die Schwarzmeerküste. Planen Sie Ihre Reise per WhatsApp."
+    },
+    "eyebrow": "GeoWonder",
+    "title": "Fotos aus Georgien",
+    "intro": "Momente von unseren Privattouren durch Georgien – vom Kaukasus bis zur Schwarzmeerküste.",
+    "loading": "Weitere Fotos werden geladen …",
+    "end": "Sie haben das Ende der Galerie erreicht."
+  },
+  "contact": {
+    "meta": {
+      "title": "Kontakt – WhatsApp rund um die Uhr",
+      "description": "Privattour in Georgien planen: WhatsApp rund um die Uhr, Anruf oder E-Mail. Guides auf Englisch, Russisch oder Georgisch. Angebote kostenlos und unverbindlich."
+    },
+    "eyebrow": "Kontakt",
+    "title": "Planen wir Ihre Reise",
+    "quickText": "Wir antworten rund um die Uhr auf WhatsApp – auf Englisch, Russisch oder Georgisch.",
+    "whatsappMessage": "Hello! I'd like to ask about a tour in Georgia.",
+    "whatsappMessageTour": "Hello! I'd like to ask about the \"{tour}\" tour.",
+    "whatsappCta": "Auf WhatsApp schreiben",
+    "imageAlt": "Reisende auf einer Privattour in Georgien",
+    "imageAltTour": "{tour} – Privattour in Georgien",
+    "faqEyebrow": "Bevor Sie schreiben",
+    "faqHeading": "Was Reisende oft fragen",
+    "form": {
+      "personalizedTitle": "Sie interessieren sich für die Tour „{tour}“?",
+      "intro": "Erzählen Sie uns kurz von Ihrer Reise, und wir melden uns umgehend auf WhatsApp.",
+      "name": "Ihr Name",
+      "namePlaceholder": "Erika Mustermann",
+      "phone": "Telefonnummer",
+      "phonePlaceholder": "+995 555 123 456",
+      "subject": "Worum geht es?",
+      "subjectPlaceholder": "Thema wählen …",
+      "subjects": {
+        "booking": "Eine Tour buchen",
+        "custom": "Eine individuelle oder private Tour",
+        "transfer": "Flughafentransfer oder Fahrten",
+        "accommodation": "Unterkunft",
+        "group": "Gruppen- oder Firmenreise",
+        "other": "Etwas anderes"
+      },
+      "message": "Ihre Nachricht",
+      "messagePlaceholder": "Wie viele Reisende, welche Daten und was Sie unbedingt sehen möchten …",
+      "messageDefaultTour": "Hello! I am interested in the \"{tour}\" tour.",
+      "errors": {
+        "name": "Bitte nennen Sie uns Ihren Namen.",
+        "phoneShort": "Bitte geben Sie eine Telefonnummer an, unter der wir Sie erreichen.",
+        "phoneInvalid": "Das sieht nicht nach einer Telefonnummer aus.",
+        "subject": "Bitte wählen Sie ein Thema.",
+        "message": "Ein paar Details mehr helfen uns, Ihnen zu helfen."
+      },
+      "submit": "Per WhatsApp senden",
+      "reassurance": "Öffnet WhatsApp mit Ihrer fertigen Nachricht. Lieber anrufen oder eine E-Mail schreiben? Die Kontaktdaten finden Sie direkt darunter.",
+      "alternatives": "Oder erreichen Sie uns direkt",
+      "emailSubject": "Inquiry about GeoWonder Tours",
+      "emailSubjectTour": "Inquiry about the \"{tour}\" tour",
+      "confirmation": {
+        "title": "Ihre Nachricht ist bereit",
+        "text": "WhatsApp sollte sich mit Ihrer fertigen Nachricht geöffnet haben. Tippen Sie einfach auf Senden, und wir antworten bald, meist innerhalb weniger Stunden.",
+        "retry": "Nicht geöffnet? Hier tippen",
+        "reset": "Weitere Nachricht schreiben"
+      },
+      "whatsappTemplate": {
+        "greeting": "Hello GeoWonder! My name is {name}.",
+        "about": "About: {subject}",
+        "tour": "Tour: {tour}",
+        "phone": "My number: {phone}"
+      },
+      "whatsappSubjects": {
+        "booking": "Booking a tour",
+        "custom": "A custom or private tour",
+        "transfer": "Airport transfer or transport",
+        "accommodation": "Accommodation",
+        "group": "Group or corporate trip",
+        "other": "Something else"
+      }
+    }
+  },
+  "privacy": {
+    "meta": {
+      "title": "Datenschutz & Cookie-Richtlinie",
+      "description": "Wie GeoWonder mit Ihren Daten umgeht und welche Cookies wir verwenden. Keine Analyse-Cookies ohne Ihre Zustimmung, sonst zählen wir Besuche nur anonym."
+    },
+    "eyebrow": "Rechtliches",
+    "title": "Datenschutz & Cookie-Richtlinie",
+    "lead": "GeoWonder hält es einfach: Wir erheben so wenig Daten wie möglich. Analyse-Cookies setzen wir nur, wenn Sie es uns erlaubt haben, und ohne sie zählen wir Besuche nur anonym.",
+    "cookies": {
+      "heading": "Welche Cookies wir verwenden",
+      "intro": "Ein Cookie ist eine kleine Datei, die eine Website in Ihrem Browser speichert. Unsere Cookies teilen wir in zwei Kategorien ein.",
+      "necessaryHeading": "Unbedingt erforderlich",
+      "necessaryText": "Ein Eintrag im lokalen Speicher (Local Storage) Ihres Browsers merkt sich Ihre Cookie-Entscheidung auf dieser Website, damit wir nicht auf jeder Seite erneut fragen müssen. Er enthält nur Ihre Antwort und das Datum, an dem Sie sie gegeben haben. Das ist das Einzige, was wir speichern, bevor Sie sich entscheiden, und es ist nötig, damit das Banner überhaupt funktioniert.",
+      "languageText": "Wenn Sie über die Sprachauswahl eine Sprache wählen, merken wir sie uns im lokalen Speicher Ihres Browsers und in einem kleinen Cookie (`gw_locale`), damit sich die Website beim nächsten Mal in dieser Sprache öffnet. Beide enthalten nur den Sprachcode, und gespeichert wird nur dann etwas, wenn Sie selbst eine Sprache wählen.",
+      "analyticsHeading": "Analyse – optional",
+      "analyticsIntro": "Wenn Sie zustimmen, laden wir zwei Messwerkzeuge. Ohne Ihre Zustimmung wird keines davon geladen, und keines setzt ein Cookie.",
+      "analyticsItems": [
+        "**Google Analytics** – zeigt uns, wie viele Menschen die Website besuchen, welche Seiten sie lesen und ungefähr, aus welchem Land sie kommen. Werbe- und Personalisierungsfunktionen haben wir deaktiviert, diese Daten werden also nicht genutzt, um Ihnen gezielt Werbung zu zeigen.",
+        "**Microsoft Clarity** – zeigt uns anonymisierte, zusammengefasste Muster der Seitennutzung, etwa bis zu welchen Abschnitten gescrollt wird und wo Besucher hängen bleiben. So finden wir fehlerhafte oder unklare Stellen der Website."
+      ]
+    },
+    "anonymous": {
+      "heading": "Anonyme Besuchszählung",
+      "text": "Unabhängig von Ihrer Wahl oben zählen wir Seitenaufrufe mit **Vercel Web Analytics**, der in unser Hosting integrierten Analyse. Sie setzt keine Cookies und speichert nichts in Ihrem Browser, sie bewahrt nichts auf, was Sie identifiziert, und sie kann Sie weder von einem Tag auf den nächsten wiedererkennen noch Ihnen auf andere Websites folgen. Wir erhalten nur Gesamtzahlen: wie viele Besuche jede Seite hatte, welche Website oder Suchmaschine sie vermittelt hat und ungefähr, aus welchem Land und von welchem Gerätetyp sie kamen. Auf die gleiche anonyme Weise kann sie auch Klicks auf unsere WhatsApp-, Telefon- und E-Mail-Links zählen."
+    },
+    "information": {
+      "heading": "Informationen, die Sie uns senden",
+      "paragraphs": [
+        "Wenn Sie das Kontaktformular nutzen, öffnet es WhatsApp auf Ihrem eigenen Gerät mit einer bereits formulierten Nachricht. Es wird nichts an unsere Website übermittelt oder auf unseren Servern gespeichert: Die Nachricht erreicht uns erst, wenn Sie in WhatsApp auf Senden tippen, und liegt dann in diesem Chat wie jede andere Nachricht, die Sie verschicken. Dasselbe gilt, wenn Sie uns stattdessen anrufen oder eine E-Mail schreiben.",
+        "Die Angaben, die Sie uns senden, nutzen wir nur, um Ihre Anfrage zu beantworten und Ihre Reise zu organisieren. Wir verkaufen sie nicht und tragen Sie in keinen Newsletter-Verteiler ein."
+      ]
+    },
+    "changing": {
+      "heading": "Einwilligung ändern",
+      "text": "Sie können Ihre Einwilligung jederzeit widerrufen. Wir entfernen dann die Analyse-Cookies aus Ihrem Browser, auf die wir zugreifen können.",
+      "button": "Cookie-Einstellungen ändern",
+      "note": "Sie können die Cookies dieser Website auch direkt in Ihren Browsereinstellungen löschen. Damit wird alles entfernt, unabhängig davon, was Sie hier gewählt haben."
+    },
+    "rights": {
+      "heading": "Ihre Rechte",
+      "text": "Wenn Sie sich in der EU oder im Vereinigten Königreich befinden, haben Sie das Recht zu erfahren, welche Daten wir über Sie gespeichert haben, deren Berichtigung oder Löschung zu verlangen und der Verarbeitung zu widersprechen. Da wir bewusst so wenig speichern, ist das meist schnell geklärt. Schreiben Sie uns, und wir antworten Ihnen."
+    },
+    "contact": {
+      "heading": "Kontakt",
+      "text": "Fragen zu dieser Richtlinie? Erreichen Sie uns über die [Kontaktseite](/contact), und wir melden uns bei Ihnen."
+    }
+  }
+}

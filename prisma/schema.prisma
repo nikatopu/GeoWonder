@@ -6,31 +6,55 @@ generator client {
 }
 
 datasource db {
-  provider = "postgresql"
+  provider  = "postgresql"
   // Uses the DATABASE_URL from your .env file
-  url      = env("DATABASE_URL")
+  url       = env("DATABASE_URL")
   // Enables Prisma's Data Proxy for serverless environments like Vercel
-  directUrl = env("DATABASE_URL") 
+  directUrl = env("DATABASE_URL")
 }
 
 model Article {
-  id         String   @id @default(cuid())
-  slug       String   @unique
-  title      String
-  content    String   // The HTML content
-  ctaEnabled Boolean  @default(true)
-  ctaText    String?
+  id              String               @id @default(cuid())
+  slug            String               @unique
+  title           String
+  content         String // The HTML content
+  ctaEnabled      Boolean              @default(true)
+  ctaText         String?
   // SEO overrides — all optional; pages fall back to title/content when empty.
   metaTitle       String?
   metaDescription String?
   featureImageUrl String?
   featureImageAlt String?
   // Old slugs 301 to the current one, so renames never break links or rankings.
-  previousSlugs   String[] @default([])
-  createdAt  DateTime @default(now())
-  updatedAt  DateTime @updatedAt
+  previousSlugs   String[]             @default([])
+  // Versions in other languages, written by hand in the admin. An article
+  // without one in a language is listed there with an "In English" badge.
+  translations    ArticleTranslation[]
+  createdAt       DateTime             @default(now())
+  updatedAt       DateTime             @updatedAt
 
   @@map("articles")
+}
+
+/// An article in another language ("ka", "ru", "de" or "ar"), served at
+/// /<locale>/articles/<the article's slug>. Its existence is what publishes it.
+model ArticleTranslation {
+  id              String   @id @default(cuid())
+  article         Article  @relation(fields: [articleId], references: [id], onDelete: Cascade)
+  articleId       String
+  locale          String
+  title           String
+  content         String // HTML, like Article.content
+  ctaText         String?
+  metaTitle       String?
+  metaDescription String?
+  featureImageAlt String?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  @@unique([articleId, locale])
+  @@index([locale])
+  @@map("article_translations")
 }
 
 model User {
@@ -45,7 +69,7 @@ model User {
 
 model GalleryImage {
   id        String   @id @default(cuid())
-  url       String   // URL of the image on Vercel Blob
+  url       String // URL of the image on Vercel Blob
   altText   String
   createdAt DateTime @default(now())
 
@@ -53,18 +77,18 @@ model GalleryImage {
 }
 
 model Tour {
-  id               String       @id @default(cuid())
-  title            String       @unique
+  id               String            @id @default(cuid())
+  title            String            @unique
   // Nullable so it could be added to a populated table without a manual SQL step.
   // Backfill with: npm run backfill-tour-slugs
-  slug             String?      @unique
+  slug             String?           @unique
   shortDescription String
-  longDescription  String       @db.Text
+  longDescription  String            @db.Text
   featureImageUrl  String
   galleryImages    TourImage[]
-  createdAt        DateTime     @default(now())
-  updatedAt        DateTime     @updatedAt
-  position         Int          @default(0)
+  createdAt        DateTime          @default(now())
+  updatedAt        DateTime          @updatedAt
+  position         Int               @default(0)
   // SEO overrides — all optional; pages fall back to title/shortDescription.
   metaTitle        String?
   metaDescription  String?
@@ -73,9 +97,37 @@ model Tour {
   // Tour-specific questions: [{ question, answer }]. Falls back to lib/faqs.ts.
   faqs             Json?
   // Old slugs 301 to the current one, so renames never break links or rankings.
-  previousSlugs    String[]     @default([])
-  
+  previousSlugs    String[]          @default([])
+  // Versions in other languages: edited in the admin, first filled from
+  // content/tours/<locale>/*.md by `npm run tour-translations`.
+  translations     TourTranslation[]
+
   @@map("tours")
+}
+
+/// A tour in another language ("ka", "ru", "de" or "ar"), served at
+/// /<locale>/tours/<the tour's slug>. Its existence is what publishes it.
+model TourTranslation {
+  id               String   @id @default(cuid())
+  tour             Tour     @relation(fields: [tourId], references: [id], onDelete: Cascade)
+  tourId           String
+  locale           String
+  title            String
+  shortDescription String
+  longDescription  String   @db.Text
+  metaTitle        String?
+  metaDescription  String?
+  // [{ question, answer }], like Tour.faqs.
+  faqs             Json?
+  // { "<image url>": { title, description } }. Keyed by URL because gallery
+  // rows are recreated on every tour save; untranslated captions stay English.
+  galleryCaptions  Json?
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  @@unique([tourId, locale])
+  @@index([locale])
+  @@map("tour_translations")
 }
 
 model TourImage {
@@ -90,7 +142,7 @@ model TourImage {
 }
 
 model Settings {
-  id           Int    @id @default(1) // Use a fixed ID to ensure only one row
+  id           Int      @id @default(1) // Use a fixed ID to ensure only one row
   contactEmail String
   contactPhone String
   instagramUrl String

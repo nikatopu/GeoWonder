@@ -12,6 +12,7 @@ export default async function AdminToursListPage() {
     orderBy: {
       position: "asc",
     },
+    include: { translations: { select: { locale: true } } },
   });
 
   return (

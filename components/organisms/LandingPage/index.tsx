@@ -1,66 +1,75 @@
-import type React from "react";
 import type { Metadata } from "next";
 import Image from "next/image";
-import ReactMarkdown from "react-markdown";
-import remarkGfm from "remark-gfm";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faPhone } from "@fortawesome/free-solid-svg-icons";
 import { faWhatsapp } from "@fortawesome/free-brands-svg-icons";
 import Title from "@/components/atoms/Title";
 import Paragraph from "@/components/atoms/Paragraph";
 import Breadcrumb from "@/components/atoms/Breadcrumb";
+import Markdown from "@/components/atoms/Markdown";
 import FAQ from "@/components/organisms/FAQ";
 import TourCard from "@/components/organisms/TourCard";
-import type { LandingPageContent } from "@/lib/landing";
+import type { LandingCopy, LandingPageConfig } from "@/lib/landing";
 import { findToursBySlugs } from "@/lib/related";
 import { getSettings, telLink, whatsappLink } from "@/lib/settings";
-import { BASE_URL, ORGANIZATION_ID, buildMetadata } from "@/lib/seo";
-import { UI } from "@/lib/i18n";
+import { ORGANIZATION_ID, absoluteUrl, buildMetadata } from "@/lib/seo";
+import { localizePath, type Locale } from "@/lib/i18n";
+import { getMessages } from "@/lib/i18n/messages";
 import styles from "./LandingPage.module.scss";
 
-export function landingMetadata(content: LandingPageContent): Metadata {
+export function landingCopy(page: LandingPageConfig, locale: Locale): LandingCopy {
+  return getMessages(locale).landing[page.slug];
+}
+
+export function landingMetadata(page: LandingPageConfig, locale: Locale): Metadata {
+  const copy = landingCopy(page, locale);
   return buildMetadata({
-    title: content.metaTitle,
-    description: content.metaDescription,
-    path: content.path,
-    locale: content.locale,
+    title: copy.metaTitle,
+    description: copy.metaDescription,
+    path: `/${page.slug}`,
+    locale,
+    defaultImageAlt: getMessages(locale).common.meta.ogImageAlt,
   });
 }
 
 /**
- * Commercial landing page (private guide, driver, transfers, regional hubs).
- * Copy lives in content/landing/*.ts; this renders it with a WhatsApp call to
- * action at the top, the tours it recommends, and page-specific FAQs.
+ * Commercial landing page (private guide, driver, transfers, regional hubs)
+ * or itinerary. The copy is in messages/<locale>/landing.json; this renders
+ * it with a WhatsApp call to action at the top, the tours it recommends, and
+ * page-specific FAQs.
  */
 export default async function LandingPage({
-  content,
+  page,
+  locale,
 }: {
-  content: LandingPageContent;
+  page: LandingPageConfig;
+  locale: Locale;
 }) {
-  const locale = content.locale ?? "en";
-  const ui = UI[locale];
+  const copy = landingCopy(page, locale);
+  const { common } = getMessages(locale);
   const [settings, tours, heroTours] = await Promise.all([
     getSettings(),
-    findToursBySlugs(content.tours?.slugs ?? []),
-    findToursBySlugs(content.heroTour ? [content.heroTour] : []),
+    findToursBySlugs(page.tourSlugs, locale),
+    findToursBySlugs(page.heroTour ? [page.heroTour] : [], locale),
   ]);
-  const whatsappHref = whatsappLink(settings.contactPhone, content.whatsappMessage);
-  const placement = content.path.slice(1);
+  const whatsappHref = whatsappLink(settings.contactPhone, copy.whatsappMessage);
+  const placement = page.slug;
   const heroImage = (heroTours[0] ?? tours[0])?.featureImageUrl;
-  const isLanguageHome = content.path === ui.home;
+  const pageUrl = absoluteUrl(localizePath(`/${page.slug}`, locale));
 
-  const itinerarySchema = content.itinerary && {
+  const itinerarySchema = copy.itinerary && {
     "@context": "https://schema.org",
     "@type": "TouristTrip",
-    "@id": `${BASE_URL}${content.path}#trip`,
-    name: content.heading,
-    description: content.metaDescription,
-    url: `${BASE_URL}${content.path}`,
+    "@id": `${pageUrl}#trip`,
+    name: copy.heading,
+    description: copy.metaDescription,
+    url: pageUrl,
+    inLanguage: locale,
     provider: { "@id": ORGANIZATION_ID },
     itinerary: {
       "@type": "ItemList",
-      numberOfItems: content.itinerary.length,
-      itemListElement: content.itinerary.map((stop, index) => ({
+      numberOfItems: copy.itinerary.length,
+      itemListElement: copy.itinerary.map((stop, index) => ({
         "@type": "ListItem",
         position: index + 1,
         item: { "@type": "TouristDestination", name: stop },
@@ -71,7 +80,7 @@ export default async function LandingPage({
           subTrip: tours.map((tour) => ({
             "@type": "TouristTrip",
             name: tour.title,
-            url: `${BASE_URL}/tours/${tour.slug ?? tour.id}`,
+            url: absoluteUrl(tour.href),
           })),
         }
       : {}),
@@ -80,21 +89,22 @@ export default async function LandingPage({
   const serviceSchema = {
     "@context": "https://schema.org",
     "@type": "Service",
-    "@id": `${BASE_URL}${content.path}#service`,
-    name: content.heading,
-    description: content.metaDescription,
-    url: `${BASE_URL}${content.path}`,
+    "@id": `${pageUrl}#service`,
+    name: copy.heading,
+    description: copy.metaDescription,
+    url: pageUrl,
+    inLanguage: locale,
     provider: { "@id": ORGANIZATION_ID },
     areaServed: { "@type": "Country", name: "Georgia" },
     ...(tours.length > 0
       ? {
           hasOfferCatalog: {
             "@type": "OfferCatalog",
-            name: content.tours?.heading,
+            name: copy.tours?.heading,
             itemListElement: tours.map((tour) => ({
               "@type": "TouristTrip",
               name: tour.title,
-              url: `${BASE_URL}/tours/${tour.slug ?? tour.id}`,
+              url: absoluteUrl(tour.href),
             })),
           },
         }
@@ -110,7 +120,7 @@ export default async function LandingPage({
         }}
       />
 
-      <LangScope lang={locale}>
+      <>
         <header className={styles.hero}>
           {heroImage && (
             <Image
@@ -124,14 +134,14 @@ export default async function LandingPage({
           )}
           <div className={styles.heroOverlay} />
           <div className={styles.heroContent}>
-            <span className={styles.eyebrow}>{content.eyebrow}</span>
+            <span className={styles.eyebrow}>{copy.eyebrow}</span>
             <Title level={1} className={styles.heroTitle}>
-              {content.heading}
+              {copy.heading}
             </Title>
             <div className={styles.accentLine} />
-            <p className={styles.heroIntro}>{content.intro}</p>
+            <p className={styles.heroIntro}>{copy.intro}</p>
             <ul className={styles.quickFacts}>
-              {content.quickFacts.map((fact) => (
+              {copy.quickFacts.map((fact) => (
                 <li key={fact}>{fact}</li>
               ))}
             </ul>
@@ -144,7 +154,7 @@ export default async function LandingPage({
                 data-track={`${placement}_hero`}
               >
                 <FontAwesomeIcon icon={faWhatsapp} />
-                {ui.whatsappCta}
+                {common.contact.whatsappCta}
               </a>
               <a
                 href={telLink(settings.contactPhone)}
@@ -158,36 +168,35 @@ export default async function LandingPage({
           </div>
         </header>
 
-        {!isLanguageHome && (
-          <div className={styles.breadcrumbBar}>
-            <Breadcrumb
-              items={[
-                { name: ui.homeLabel, url: ui.home },
-                { name: content.breadcrumb, url: content.path },
-              ]}
-            />
-          </div>
-        )}
+        <div className={styles.breadcrumbBar}>
+          <Breadcrumb
+            label={common.breadcrumb.label}
+            items={[
+              { name: common.breadcrumb.home, url: localizePath("/", locale) },
+              { name: copy.breadcrumb, url: localizePath(`/${page.slug}`, locale) },
+            ]}
+          />
+        </div>
 
         <article className={styles.body}>
-          {content.sections.map((section) => (
+          {copy.sections.map((section) => (
             <section key={section.heading} className={styles.section}>
               <Title level={2} className={styles.sectionTitle}>
                 {section.heading}
               </Title>
-              <ReactMarkdown remarkPlugins={[remarkGfm]}>{section.body}</ReactMarkdown>
+              <Markdown locale={locale}>{section.body}</Markdown>
             </section>
           ))}
         </article>
 
-        {tours.length > 0 && content.tours && (
+        {tours.length > 0 && copy.tours && (
           <section className={styles.tours}>
-            <span className={styles.eyebrowDark}>{ui.toursEyebrow}</span>
+            <span className={styles.eyebrowDark}>{common.nav.tours}</span>
             <Title level={2} className={styles.toursTitle}>
-              {content.tours.heading}
+              {copy.tours.heading}
             </Title>
-            {content.tours.intro && (
-              <Paragraph className={styles.toursIntro}>{content.tours.intro}</Paragraph>
+            {copy.tours.intro && (
+              <Paragraph className={styles.toursIntro}>{copy.tours.intro}</Paragraph>
             )}
             <div className={styles.toursGrid}>
               {tours.map((tour, index) => (
@@ -197,14 +206,14 @@ export default async function LandingPage({
           </section>
         )}
 
-        <FAQ faqs={content.faqs} heading={ui.faqHeading} eyebrow={ui.faqEyebrow} />
+        <FAQ faqs={copy.faqs} heading={common.faq.heading} eyebrow={common.faq.eyebrow} />
 
         <section className={styles.closing}>
           <div className={styles.accentLine} />
           <Title level={2} className={styles.closingTitle}>
-            {content.closing.heading}
+            {copy.closing.heading}
           </Title>
-          <Paragraph className={styles.closingText}>{content.closing.text}</Paragraph>
+          <Paragraph className={styles.closingText}>{copy.closing.text}</Paragraph>
           <a
             href={whatsappHref}
             target="_blank"
@@ -213,15 +222,10 @@ export default async function LandingPage({
             data-track={`${placement}_closing`}
           >
             <FontAwesomeIcon icon={faWhatsapp} />
-            {ui.whatsappCta}
+            {common.contact.whatsappCta}
           </a>
         </section>
-      </LangScope>
+      </>
     </>
   );
-}
-
-/** Marks non-English content with its language; English pages keep their markup unchanged. */
-function LangScope({ lang, children }: { lang: string; children: React.ReactNode }) {
-  return lang === "en" ? <>{children}</> : <div lang={lang}>{children}</div>;
 }

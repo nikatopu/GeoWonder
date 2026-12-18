@@ -5,16 +5,21 @@ import Link from "next/link";
 import Title from "@/components/atoms/Title";
 import Paragraph from "@/components/atoms/Paragraph";
 import styles from "./ArticleCard.module.scss";
+import { formatDate } from "@/lib/i18n";
+import { useI18n } from "@/lib/i18n/client";
 import { motion } from "framer-motion";
 
 /** What a card needs — kept small so the listing does not ship article bodies. */
 export type ArticleSummary = {
   id: string;
   slug: string;
+  href: string;
   title: string;
   createdAt: string;
   excerpt: string;
   image: { src: string; alt: string } | null;
+  /** No translation in the page's language: the card links to the English article. */
+  inEnglish: boolean;
 };
 
 type ArticleCardProps = {
@@ -23,11 +28,16 @@ type ArticleCardProps = {
 };
 
 const ArticleCard = ({ article, delay = 0 }: ArticleCardProps) => {
-  const date = new Date(article.createdAt).toLocaleDateString("en-US", {
-    year: "numeric",
-    month: "long",
-    day: "numeric",
-  });
+  const { locale, t } = useI18n();
+  const lang = article.inEnglish ? "en" : undefined;
+  const badge = article.inEnglish && (
+    <span
+      className={`${styles.languageBadge} ${article.image ? "" : styles.inlineBadge}`}
+      title={t.cards.inEnglishTitle}
+    >
+      {t.cards.inEnglish}
+    </span>
+  );
 
   return (
     // Visible in the server HTML; the entrance only moves the card.
@@ -37,7 +47,7 @@ const ArticleCard = ({ article, delay = 0 }: ArticleCardProps) => {
       transition={{ duration: 0.25, delay }}
       viewport={{ once: true }}
     >
-      <Link href={`/articles/${article.slug}`} className={styles.card}>
+      <Link href={article.href} className={styles.card} hrefLang={lang}>
         {article.image && (
           <div className={styles.imageContainer}>
             <Image
@@ -47,15 +57,21 @@ const ArticleCard = ({ article, delay = 0 }: ArticleCardProps) => {
               sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
               style={{ objectFit: "cover" }}
             />
+            {badge}
           </div>
         )}
         <div className={styles.content}>
-          <p className={styles.date}>{date}</p>
-          <Title level={3} className={styles.title}>
+          {!article.image && badge}
+          <p className={styles.date}>
+            <time dateTime={article.createdAt}>{formatDate(article.createdAt, locale)}</time>
+          </p>
+          <Title level={3} className={styles.title} lang={lang}>
             {article.title}
           </Title>
-          <Paragraph className={styles.excerpt}>{article.excerpt}</Paragraph>
-          <div className={styles.readMore}>Read Article</div>
+          <Paragraph className={styles.excerpt} lang={lang}>
+            {article.excerpt}
+          </Paragraph>
+          <div className={styles.readMore}>{t.cards.readArticle}</div>
         </div>
       </Link>
     </motion.div>

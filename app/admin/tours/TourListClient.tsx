@@ -20,9 +20,14 @@ import type { Tour } from "@prisma/client";
 import Image from "next/image";
 import styles from "./ToursList.module.scss";
 import { TourActions } from "./TourActions";
+import { TranslationChips } from "@/components/organisms/Admin/TranslationTabs";
+import { TRANSLATION_LOCALES } from "@/lib/i18n";
+
+/** A tour row with the languages it has been translated into. */
+type TourRow = Tour & { translations: { locale: string }[] };
 
 // --- A new, dedicated component for a single draggable row ---
-const DraggableTourRow = ({ tour, index }: { tour: Tour; index: number }) => {
+const DraggableTourRow = ({ tour, index }: { tour: TourRow; index: number }) => {
   const { attributes, listeners, setNodeRef, transform, transition } =
     useSortable({ id: tour.id });
 
@@ -52,6 +57,14 @@ const DraggableTourRow = ({ tour, index }: { tour: Tour; index: number }) => {
         />
       </td>
       <td>{tour.title}</td>
+      <td>
+        <TranslationChips
+          items={TRANSLATION_LOCALES.map((locale) => ({
+            locale,
+            state: tour.translations.some((t) => t.locale === locale) ? "translated" : "missing",
+          }))}
+        />
+      </td>
       <td>{new Date(tour.createdAt).toLocaleDateString()}</td>
       <td className={styles.actionsCell}>
         <TourActions tourId={tour.id} />
@@ -61,7 +74,7 @@ const DraggableTourRow = ({ tour, index }: { tour: Tour; index: number }) => {
 };
 
 // --- The Main Client Component ---
-export function TourListClient({ initialTours }: { initialTours: Tour[] }) {
+export function TourListClient({ initialTours }: { initialTours: TourRow[] }) {
   const [tours, setTours] = useState(initialTours);
   const [isSaving, setIsSaving] = useState(false);
   const sensors = useSensors(useSensor(PointerSensor));
@@ -111,6 +124,7 @@ export function TourListClient({ initialTours }: { initialTours: Tour[] }) {
               <th>Order</th>
               <th>Image</th>
               <th>Title</th>
+              <th>Translations</th>
               <th>Created On</th>
               <th className={styles.actionsCell}>Actions</th>
             </tr>

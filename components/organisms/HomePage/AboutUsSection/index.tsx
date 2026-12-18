@@ -5,6 +5,8 @@ import styles from "./AboutUsSection.module.scss";
 import Title from "@/components/atoms/Title";
 import Paragraph from "@/components/atoms/Paragraph";
 import { motion } from "framer-motion";
+import { localizePath, plural, type Locale } from "@/lib/i18n";
+import type { HomeMessages } from "@/lib/i18n/messages";
 
 const staggerContainer = {
   hidden: {},
@@ -22,8 +24,15 @@ const statItem = {
   },
 };
 
-export default function AboutUsSection() {
+export default function AboutUsSection({
+  t,
+  locale,
+}: {
+  t: HomeMessages["about"];
+  locale: Locale;
+}) {
   const countYears = new Date().getFullYear() - 2013;
+  const years = { years: countYears };
 
   return (
     <section className={styles.section}>
@@ -36,7 +45,7 @@ export default function AboutUsSection() {
       >
         <Image
           src="/background.jpg"
-          alt="A beautiful Georgian landscape"
+          alt={t.imageAlt}
           fill
           sizes="50vw"
           style={{ objectFit: "cover" }}
@@ -54,15 +63,9 @@ export default function AboutUsSection() {
           transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
           viewport={{ once: true }}
         >
-          <span className={styles.eyebrow}>Our Story</span>
-          <Title level={2}>{countYears} Years of Unforgettable Journeys</Title>
-          <Paragraph>
-            Our travel agency is built on {countYears} years of experience and a
-            passion for showing the beauty of Georgia. With a team of dedicated
-            and professional staff, we take pride in creating unforgettable
-            journeys tailored to your wishes. Our priority is your comfort,
-            happiness, and the memories you take home.
-          </Paragraph>
+          <span className={styles.eyebrow}>{t.eyebrow}</span>
+          <Title level={2}>{plural(locale, countYears, t.titlePlural, years)}</Title>
+          <Paragraph>{plural(locale, countYears, t.textPlural, years)}</Paragraph>
         </motion.div>
 
         <motion.div
@@ -73,9 +76,9 @@ export default function AboutUsSection() {
           viewport={{ once: true }}
         >
           {[
-            { value: `${countYears}+`, label: "Years Active" },
-            { value: "500+", label: "Happy Travelers" },
-            { value: "100%", label: "Customizable Tours" },
+            { value: `${countYears}+`, label: t.stats.years },
+            { value: "500+", label: t.stats.travelers },
+            { value: "100%", label: t.stats.customizable },
           ].map((stat) => (
             <motion.div key={stat.label} className={styles.stat} variants={statItem}>
               <span className={styles.statValue}>{stat.value}</span>
@@ -84,8 +87,8 @@ export default function AboutUsSection() {
           ))}
         </motion.div>
 
-        <a href="/tours" className={styles.softLink}>
-          Curious how we build an itinerary? See our tours &#8594;
+        <a href={localizePath("/tours", locale)} className={styles.softLink}>
+          {t.softLink} <span className={styles.arrow} aria-hidden="true">&#8594;</span>
         </a>
       </div>
     </section>

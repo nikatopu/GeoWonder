@@ -10,7 +10,9 @@
     "postinstall": "prisma generate",
     "seed": "ts-node lib/scripts/seed.ts",
     "backfill-tour-slugs": "ts-node lib/scripts/backfill-tour-slugs.ts",
-    "tour-content": "node --env-file=.env scripts/apply-tour-content.mjs"
+    "tour-content": "node --env-file=.env scripts/apply-tour-content.mjs",
+    "tour-translations": "node --env-file=.env scripts/apply-tour-translations.mjs",
+    "check-translations": "node scripts/check-translations.mjs"
   },
   "dependencies": {
     "@dnd-kit/core": "^6.3.1",

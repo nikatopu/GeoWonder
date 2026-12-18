@@ -1,4 +1,10 @@
-@import url("https://fonts.googleapis.com/css2?family=Cinzel:wght@400..900&family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&display=swap");
+/*
+ * Cinzel and Cormorant set the site's look in Latin. The others only cover
+ * scripts those two lack — Forum for Cyrillic headings (Cinzel has none),
+ * Noto Serif Georgian, and Noto Naskh / Kufi Arabic — and Google serves them
+ * by unicode-range, so a browser downloads one only when a page uses its script.
+ */
+@import url("https://fonts.googleapis.com/css2?family=Cinzel:wght@400..900&family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&family=Forum&family=Noto+Serif+Georgian:wght@400..700&family=Noto+Naskh+Arabic:wght@400..700&family=Noto+Kufi+Arabic:wght@400..700&display=swap");
 
 :root {
   --text-color: #14170f;
@@ -32,8 +38,44 @@
      scroll-reveal; documented here so new work matches it. */
   --ease-signature: cubic-bezier(0.22, 1, 0.36, 1);
 
-  --body-font: "Cormorant Garamond", serif;
-  --title-font: "Cinzel", serif;
+  --body-font: "Cormorant Garamond", "Noto Serif Georgian", "Noto Naskh Arabic", serif;
+  --title-font: "Cinzel", "Forum", "Noto Serif Georgian", "Noto Kufi Arabic", serif;
+}
+
+/* ─── Languages ─────────────────────────────────────────────────────────── */
+
+/*
+ * Wide tracking and capitals are part of the Latin look, but they hurt other
+ * scripts: letter-spacing breaks the joins between Arabic letters, and
+ * Georgian has no case for labels to be capitalised into.
+ */
+html[lang="ar"] *,
+html[lang="ar"] *::before,
+html[lang="ar"] *::after {
+  letter-spacing: 0 !important;
+}
+
+html[lang="ar"] body {
+  line-height: 1.7;
+}
+
+html[lang="ka"] *,
+html[lang="ka"] *::before,
+html[lang="ka"] *::after {
+  text-transform: none !important;
+  letter-spacing: 0.01em !important;
+}
+
+/* Phone numbers read left to right in every language — without this an
+   Arabic page shows "+995 591 275 008" as "008 275 591 995+". */
+a[href^="tel:"] {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+/* A notice the visitor closed stays closed (set before paint by the layout). */
+html.language-notice-closed [data-language-notice] {
+  display: none;
 }
 
 body {
@@ -70,7 +112,7 @@ a:hover {
   color: var(--background-color);
   padding: 1.25rem 2rem;
   margin: 1.5rem 0;
-  border-left: 4px solid var(--accent-color);
+  border-inline-start: 4px solid var(--accent-color);
 
   strong {
     display: block;
@@ -111,7 +153,7 @@ a:hover {
 
 /* Tip box — gold left border, light gold tint */
 .article-tip {
-  border-left: 3px solid var(--accent-color);
+  border-inline-start: 3px solid var(--accent-color);
   background: rgba(232, 181, 66, 0.07);
   padding: 1.25rem 1.5rem;
   margin: 2.5rem 0;
@@ -137,7 +179,7 @@ a:hover {
 
 /* Info / warning box — rust left border */
 .article-info {
-  border-left: 3px solid var(--secondary-color);
+  border-inline-start: 3px solid var(--secondary-color);
   background: rgba(167, 62, 43, 0.05);
   padding: 1.25rem 1.5rem;
   margin: 2.5rem 0;
@@ -218,13 +260,13 @@ a:hover {
   letter-spacing: 0.02em;
   color: var(--primary-color);
   margin: 0 0 0.75rem;
-  padding-left: 2rem;
+  padding-inline-start: 2rem;
   position: relative;
 
   &::before {
     content: "Q";
     position: absolute;
-    left: 0;
+    inset-inline-start: 0;
     font-family: var(--title-font);
     font-size: 0.65rem;
     letter-spacing: 0.1em;
@@ -240,13 +282,13 @@ a:hover {
   line-height: 1.8;
   color: rgba(2, 8, 0, 0.7);
   margin: 0;
-  padding-left: 2rem;
+  padding-inline-start: 2rem;
   position: relative;
 
   &::before {
     content: "A";
     position: absolute;
-    left: 0;
+    inset-inline-start: 0;
     font-family: var(--title-font);
     font-size: 0.65rem;
     letter-spacing: 0.1em;
@@ -256,6 +298,19 @@ a:hover {
   }
 }
 
+/* Q&A labels in the article's language. */
+:lang(ka) .article-qa::before { content: "ხშირად დასმული კითხვები"; }
+:lang(ru) .article-qa::before { content: "Частые вопросы"; }
+:lang(de) .article-qa::before { content: "Häufig gestellte Fragen"; }
+:lang(ar) .article-qa::before { content: "الأسئلة الشائعة"; }
+:lang(ka) .article-qa-q::before { content: "კ"; }
+:lang(ka) .article-qa-a::before { content: "პ"; }
+:lang(ru) .article-qa-q::before { content: "В"; }
+:lang(ru) .article-qa-a::before { content: "О"; }
+:lang(de) .article-qa-q::before { content: "F"; }
+:lang(ar) .article-qa-q::before { content: "س"; }
+:lang(ar) .article-qa-a::before { content: "ج"; }
+
 /* ─── Masonry Layout Styles ─────────────────────────────────────────────── */
 
 /* Masonry Layout Styles */
@@ -263,12 +318,12 @@ a:hover {
   display: -webkit-box;
   display: -ms-flexbox;
   display: flex;
-  margin-left: -20px;
+  margin-inline-start: -20px;
   width: auto;
 }
 
 .my-masonry-grid_column {
-  padding-left: 20px;
+  padding-inline-start: 20px;
   background-clip: padding-box;
 }
 

@@ -5,6 +5,8 @@ import useEmblaCarousel from "embla-carousel-react";
 import { EmblaCarouselType, EmblaOptionsType } from "embla-carousel";
 import Image from "next/image";
 import styles from "./ImageCarousel.module.scss";
+import { LOCALE_INFO, fmt } from "@/lib/i18n";
+import { useI18n } from "@/lib/i18n/client";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   faChevronLeft,
@@ -22,35 +24,27 @@ type PropType = {
   options?: EmblaOptionsType;
 };
 
-const PrevButton = ({
-  enabled,
-  onClick,
-}: {
-  enabled: boolean;
-  onClick: () => void;
-}) => (
+type ArrowProps = { enabled: boolean; onClick: () => void; label: string };
+
+const PrevButton = ({ enabled, onClick, label }: ArrowProps) => (
   <button
     className={`${styles.emblaButton} ${styles.emblaButtonPrev}`}
     onClick={onClick}
     disabled={!enabled}
+    aria-label={label}
   >
-    <FontAwesomeIcon icon={faChevronLeft} />
+    <FontAwesomeIcon icon={faChevronLeft} className={styles.directional} />
   </button>
 );
 
-const NextButton = ({
-  enabled,
-  onClick,
-}: {
-  enabled: boolean;
-  onClick: () => void;
-}) => (
+const NextButton = ({ enabled, onClick, label }: ArrowProps) => (
   <button
     className={`${styles.emblaButton} ${styles.emblaButtonNext}`}
     onClick={onClick}
     disabled={!enabled}
+    aria-label={label}
   >
-    <FontAwesomeIcon icon={faChevronRight} />
+    <FontAwesomeIcon icon={faChevronRight} className={styles.directional} />
   </button>
 );
 
@@ -58,10 +52,13 @@ const Dots = ({
   items,
   selectedIndex,
   onClick,
+  label,
 }: {
   items: unknown[];
   selectedIndex: number;
   onClick: (index: number) => void;
+  /** "Go to image {number}" in the page's language. */
+  label: string;
 }) => (
   <div className={styles.emblaDots}>
     {items.map((_, index) => (
@@ -71,6 +68,8 @@ const Dots = ({
           index === selectedIndex ? styles["emblaDot--selected"] : ""
         }`}
         type="button"
+        aria-label={fmt(label, { number: index + 1 })}
+        aria-current={index === selectedIndex ? "true" : undefined}
         onClick={() => onClick(index)}
       />
     ))}
@@ -80,7 +79,9 @@ const Dots = ({
 
 const ImageCarousel = (props: PropType) => {
   const { slides, options } = props;
-  const [emblaRef, emblaApi] = useEmblaCarousel(options);
+  const { locale, t } = useI18n();
+  // Right-to-left pages scroll the other way, as their readers expect.
+  const [emblaRef, emblaApi] = useEmblaCarousel({ direction: LOCALE_INFO[locale].dir, ...options });
   const [prevBtnEnabled, setPrevBtnEnabled] = useState(false);
   const [nextBtnEnabled, setNextBtnEnabled] = useState(false);
   const [selectedIndex, setSelectedIndex] = useState(0);
@@ -132,9 +133,14 @@ const ImageCarousel = (props: PropType) => {
         </div>
       </div>
 
-      <PrevButton onClick={scrollPrev} enabled={prevBtnEnabled} />
-      <NextButton onClick={scrollNext} enabled={nextBtnEnabled} />
-      <Dots items={slides} selectedIndex={selectedIndex} onClick={scrollTo} />
+      <PrevButton onClick={scrollPrev} enabled={prevBtnEnabled} label={t.carousel.previous} />
+      <NextButton onClick={scrollNext} enabled={nextBtnEnabled} label={t.carousel.next} />
+      <Dots
+        items={slides}
+        selectedIndex={selectedIndex}
+        onClick={scrollTo}
+        label={t.carousel.goTo}
+      />
     </div>
   );
 };

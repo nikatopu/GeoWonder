@@ -43,7 +43,7 @@ $height: calc(100svh - 2 * #{$padding});
 .closeButton {
   position: absolute;
   top: -0.5em;
-  right: -0.5em;
+  inset-inline-end: -0.5em;
   background: transparent;
 
   border: none;

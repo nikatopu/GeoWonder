@@ -2,6 +2,7 @@
 
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faMagnifyingGlass, faXmark } from "@fortawesome/free-solid-svg-icons";
+import { useI18n } from "@/lib/i18n/client";
 import styles from "./SearchBar.module.scss";
 
 type SearchBarProps = {
@@ -18,6 +19,7 @@ const SearchBar = ({
   placeholder = "Search...",
   className,
 }: SearchBarProps) => {
+  const { t } = useI18n();
   return (
     <div className={`${styles.searchBar} ${className || ""}`}>
       <FontAwesomeIcon icon={faMagnifyingGlass} className={styles.icon} />
@@ -34,7 +36,7 @@ const SearchBar = ({
           type="button"
           onClick={() => onChange("")}
           className={styles.clearButton}
-          aria-label="Clear search"
+          aria-label={t.search.clear}
         >
           <FontAwesomeIcon icon={faXmark} />
         </button>

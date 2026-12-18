@@ -1,0 +1,70 @@
+{
+  "tour": [
+    {
+      "question": "Was kostet eine Tour?",
+      "answer": "Wir verkaufen keine festen Pakete, deshalb gibt es auch keine einheitliche Preisliste. Jede Reise wird für Ihre Gruppe, Ihre Reisedaten und die gewünschten Strecken geplant, und wir erstellen Ihnen ein individuelles Angebot. Schreiben Sie uns, wann Sie ungefähr kommen und wie viele Sie sind, und wir nennen Ihnen einen Preis."
+    },
+    {
+      "question": "Wie lange dauern Ihre Touren?",
+      "answer": "Von einem einzelnen Tagesausflug ab Tiflis bis zu einer mehrwöchigen Rundreise durchs ganze Land. Wir richten die Route nach der Zeit, die Sie tatsächlich haben, und nicht umgekehrt. Nennen Sie uns Ihre Reisedaten, und wir sagen Ihnen, was bequem hineinpasst."
+    },
+    {
+      "question": "Können Sie eine Tour nur für uns zusammenstellen?",
+      "answer": "Ja, so arbeiten wir grundsätzlich. Jede unserer Touren ist privat und wird für genau die Menschen geplant, die reisen. Wenn Ihnen eine Route gefällt, Sie sie aber gemächlicher, länger oder mit anderen Zielen möchten, bauen wir sie einfach um."
+    },
+    {
+      "question": "In welchen Sprachen werden die Touren geführt?",
+      "answer": "Ausschließlich auf Englisch, Russisch oder Georgisch. Deutschsprachige Guides und Fahrer haben wir nicht. Sagen Sie uns bei Ihrer Anfrage einfach, welche der drei Sprachen Ihnen am liebsten ist."
+    },
+    {
+      "question": "Holen Sie uns am Flughafen ab?",
+      "answer": "Ja, zu jeder Uhrzeit, auch in Tiflis, Kutaissi und Batumi. Späte Ankünfte sind in Georgien ganz normal, und wir planen sie ein. Schicken Sie uns Ihre Flugnummer, und wir warten auf Sie."
+    },
+    {
+      "question": "Was ist inbegriffen?",
+      "answer": "In der Regel das Fahrzeug mit Fahrer, Ihr Guide und die Planung der Route. Unterkunft, Eintrittsgelder und Mahlzeiten können wir als Teil der Reise organisieren oder Ihnen überlassen, ganz wie Sie möchten. Im Angebot steht genau, was enthalten ist, damit es keine Überraschungen gibt."
+    },
+    {
+      "question": "Wann ist die beste Reisezeit für Georgien?",
+      "answer": "Georgien lohnt sich das ganze Jahr. Frühling und Herbst bringen mildes Wetter und das schönste Licht in den Bergen, im Sommer öffnen sich die hochgelegenen Wanderrouten in Swanetien und Tuschetien, und der Winter ist Skisaison im Kaukasus. Sagen Sie uns, wann Sie reisen können, und wir sagen Ihnen, was dann am schönsten ist."
+    },
+    {
+      "question": "Ist Georgien sicher für Reisende?",
+      "answer": "Georgien zählt regelmäßig zu den sichersten Ländern der Region, und Kriminalität gegenüber Besuchern ist sehr selten. Außerdem ist ein einheimischer Guide an Ihrer Seite, der Straßen und Bedingungen kennt, und das zählt vor allem in den Bergen."
+    },
+    {
+      "question": "Eignen sich Ihre Touren für Familien oder ältere Reisende?",
+      "answer": "Auf jeden Fall. Weil wir jede Reise von Grund auf planen, richten wir das Tempo nach den Mitreisenden: Kürzere Fahrtage, leichtere Spaziergänge und bequemere Stopps lassen sich leicht einplanen. Sagen Sie uns einfach, wer mitkommt."
+    },
+    {
+      "question": "Was passiert, wenn das Wetter umschlägt?",
+      "answer": "Das Bergwetter wechselt hier schnell, deshalb planen wir immer Alternativen ein. Ist ein Pass gesperrt oder ein Weg nicht sicher, bringt Ihr Guide Sie zu einem anderen Ziel, das sich lohnt. Der Tag ist also nicht einfach verloren."
+    },
+    {
+      "question": "Wie bezahlen wir?",
+      "answer": "Das handhaben wir flexibel und vereinbaren es mit Ihnen, sobald die Reise bestätigt ist. Schreiben Sie uns, und wir erklären Ihnen die Möglichkeiten."
+    }
+  ],
+  "contact": [
+    {
+      "question": "Wie schnell antworten Sie?",
+      "answer": "Meist innerhalb weniger Stunden und fast immer noch am selben Tag. Am schnellsten erreichen Sie uns auf WhatsApp, denn dort arbeiten wir tatsächlich."
+    },
+    {
+      "question": "Was sollte in meiner Nachricht stehen?",
+      "answer": "Ihre ungefähren Reisedaten, wie viele Personen reisen und was Sie auf jeden Fall sehen möchten. Das reicht wirklich, damit wir Ihnen einen konkreten Vorschlag mit Preis schicken können statt eines Fragebogens."
+    },
+    {
+      "question": "Brauche ich WhatsApp, um Sie zu erreichen?",
+      "answer": "Nein. WhatsApp ist einfach am schnellsten, aber ein Anruf oder eine E-Mail erreicht uns genauso. Beides finden Sie auf dieser Seite, und wir beantworten alles."
+    },
+    {
+      "question": "Verpflichte ich mich zu etwas, wenn ich Kontakt aufnehme?",
+      "answer": "Überhaupt nicht. Die meisten Gespräche beginnen Monate vor der Reise, und oft geht es einfach darum, ob Georgien zu den eigenen Reiseplänen passt. Fragen Sie uns alles – unverbindlich und ohne nachträglichen Verkaufsdruck."
+    },
+    {
+      "question": "Ich habe noch keine Reisedaten. Ist es zu früh?",
+      "answer": "Es ist nie zu früh. Wenn wir wissen, was Sie vorhaben, können wir Ihnen sagen, welche Monate dafür passen, und die besten Guides und Berggästehäuser sind in der Hochsaison schnell ausgebucht. Wer früh schreibt, hat meist mehr Auswahl, nicht weniger."
+    }
+  ]
+}

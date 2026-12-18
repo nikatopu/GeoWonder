@@ -13,7 +13,7 @@
 
 .watermark {
   position: absolute;
-  right: -60px;
+  inset-inline-end: -60px;
   top: 50%;
   transform: translateY(-50%);
   width: 420px;

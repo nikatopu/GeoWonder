@@ -146,6 +146,16 @@ geowonder/
 └── public/                # Static assets
 ```
 
+## 🌍 Languages
+
+The public site is in English (`/`), Georgian (`/ka`), Russian (`/ru`), German (`/de`) and Arabic (`/ar`, right-to-left). Guides and drivers lead tours in English, Russian and Georgian only, and the German and Arabic pages say so.
+
+- **Site text** is in `messages/<locale>/*.json` (`common`, `home`, `pages`, `landing`, `faqs`). English is the source; edit it, then update the same key in the other four files. `npm run check-translations` flags missing keys, broken `{placeholders}`, changed link targets and missing plural forms.
+- **Tours** are translated in the admin tour editor (one tab per language). The first translations came from `content/tours/<locale>/*.md`, loaded with `npm run tour-translations -- --apply`.
+- **Articles** are translated by hand in the admin article editor (one tab per language). An article without a translation is listed in that language with an "In English" badge and links to the English version.
+- Internal links are written without a language (`/tours/...`); the site points them at the reader's language.
+- Visitors arriving at the homepage are sent to their language (saved choice, then browser language, then country). The language menu in the header saves the choice.
+
 ## 🔧 Available Scripts
 
 - `npm run dev` - Start development server

@@ -1,0 +1,85 @@
+{
+  "meta": {
+    "title": "GeoWonder | Private Tours & Local Guides in Georgia",
+    "description": "Private, fully customizable tours across Georgia with local guides in English, Russian and Georgian. Tbilisi, Kazbegi, Kakheti, Svaneti and more. WhatsApp us 24/7."
+  },
+  "hero": {
+    "heading": "Private Tours & Local Guides in Georgia",
+    "lineOne": "Georgia is not a country",
+    "lineTwo": "you visit",
+    "tagline": "It's an experience you live.",
+    "primaryCta": "Begin Your Journey",
+    "whatsappCta": "Message us on WhatsApp",
+    "scroll": "Scroll"
+  },
+  "about": {
+    "imageAlt": "A beautiful Georgian landscape",
+    "eyebrow": "Our Story",
+    "titlePlural": {
+      "one": "{years} Year of Unforgettable Journeys",
+      "other": "{years} Years of Unforgettable Journeys"
+    },
+    "textPlural": {
+      "one": "Our travel agency is built on {years} year of experience and a passion for showing the beauty of Georgia. With a team of dedicated and professional staff, we take pride in creating unforgettable journeys tailored to your wishes. Our priority is your comfort, happiness, and the memories you take home.",
+      "other": "Our travel agency is built on {years} years of experience and a passion for showing the beauty of Georgia. With a team of dedicated and professional staff, we take pride in creating unforgettable journeys tailored to your wishes. Our priority is your comfort, happiness, and the memories you take home."
+    },
+    "stats": {
+      "years": "Years Active",
+      "travelers": "Happy Travelers",
+      "customizable": "Customizable Tours"
+    },
+    "softLink": "Curious how we build an itinerary? See our tours"
+  },
+  "featured": {
+    "eyebrow": "Our Experiences",
+    "title": "Featured Journeys",
+    "viewAll": "View All Tours"
+  },
+  "services": {
+    "eyebrow": "Our Services",
+    "title": "Everything You Need, All in One Place.",
+    "text": "We provide everything you need for a seamless and enjoyable trip.",
+    "items": [
+      {
+        "title": "Comfortable Transport",
+        "description": "Sedans, off-road vehicles, minivans, and microbuses adapted for Georgia's roads."
+      },
+      {
+        "title": "Seamless Transfers",
+        "description": "We arrange all airport and city-to-city transfers for a stress-free journey."
+      },
+      {
+        "title": "Perfect Accommodations",
+        "description": "Booking hotels, guesthouses, or apartments that perfectly suit your needs."
+      }
+    ]
+  },
+  "experiences": {
+    "imageAlt": "Dramatic Georgian landscape",
+    "eyebrow": "Explore Georgia",
+    "title": "Immerse Yourself in the Best of Georgia",
+    "paragraphs": [
+      "From majestic mountains, waterfalls, and lakes to hiking trails, ski resorts, and the Black Sea coast. Adventure lovers can enjoy ziplining, paragliding, rafting, quad biking, horse riding, and boat trips.",
+      "For culture and leisure, we offer sightseeing tours of iconic landmarks, traditional performances, and gastronomic tours to taste authentic Georgian dishes. Of course, you'll also enjoy tastings of world-famous wines."
+    ]
+  },
+  "beyond": {
+    "sideLabel": ["More", "Than"],
+    "sideLabelAccent": "a Tour",
+    "eyebrow": "Beyond Tourism",
+    "title": "Personalized from Start to Finish",
+    "text": "If desired, we can arrange medical tourism services, including dentistry and hair transplantation at trusted clinics. Whatever your wishes, we carefully consider every detail to ensure your perfect vacation."
+  },
+  "gallery": {
+    "eyebrow": "The Gallery",
+    "title": "Georgia in Frame",
+    "seeAll": "See the full gallery"
+  },
+  "cta": {
+    "eyebrow": "Let's Plan It Together",
+    "title": "Tell Us Where You Want to Go",
+    "text": "No pressure, no obligation — just a real reply from someone who knows the roads.",
+    "primary": "Start Planning",
+    "whatsapp": "or message us on WhatsApp"
+  }
+}

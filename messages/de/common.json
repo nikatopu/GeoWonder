@@ -1,0 +1,120 @@
+{
+  "meta": {
+    "defaultTitle": "GeoWonder | Privattouren & lokale Guides in Georgien",
+    "defaultDescription": "Privattouren durch Georgien, frei gestaltbar, mit einheimischen Guides auf Englisch, Russisch oder Georgisch. Schreiben Sie uns rund um die Uhr auf WhatsApp.",
+    "organizationDescription": "Private, frei gestaltbare Touren durch ganz Georgien mit einheimischen Guides, die Englisch, Russisch oder Georgisch sprechen. Tagesausflüge, mehrtägige Rundreisen, Fahrer und Flughafentransfers.",
+    "ogImageAlt": "GeoWonder – Privattouren in Georgien"
+  },
+  "nav": {
+    "label": "Hauptmenü",
+    "home": "Startseite",
+    "tours": "Touren",
+    "gallery": "Galerie",
+    "articles": "Artikel",
+    "contact": "Kontakt"
+  },
+  "header": {
+    "menuToggle": "Menü öffnen oder schließen",
+    "menuClose": "Menü schließen",
+    "whatsapp": "WhatsApp",
+    "mobileWhatsappCta": "Auf WhatsApp schreiben"
+  },
+  "language": {
+    "buttonLabel": "Sprache: {language}. Andere Sprache wählen",
+    "menuTitle": "Sprache",
+    "tourLanguagesNote": "Touren werden nur auf Englisch, Russisch oder Georgisch geführt, nicht auf Deutsch.",
+    "notTranslated": "Noch nicht übersetzt",
+    "suggestion": "Diese Seite gibt es auch auf Deutsch.",
+    "suggestionAction": "Auf Deutsch ansehen",
+    "suggestionDismiss": "Nein, danke"
+  },
+  "languageNotice": {
+    "text": "Unsere Guides und Fahrer führen Touren nur auf Englisch, Russisch oder Georgisch, nicht auf Deutsch. Die Website ist übersetzt, damit Ihnen die Planung leichter fällt.",
+    "dismiss": "Schließen"
+  },
+  "contact": {
+    "whatsappMessage": "Hello! I'd like to ask about a tour in Georgia.",
+    "whatsappCta": "Auf WhatsApp schreiben",
+    "stickyWhatsapp": "Per WhatsApp",
+    "stickyCall": "Anrufen",
+    "callAria": "GeoWonder unter {phone} anrufen"
+  },
+  "tourLanguages": {
+    "short": "Guides nur auf Englisch, Russisch & Georgisch",
+    "sentence": "Unsere Guides und Fahrer führen Touren auf Englisch, Russisch oder Georgisch, nicht auf Deutsch."
+  },
+  "footer": {
+    "tagline": "Private, frei gestaltbare Touren durch ganz Georgien, mit Guides auf Englisch, Russisch oder Georgisch (nicht auf Deutsch). Auf WhatsApp antworten wir rund um die Uhr.",
+    "siteNavLabel": "Website",
+    "servicesNavLabel": "Leistungen",
+    "languagesLabel": "Sprachen",
+    "links": {
+      "tours": "Touren",
+      "itinerary5": "Georgien in 5 Tagen",
+      "itinerary7": "Georgien in 7 Tagen",
+      "itinerary10": "Georgien in 10 Tagen",
+      "journal": "Reisemagazin",
+      "gallery": "Galerie",
+      "contact": "Kontakt",
+      "guide": "Privater Guide in Tiflis",
+      "driver": "Privater Fahrer",
+      "transfer": "Flughafentransfers",
+      "dayTrips": "Tagesausflüge ab Tiflis",
+      "batumi": "Touren ab Batumi",
+      "kutaisi": "Touren ab Kutaissi",
+      "wine": "Weintouren"
+    },
+    "rights": "Alle Rechte vorbehalten.",
+    "privacy": "Datenschutz & Cookies",
+    "cookiePreferences": "Cookie-Einstellungen",
+    "reviewCta": "Bewerten Sie uns auf Google"
+  },
+  "cookieBanner": {
+    "label": "Cookie-Einstellungen",
+    "eyebrow": "Cookies",
+    "text": "Analyse-Cookies setzen wir nur mit Ihrer Zustimmung. Ohne sie zählen wir lediglich anonym die Seitenaufrufe – ohne Cookies und ohne etwas, das Sie identifiziert.",
+    "link": "Unsere Cookie-Richtlinie lesen",
+    "decline": "Ablehnen",
+    "turnOff": "Deaktivieren",
+    "accept": "Akzeptieren"
+  },
+  "faq": {
+    "heading": "Häufig gestellte Fragen",
+    "eyebrow": "Gut zu wissen"
+  },
+  "breadcrumb": {
+    "label": "Brotkrümelnavigation",
+    "home": "Startseite",
+    "tours": "Touren",
+    "journal": "Magazin",
+    "gallery": "Galerie"
+  },
+  "cards": {
+    "exploreTour": "Tour ansehen",
+    "readArticle": "Artikel lesen",
+    "inEnglish": "Auf Englisch",
+    "inEnglishTitle": "Nur auf Englisch verfügbar"
+  },
+  "search": {
+    "clear": "Suche löschen"
+  },
+  "pagination": {
+    "label": "Seitennavigation",
+    "previous": "Vorherige Seite",
+    "next": "Nächste Seite",
+    "page": "Seite {page}"
+  },
+  "carousel": {
+    "previous": "Vorheriges Bild",
+    "next": "Nächstes Bild",
+    "goTo": "Zu Bild {number}"
+  },
+  "notFound": {
+    "metaTitle": "Seite nicht gefunden",
+    "eyebrow": "Fehler 404",
+    "title": "Diese Seite hat sich verfahren",
+    "text": "Die gesuchte Seite gibt es nicht oder sie ist umgezogen. Unsere Touren und die Startseite sind ein guter Ausgangspunkt für einen neuen Anlauf.",
+    "home": "Zur Startseite",
+    "tours": "Touren ansehen"
+  }
+}

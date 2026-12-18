@@ -1,0 +1,210 @@
+{
+  "tours": {
+    "meta": {
+      "title": "Private Tours in Georgia",
+      "description": "Private, fully customizable tours across Georgia: Tbilisi, Kazbegi, Kakheti, Svaneti, Batumi and more. English, Russian and Georgian guides. Ask on WhatsApp."
+    },
+    "eyebrow": "Our Tours",
+    "title": "Private Tours in Georgia",
+    "intro": "Every journey below is a starting point, not a fixed package. We shape each one around your dates, your pace and the people travelling with you, with guides in English, Russian and Georgian — tell us what appeals and we will build it properly.",
+    "searchPlaceholder": "Search tours...",
+    "noResultsFor": "No tours found for \"{query}\".",
+    "noResults": "No tours found.",
+    "cta": {
+      "eyebrow": "Custom Experiences",
+      "title": "Looking for something different?",
+      "text": "We specialize in creating custom tours tailored to your interests and schedule. Contact us today to build your dream Georgian adventure.",
+      "button": "Plan a Custom Tour"
+    }
+  },
+  "tour": {
+    "metaTitle": "{title} | Private Tour",
+    "metaDescription": "{description} Private and fully customizable — message us on WhatsApp for a quote.",
+    "eyebrow": "Private Tour in Georgia",
+    "quickFacts": [
+      "Private — just your group",
+      "Fully customizable route & pace",
+      "Guides in English, Russian & Georgian",
+      "Answers on WhatsApp 24/7"
+    ],
+    "whatsappMessage": "Hello! I'd like to ask about the \"{tour}\" tour.",
+    "askCta": "Ask About This Tour",
+    "enquiry": {
+      "eyebrow": "Planning This Trip",
+      "title": "Make this tour your own",
+      "text": "This route is a starting point, not a fixed package. The stops, the pace and how long you spend in each place are all shaped around your group — so the details, and the price, come from a short conversation rather than a booking form.",
+      "detailsCta": "Send Us the Details"
+    },
+    "gallery": {
+      "eyebrow": "Along the Way",
+      "title": "Highlights of This Tour"
+    },
+    "faqHeading": "Questions About This Tour",
+    "related": {
+      "eyebrow": "Keep Exploring",
+      "title": "Tours to Combine With This One",
+      "guidesTitle": "Read before you go"
+    },
+    "closing": {
+      "eyebrow": "Ready When You Are",
+      "title": "Let's plan your trip",
+      "text": "Tell us roughly when you are travelling and how many of you there are. We will come back with a route and a price — usually the same day.",
+      "whatsappCta": "Message Us on WhatsApp",
+      "formCta": "Use the Contact Form",
+      "back": "Browse all tours"
+    }
+  },
+  "articles": {
+    "meta": {
+      "title": "Georgia Travel Guides & Tips",
+      "titlePage": "Georgia Travel Guides & Tips (Page {page})",
+      "description": "Local guides to travelling in Georgia: when to go, what to eat, Georgian wine, Tbilisi, Kazbegi, Kakheti and more — written by the GeoWonder team."
+    },
+    "eyebrow": "GeoWonder Journal",
+    "title": "Georgia Travel Guides",
+    "intro": "Tips, stories, and guides to help you plan your Georgian adventure, written by our local experts.",
+    "searchPlaceholder": "Search articles...",
+    "noResultsFor": "No articles found for \"{query}\".",
+    "noResults": "No articles found.",
+    "englishSection": "Also available in English"
+  },
+  "article": {
+    "back": "Back to Journal",
+    "eyebrow": "GeoWonder Journal",
+    "publishedOn": "Published on {date}",
+    "updatedOn": "Updated {date}",
+    "relatedTitle": "Tours mentioned in this guide",
+    "ctaDefault": "Planning a trip to Georgia?",
+    "ctaText": "Tell us your dates and who is travelling — we will shape a private route around you, with a guide in English, Russian or Georgian.",
+    "whatsappMessage": "Hello! I read your guide \"{title}\" and I'd like to plan a trip.",
+    "whatsappCta": "Message Us on WhatsApp",
+    "formCta": "Contact Form"
+  },
+  "gallery": {
+    "meta": {
+      "title": "Photos of Georgia",
+      "description": "Photos from our private tours across Georgia — the Caucasus mountains, Tbilisi, Kakheti vineyards and the Black Sea coast. Plan your own trip on WhatsApp."
+    },
+    "eyebrow": "GeoWonder",
+    "title": "Photos of Georgia",
+    "intro": "Moments from our private tours across Georgia — from the Caucasus mountains to the Black Sea coast.",
+    "loading": "Loading more...",
+    "end": "You've reached the end of the gallery."
+  },
+  "contact": {
+    "meta": {
+      "title": "Contact Us — WhatsApp 24/7",
+      "description": "Plan a private tour in Georgia: message us on WhatsApp 24/7, call or email. Guides in English, Russian and Georgian. Quotes are free with no obligation."
+    },
+    "eyebrow": "Get In Touch",
+    "title": "Let's Plan Your Journey",
+    "quickText": "We answer on WhatsApp 24/7 — in English, Russian or Georgian.",
+    "whatsappMessage": "Hello! I'd like to ask about a tour in Georgia.",
+    "whatsappMessageTour": "Hello! I'd like to ask about the \"{tour}\" tour.",
+    "whatsappCta": "Message Us on WhatsApp",
+    "imageAlt": "Travellers on a private tour in Georgia",
+    "imageAltTour": "{tour} — private tour in Georgia",
+    "faqEyebrow": "Before You Write",
+    "faqHeading": "Questions people usually have",
+    "form": {
+      "personalizedTitle": "Inquiring about the “{tour}” tour?",
+      "intro": "Tell us a little about your trip and we'll get straight back to you on WhatsApp.",
+      "name": "Your Name",
+      "namePlaceholder": "Jane Doe",
+      "phone": "Phone Number",
+      "phonePlaceholder": "+995 555 123 456",
+      "subject": "What is this about?",
+      "subjectPlaceholder": "Choose a topic…",
+      "subjects": {
+        "booking": "Booking a tour",
+        "custom": "A custom or private tour",
+        "transfer": "Airport transfer or transport",
+        "accommodation": "Accommodation",
+        "group": "Group or corporate trip",
+        "other": "Something else"
+      },
+      "message": "Your Message",
+      "messagePlaceholder": "How many travellers, which dates, and anything you would love to see…",
+      "messageDefaultTour": "Hello! I am interested in the \"{tour}\" tour.",
+      "errors": {
+        "name": "Please tell us your name.",
+        "phoneShort": "Please enter a phone number we can reach you on.",
+        "phoneInvalid": "That does not look like a phone number.",
+        "subject": "Please choose what this is about.",
+        "message": "A little more detail helps us help you."
+      },
+      "submit": "Send on WhatsApp",
+      "reassurance": "Opens WhatsApp with your message ready to send. Prefer to call or email? Details are just below.",
+      "alternatives": "Or reach us directly",
+      "emailSubject": "Inquiry about GeoWonder Tours",
+      "emailSubjectTour": "Inquiry about the \"{tour}\" tour",
+      "confirmation": {
+        "title": "Your message is ready",
+        "text": "WhatsApp should have opened with your message already written. Just press send and we'll reply shortly — usually within a few hours.",
+        "retry": "Didn't open? Tap here",
+        "reset": "Write another message"
+      },
+      "whatsappTemplate": {
+        "greeting": "Hello GeoWonder! My name is {name}.",
+        "about": "About: {subject}",
+        "tour": "Tour: {tour}",
+        "phone": "My number: {phone}"
+      },
+      "whatsappSubjects": {
+        "booking": "Booking a tour",
+        "custom": "A custom or private tour",
+        "transfer": "Airport transfer or transport",
+        "accommodation": "Accommodation",
+        "group": "Group or corporate trip",
+        "other": "Something else"
+      }
+    }
+  },
+  "privacy": {
+    "meta": {
+      "title": "Privacy & Cookie Policy",
+      "description": "How GeoWonder handles your data and which cookies we use. No analytics cookies unless you agree; visits are otherwise only counted anonymously."
+    },
+    "eyebrow": "Legal",
+    "title": "Privacy & Cookie Policy",
+    "lead": "GeoWonder keeps this simple: we collect as little as possible. We set no analytics cookies unless you have told us we may, and without them we only count visits anonymously.",
+    "cookies": {
+      "heading": "Cookies we use",
+      "intro": "A cookie is a small file a website stores in your browser. We group ours into two categories.",
+      "necessaryHeading": "Strictly necessary",
+      "necessaryText": "One entry in your browser's local storage records the cookie choice you made on this site, so we do not have to ask again on every page. It contains only your answer and the date you gave it. This is the only thing we store before you decide, and it is required for the banner to work at all.",
+      "languageText": "If you choose a language with the language switch, we remember it in your browser's local storage and in one small cookie (`gw_locale`), so the site opens in that language next time. They contain only the language code, and nothing is stored unless you choose a language yourself.",
+      "analyticsHeading": "Analytics — optional",
+      "analyticsIntro": "If you accept, we load two measurement tools. Neither is loaded, and neither sets any cookie, unless you have accepted.",
+      "analyticsItems": [
+        "**Google Analytics** — tells us how many people visit, which pages they read, and roughly which country they are in. We have advertising and personalisation features switched off, so this data is not used to target ads at you.",
+        "**Microsoft Clarity** — shows us anonymised, aggregated patterns of how pages are used, such as which sections people scroll to and where they get stuck. It helps us find broken or confusing parts of the site."
+      ]
+    },
+    "anonymous": {
+      "heading": "Anonymous visit counts",
+      "text": "Whatever you choose above, we count page views with **Vercel Web Analytics**, the analytics built into our hosting. It sets no cookies and stores nothing in your browser, it keeps nothing that identifies you, and it cannot recognise you from one day to the next or follow you to other sites. It gives us totals only: how many visits each page had, which site or search engine sent them, and roughly which country and type of device they came from. It may also count taps on our WhatsApp, call and email links, in the same anonymous way."
+    },
+    "information": {
+      "heading": "Information you send us",
+      "paragraphs": [
+        "When you use the contact form, it opens WhatsApp on your own device with a message already written for you. Nothing is submitted to our website or stored on our servers — the message only reaches us once you press send in WhatsApp, and it then lives in that conversation exactly like any other message you send. The same applies if you call or email us instead.",
+        "We use the details you send only to answer your enquiry and arrange your trip. We do not sell them, and we do not add you to any mailing list."
+      ]
+    },
+    "changing": {
+      "heading": "Changing your mind",
+      "text": "You can withdraw your consent at any time, and we will remove the analytics cookies we are able to reach from your browser.",
+      "button": "Change cookie preferences",
+      "note": "You can also clear cookies for this site directly in your browser settings, which removes everything regardless of what you chose here."
+    },
+    "rights": {
+      "heading": "Your rights",
+      "text": "If you are in the EU or UK, you have the right to ask what data we hold about you, to ask us to correct or delete it, and to object to our processing of it. Because we deliberately store so little, this is usually a short conversation. Write to us and we will respond."
+    },
+    "contact": {
+      "heading": "Contact",
+      "text": "Questions about this policy? Reach us through the [contact page](/contact) and we will get back to you."
+    }
+  }
+}

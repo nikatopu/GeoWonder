@@ -1,0 +1,158 @@
+.pageContainer {
+  min-height: calc(100vh - 60px);
+  background-color: var(--background-color);
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: calc(100vh - 60px);
+
+  @media (max-width: 768px) {
+    grid-template-columns: 1fr;
+    min-height: unset;
+  }
+}
+
+.infoPanel {
+  padding: 5rem 5rem 5rem 6%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  @media (max-width: 1024px) {
+    padding: 4rem 3rem;
+  }
+
+  @media (max-width: 768px) {
+    padding: 3rem 1.5rem;
+    text-align: start;
+  }
+}
+
+.eyebrow {
+  display: block;
+  font-family: var(--title-font);
+  font-size: 0.68rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--accent-color);
+  margin-bottom: 1.25rem;
+}
+
+.title {
+  font-family: var(--title-font);
+  color: var(--text-color);
+  font-size: clamp(2.2rem, 4vw, 3rem);
+  letter-spacing: 0.04em;
+  line-height: 1.2;
+  margin-bottom: 1rem;
+}
+
+.intro {
+  font-family: var(--body-font);
+  color: rgba(2, 8, 0, 0.6);
+  font-size: 1.15rem;
+  line-height: 1.8;
+  margin-bottom: 2.5rem;
+}
+
+.personalizedTitle {
+  font-family: var(--title-font);
+  color: var(--primary-color);
+  margin-top: 0;
+  margin-bottom: 1.5rem;
+  font-size: 1.4rem;
+  letter-spacing: 0.04em;
+}
+
+.divider {
+  width: 40px;
+  height: 2px;
+  background: var(--accent-color);
+  margin-bottom: 2rem;
+}
+
+.actionButtons {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+
+  @media (max-width: 768px) {
+    align-items: flex-start;
+  }
+}
+
+.visualPanel {
+  position: relative;
+  width: 100%;
+  background-color: var(--primary-color);
+  overflow: hidden;
+
+  @media (max-width: 768px) {
+    height: 50vh;
+    min-height: 320px;
+  }
+}
+
+/* ─── Direct contact, above the form ─────────────────────────────────────── */
+
+.quickContact {
+  margin-bottom: 2.25rem;
+}
+
+.quickContactText {
+  font-family: var(--body-font);
+  font-size: 1.1rem;
+  color: var(--text-muted);
+  margin: 0 0 1rem;
+}
+
+.quickContactActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.quickWhatsapp,
+.quickCall {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 14px 24px;
+  border-radius: var(--radius-sm);
+  font-family: var(--title-font);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+
+  svg {
+    font-size: 1.2em;
+  }
+
+  &:hover {
+    text-decoration: none;
+  }
+}
+
+.quickWhatsapp {
+  background-color: var(--whatsapp-color);
+  color: var(--whatsapp-text);
+
+  &:hover {
+    background-color: #1fbe5a;
+  }
+}
+
+.quickCall {
+  border: 1px solid var(--primary-color);
+  color: var(--primary-color);
+
+  &:hover {
+    background-color: var(--primary-color-tint);
+  }
+}

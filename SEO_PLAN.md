@@ -105,6 +105,21 @@ Also: in **Bing Webmaster Tools**, use "Import from Google Search Console". It t
 
 ## Progress log
 
+### 2026-12-18: Session 3 (branch `feat/i18n`, not merged or deployed)
+Owner asked for the whole site in English, Georgian, Russian, German and Arabic, with the tour languages (English, Russian, Georgian only) stated on the German and Arabic pages.
+
+**Done in code:**
+- **Routing:** every public page lives in `app/[locale]/`. English keeps its bare URLs (`/tours`); the others are `/ka/…`, `/ru/…`, `/de/…`, `/ar/…`, with the English slugs. `middleware.ts` rewrites bare URLs to `/en/…` internally and 308s `/en/…` back to the bare URL. `<html lang dir>` is now right in the server HTML (Arabic is `dir="rtl"`); `HtmlLang` is gone.
+- **Text:** all interface and page copy is in `messages/<locale>/{common,home,pages,landing,faqs}.json`, typed against English so a missing key fails the build. `npm run check-translations` checks placeholders, link targets and plural forms. Landing and itinerary pages are one route (`app/[locale]/[page]`), configured in `lib/landing.ts`.
+- **Old Russian pages** (`/ru/gid-v-tbilisi` etc.) were replaced by translations of the English pages and 308 to them (`next.config.ts`).
+- **Tours:** new table `tour_translations`. Translations of all 19 tours are in `content/tours/<locale>/*.md`; `npm run tour-translations -- --apply` loads them. Editable per language in the admin tour editor (tabs); photo captions too.
+- **Articles:** new table `article_translations`, written by hand in the admin article editor (tabs per language). Owner chose the hybrid fallback: an untranslated article is listed in that language with an "In English" badge and links to the English article; `/xx/articles/<slug>` without a translation 307s to English. hreflang and the sitemap list only real translations. The same applies to tours added later without a translation.
+- **Language choice:** the header has a globe language menu (native names, no flags; notes that tours run in EN/RU/KA). A choice is saved in localStorage and mirrored to the `gw_locale` cookie. The bare homepage only sends first-time visitors (never bots or internal clicks) to their language: saved choice → browser languages → country (`x-vercel-ip-country`) → English. Deep pages never redirect; they show a small suggestion card instead.
+- **German/Arabic:** a dismissible notice under the header says tours are led only in English, Russian or Georgian; WhatsApp pre-fills and the contact-form message stay in English so the team can read them.
+- hreflang on every page (all five + x-default), localized sitemap with alternates, Open Graph locales, `inLanguage` in schema, fonts for Cyrillic/Georgian/Arabic, RTL-safe CSS (logical properties).
+
+**Before deploying [OWNER]:** `npx prisma db push` (adds the two tables; nothing existing changes), then `npm run tour-translations -- --apply`, then merge and deploy. Have a native speaker review the Georgian (and ideally Arabic) copy.
+
 ### 2026-12-05: Session 2 (committed and pushed to main)
 Context: GA4 showed about 11 users and 0 key events in 30 days. A full market and site analysis is in `reports/Georgia tourism and GeoWonder growth.md` (notes in `research_notes/`, both untracked). Its action plan supersedes §11 for ordering: measurement, then GBP and reviews, then OTAs, partners and Russian marketplaces, then content and ads.
 
@@ -417,12 +432,12 @@ Rules for every article: one clear target query; an answer-first intro (good for
 
 A big growth lever. Russian-speaking travellers (Russia, Kazakhstan, Belarus, Ukraine, Israel, Central Asia, Armenia, Azerbaijan) are a large share of Georgia's visitors, and most local competitors run Russian pages (e.g. Sakhva Travel's `ekskursii-tbilisi`, `gid-v-tbilisi-na-russkom`). Georgian pages serve domestic travellers and the diaspora: lower priority.
 
-- [ ] Architecture: subfolders `/ru/...` and later `/ka/...` via Next.js `app/[locale]/` routing (English stays at the root, no `/en`). Use `hreflang` alternates (`en`, `ru`, `ka`, `x-default` → English), set `<html lang>` per locale, and write a localized sitemap. Re-add `alternates.languages` only once these routes exist.
+- [x] Architecture (Session 3, also `/de` and `/ar`): subfolders `/ru/...` and later `/ka/...` via Next.js `app/[locale]/` routing (English stays at the root, no `/en`). Use `hreflang` alternates (`en`, `ru`, `ka`, `x-default` → English), set `<html lang>` per locale, and write a localized sitemap. Re-add `alternates.languages` only once these routes exist.
 - [ ] **Translate by a human or have a native speaker review**, not raw machine output. Start with: homepage, the top 8 tours, private guide, private driver, airport transfer, contact.
 - [ ] Russian keyword targets: экскурсии по Грузии, экскурсии из Тбилиси, гид в Тбилиси, индивидуальный гид Грузия, Казбеги экскурсия из Тбилиси, трансфер аэропорт Тбилиси.
-- [ ] Localized WhatsApp prefill messages (the team must be able to reply in that language).
+- [x] Localized WhatsApp prefill messages (the team must be able to reply in that language). Session 3: Georgian and Russian pre-fills are translated; German and Arabic stay English.
 - [ ] Localized slugs where natural (e.g. `/ru/ekskursii-tbilisi`).
-- [ ] Only promise languages the team can actually serve.
+- [x] Only promise languages the team can actually serve. Session 3: German and Arabic pages say tours run in English, Russian or Georgian only.
 
 ---
 

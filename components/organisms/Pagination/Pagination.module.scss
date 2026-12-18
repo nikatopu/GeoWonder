@@ -49,3 +49,8 @@
   color: rgba(2, 8, 0, 0.4);
   font-family: var(--body-font);
 }
+
+/* Chevrons point the way the page reads. */
+:global([dir="rtl"]) .directional {
+  transform: scaleX(-1);
+}

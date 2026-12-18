@@ -17,12 +17,15 @@ import { AnimatePresence, motion } from "framer-motion";
 
 type GalleryClientLayoutProps = {
   initialImages: GalleryImage[];
+  /** Status lines in the page's language. */
+  labels: { loading: string; end: string };
 };
 
 const IMAGES_PER_PAGE = 12;
 
 export function GalleryClientLayout({
   initialImages,
+  labels,
 }: GalleryClientLayoutProps) {
   const [images, setImages] = useState(initialImages);
   const [page, setPage] = useState(1);
@@ -112,11 +115,11 @@ export function GalleryClientLayout({
       {/* This is the trigger element for infinite scroll */}
       {hasMore ? (
         <div ref={ref} style={{ textAlign: "center", padding: "2rem" }}>
-          <p>Loading more...</p>
+          <p>{labels.loading}</p>
         </div>
       ) : (
         <div style={{ textAlign: "center", padding: "2rem" }}>
-          <p>You've reached the end of the gallery.</p>
+          <p>{labels.end}</p>
         </div>
       )}
 

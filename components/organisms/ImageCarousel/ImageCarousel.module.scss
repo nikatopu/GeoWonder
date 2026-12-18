@@ -64,11 +64,16 @@
 }
 
 .emblaButtonPrev {
-  left: 1rem;
+  inset-inline-start: 1rem;
 }
 
 .emblaButtonNext {
-  right: 1rem;
+  inset-inline-end: 1rem;
+}
+
+/* Chevrons point the way the slides move, which flips in right-to-left pages. */
+:global([dir="rtl"]) .directional {
+  transform: scaleX(-1);
 }
 
 // Dots navigation
@@ -121,7 +126,7 @@
 .slideInfo {
   position: absolute;
   bottom: 0;
-  left: 0;
+  inset-inline-start: 0;
   padding: 1.5em;
   width: calc(100% - 3em);
   color: #fff;

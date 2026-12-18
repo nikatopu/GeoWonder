@@ -57,7 +57,7 @@
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 3rem;
-  text-align: left;
+  text-align: start;
   margin-top: 3.25rem;
 
   @media (max-width: 768px) {

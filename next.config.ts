@@ -28,6 +28,16 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  async redirects() {
+    // The hand-written Russian pages (Dec 2026) became translations of the
+    // English pages, which share the English slugs under /ru.
+    return [
+      { source: "/ru/gid-v-tbilisi", destination: "/ru/private-tour-guide-tbilisi", permanent: true },
+      { source: "/ru/voditel-v-gruzii", destination: "/ru/private-driver-georgia", permanent: true },
+      { source: "/ru/transfer-aeroport-tbilisi", destination: "/ru/tbilisi-airport-transfer", permanent: true },
+      { source: "/ru/ekskursii-iz-tbilisi", destination: "/ru/day-trips-from-tbilisi", permanent: true },
+    ];
+  },
   async headers() {
     return [
       {

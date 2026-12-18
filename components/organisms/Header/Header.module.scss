@@ -41,6 +41,21 @@
   color: var(--background-color);
 }
 
+/* Nav, language switch and (on mobile) the burger, kept together on the end side. */
+.end {
+  display: flex;
+  align-items: center;
+  gap: 2.5rem;
+
+  @media (min-width: 768px) and (max-width: 1180px) {
+    gap: 1.4rem;
+  }
+
+  @media (max-width: 767px) {
+    gap: 1rem;
+  }
+}
+
 .desktopNav {
   display: none;
   gap: 2.5rem;
@@ -70,7 +85,7 @@
       content: "";
       position: absolute;
       bottom: 0;
-      left: 0;
+      inset-inline-start: 0;
       width: 0;
       height: 1px;
       background: var(--accent-color);
@@ -155,7 +170,7 @@
       content: "";
       position: absolute;
       bottom: 0;
-      left: 0;
+      inset-inline-start: 0;
       width: 0;
       height: 1px;
       background: var(--accent-color);
@@ -176,7 +191,7 @@
 .closeButton {
   position: absolute;
   top: 1.5rem;
-  right: 1.75rem;
+  inset-inline-end: 1.75rem;
   background: transparent;
   border: none;
   font-size: 1.6rem;
@@ -187,21 +202,6 @@
 
   &:hover {
     color: var(--accent-color);
-  }
-}
-
-/* Language switch: same type as the nav, boxed so it reads as a control. */
-.languageLink {
-  padding: 4px 8px !important;
-  border: 1px solid rgba(248, 244, 233, 0.25);
-  border-radius: var(--radius-sm);
-
-  &::after {
-    display: none !important;
-  }
-
-  &:hover {
-    border-color: var(--background-color);
   }
 }
 

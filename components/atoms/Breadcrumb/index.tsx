@@ -9,9 +9,12 @@ type BreadcrumbItem = {
 
 type BreadcrumbProps = {
   items: BreadcrumbItem[];
+  /** Accessible name of the trail, in the page's language. */
+  label?: string;
 };
 
-export default function Breadcrumb({ items }: BreadcrumbProps) {
+/** `url`s are site paths already in the page's language (e.g. "/ka/tours"). */
+export default function Breadcrumb({ items, label = "Breadcrumb" }: BreadcrumbProps) {
   const ldJson = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
@@ -29,7 +32,7 @@ export default function Breadcrumb({ items }: BreadcrumbProps) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(ldJson) }}
       />
-      <nav aria-label="breadcrumb" className={styles.breadcrumb}>
+      <nav aria-label={label} className={styles.breadcrumb}>
         <ol className={styles.list}>
           {items.map((item, index) => (
             <li key={index} className={styles.item}>

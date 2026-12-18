@@ -9,6 +9,9 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faWhatsapp } from "@fortawesome/free-brands-svg-icons";
 import { useAppContext } from "@/lib/AppContext";
 import { whatsappLink } from "@/lib/settings";
+import { localizePath, type Locale } from "@/lib/i18n";
+import { useI18n } from "@/lib/i18n/client";
+import type { HomeMessages } from "@/lib/i18n/messages";
 
 /**
  * A `media` attribute on <source> is only honoured inside <picture>. Inside
@@ -44,8 +47,9 @@ const fadeUp = {
   },
 };
 
-const HeroSection = () => {
+const HeroSection = ({ t, locale }: { t: HomeMessages["hero"]; locale: Locale }) => {
   const { contactPhone } = useAppContext();
+  const { t: common } = useI18n();
   preload(HERO_POSTER, { as: "image", fetchPriority: "high" });
   // Null until mounted, so the server never commits to the wrong file and no
   // video bytes are requested before we know which one to ask for.
@@ -87,43 +91,38 @@ const HeroSection = () => {
           on screen, so hiding it until hydration would hold back LCP. It
           rises in with a CSS animation (transform only) instead.
         */}
-        <h1 className={styles.eyebrow}>
-          Private Tours &amp; Local Guides in Georgia
-        </h1>
+        <h1 className={styles.eyebrow}>{t.heading}</h1>
         <div className={styles.lineWrap}>
           <p className={`${styles.headlinePrimary} ${styles.rise}`}>
-            Georgia is not a country
+            {t.lineOne}
           </p>
         </div>
         <div className={styles.lineWrap}>
           <p
             className={`${styles.headlineSecondary} ${styles.rise} ${styles.riseLate}`}
           >
-            you visit
+            {t.lineTwo}
           </p>
         </div>
 
         <motion.p variants={fadeUp} className={styles.tagline}>
-          It&apos;s an experience you live.
+          {t.tagline}
         </motion.p>
 
         <motion.div variants={fadeUp} className={styles.ctaGroup}>
-          <Button as="a" href="/tours" variant="primary">
-            Begin Your Journey
+          <Button as="a" href={localizePath("/tours", locale)} variant="primary">
+            {t.primaryCta}
           </Button>
           {contactPhone && (
             <a
-              href={whatsappLink(
-                contactPhone,
-                "Hello! I'd like to ask about a tour in Georgia.",
-              )}
+              href={whatsappLink(contactPhone, common.contact.whatsappMessage)}
               target="_blank"
               rel="noopener noreferrer"
               className={styles.whatsappCta}
               data-track="home_hero"
             >
               <FontAwesomeIcon icon={faWhatsapp} />
-              Message us on WhatsApp
+              {t.whatsappCta}
             </a>
           )}
         </motion.div>
@@ -136,7 +135,7 @@ const HeroSection = () => {
         transition={{ delay: 2.4, duration: 1.2 }}
       >
         <div className={styles.scrollLine} />
-        <span className={styles.scrollLabel}>Scroll</span>
+        <span className={styles.scrollLabel}>{t.scroll}</span>
       </motion.div>
     </section>
   );

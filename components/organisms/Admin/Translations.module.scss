@@ -1,0 +1,207 @@
+/* ─── Language tabs ─────────────────────────────────────────────────────── */
+
+.tabsRoot {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.tabList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  border-bottom: 1px solid rgba(2, 8, 0, 0.12);
+}
+
+.tab {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.2rem;
+  min-width: 130px;
+  padding: 0.7rem 1rem 0.8rem;
+  margin-bottom: -1px;
+  border: 1px solid transparent;
+  border-bottom: none;
+  border-radius: 2px 2px 0 0;
+  background: transparent;
+  cursor: pointer;
+  text-align: start;
+  font-family: var(--body-font);
+  color: var(--text-color);
+
+  &:hover {
+    background-color: rgba(55, 94, 65, 0.05);
+  }
+}
+
+.tabActive {
+  background-color: #fff;
+  border-color: rgba(2, 8, 0, 0.12);
+  border-bottom: 1px solid #fff;
+}
+
+.tabLabel {
+  font-size: 1.1rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.tabSublabel {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.state {
+  margin-top: 0.25rem;
+  font-family: var(--title-font);
+  font-size: 0.56rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.state_original {
+  color: var(--text-muted);
+}
+
+.state_translated {
+  color: var(--primary-color);
+}
+
+.state_outdated {
+  color: var(--accent-color-dark);
+}
+
+.state_missing {
+  color: var(--secondary-color);
+}
+
+/* ─── Translation form chrome ───────────────────────────────────────────── */
+
+.intro {
+  margin: 0 0 1.5rem;
+  padding: 1rem 1.25rem;
+  background: rgba(55, 94, 65, 0.05);
+  border-inline-start: 3px solid var(--primary-color);
+  font-family: var(--body-font);
+  font-size: 1rem;
+  line-height: 1.55;
+  color: rgba(2, 8, 0, 0.75);
+
+  a {
+    font-weight: 600;
+  }
+}
+
+.reference {
+  display: block;
+  margin-top: 0.15rem;
+  font-family: var(--body-font);
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  text-transform: none;
+  letter-spacing: normal;
+  font-weight: 400;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
+  margin-top: 0.5rem;
+}
+
+.status {
+  font-family: var(--body-font);
+  font-size: 0.95rem;
+}
+
+.statusOk {
+  color: var(--primary-color);
+}
+
+.statusError {
+  color: var(--secondary-color);
+}
+
+.linkButton {
+  padding: 0;
+  border: none;
+  background: none;
+  font-family: var(--body-font);
+  font-size: 0.95rem;
+  color: var(--primary-color);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: default;
+  }
+}
+
+.danger {
+  color: var(--secondary-color);
+}
+
+.captionRow {
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  gap: 1rem;
+  align-items: start;
+  padding: 1rem 0;
+  border-bottom: 1px solid rgba(2, 8, 0, 0.06);
+
+  img {
+    width: 110px;
+    height: 74px;
+    object-fit: cover;
+    border-radius: 2px;
+  }
+}
+
+.captionFields {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+/* ─── List chips ────────────────────────────────────────────────────────── */
+
+.chips {
+  display: inline-flex;
+  gap: 4px;
+}
+
+.chip {
+  display: inline-block;
+  min-width: 24px;
+  padding: 2px 5px;
+  border-radius: 2px;
+  border: 1px solid transparent;
+  font-family: var(--title-font);
+  font-size: 0.58rem;
+  letter-spacing: 0.06em;
+  text-align: center;
+}
+
+.chip_translated {
+  background-color: var(--primary-color);
+  color: #fff;
+}
+
+.chip_outdated {
+  background-color: var(--accent-color);
+  color: var(--text-color);
+}
+
+.chip_missing {
+  border-color: rgba(2, 8, 0, 0.2);
+  color: rgba(2, 8, 0, 0.4);
+}
+
+.chip_original {
+  border-color: rgba(2, 8, 0, 0.2);
+}

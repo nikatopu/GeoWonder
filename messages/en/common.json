@@ -1,0 +1,120 @@
+{
+  "meta": {
+    "defaultTitle": "GeoWonder | Private Tours & Local Guides in Georgia",
+    "defaultDescription": "Private, fully customizable tours across Georgia with local guides in English, Russian and Georgian. Message us on WhatsApp 24/7 to plan your trip.",
+    "organizationDescription": "Private, fully customizable tours across Georgia with local guides speaking English, Russian and Georgian. Day trips, multi-day journeys, drivers and airport transfers.",
+    "ogImageAlt": "GeoWonder — private tours in Georgia"
+  },
+  "nav": {
+    "label": "Main",
+    "home": "Home",
+    "tours": "Tours",
+    "gallery": "Gallery",
+    "articles": "Articles",
+    "contact": "Contact"
+  },
+  "header": {
+    "menuToggle": "Toggle menu",
+    "menuClose": "Close menu",
+    "whatsapp": "WhatsApp",
+    "mobileWhatsappCta": "Message us on WhatsApp"
+  },
+  "language": {
+    "buttonLabel": "Language: {language}. Choose another language",
+    "menuTitle": "Language",
+    "tourLanguagesNote": "Tours are guided in English, Russian and Georgian.",
+    "notTranslated": "Not translated yet",
+    "suggestion": "This page is also available in English.",
+    "suggestionAction": "View in English",
+    "suggestionDismiss": "No thanks"
+  },
+  "languageNotice": {
+    "text": "Our guides and drivers lead tours in English, Russian and Georgian only. This website is translated to make planning easier.",
+    "dismiss": "Close"
+  },
+  "contact": {
+    "whatsappMessage": "Hello! I'd like to ask about a tour in Georgia.",
+    "whatsappCta": "Message Us on WhatsApp",
+    "stickyWhatsapp": "WhatsApp Us",
+    "stickyCall": "Call",
+    "callAria": "Call GeoWonder on {phone}"
+  },
+  "tourLanguages": {
+    "short": "Guides in English, Russian & Georgian",
+    "sentence": "Our guides and drivers lead tours in English, Russian and Georgian."
+  },
+  "footer": {
+    "tagline": "Private, fully customizable tours across Georgia — with guides in English, Russian and Georgian. We answer on WhatsApp 24/7.",
+    "siteNavLabel": "Site",
+    "servicesNavLabel": "Services",
+    "languagesLabel": "Languages",
+    "links": {
+      "tours": "Tours",
+      "itinerary5": "Georgia in 5 Days",
+      "itinerary7": "Georgia in 7 Days",
+      "itinerary10": "Georgia in 10 Days",
+      "journal": "Journal",
+      "gallery": "Gallery",
+      "contact": "Contact",
+      "guide": "Private Guide in Tbilisi",
+      "driver": "Private Driver",
+      "transfer": "Airport Transfers",
+      "dayTrips": "Day Trips from Tbilisi",
+      "batumi": "Tours from Batumi",
+      "kutaisi": "Tours from Kutaisi",
+      "wine": "Wine Tours"
+    },
+    "rights": "All rights reserved.",
+    "privacy": "Privacy & Cookies",
+    "cookiePreferences": "Cookie Preferences",
+    "reviewCta": "Review us on Google"
+  },
+  "cookieBanner": {
+    "label": "Cookie preferences",
+    "eyebrow": "Cookies",
+    "text": "We set analytics cookies only if you agree. Without them we just count anonymous page visits, with no cookies and nothing that identifies you.",
+    "link": "Read our cookie policy",
+    "decline": "Decline",
+    "turnOff": "Turn Off",
+    "accept": "Accept"
+  },
+  "faq": {
+    "heading": "Frequently Asked Questions",
+    "eyebrow": "Good to Know"
+  },
+  "breadcrumb": {
+    "label": "Breadcrumb",
+    "home": "Home",
+    "tours": "Tours",
+    "journal": "Journal",
+    "gallery": "Gallery"
+  },
+  "cards": {
+    "exploreTour": "Explore This Tour",
+    "readArticle": "Read Article",
+    "inEnglish": "In English",
+    "inEnglishTitle": "Available in English only"
+  },
+  "search": {
+    "clear": "Clear search"
+  },
+  "pagination": {
+    "label": "Pagination",
+    "previous": "Previous page",
+    "next": "Next page",
+    "page": "Page {page}"
+  },
+  "carousel": {
+    "previous": "Previous image",
+    "next": "Next image",
+    "goTo": "Go to image {number}"
+  },
+  "notFound": {
+    "metaTitle": "Page not found",
+    "eyebrow": "Error 404",
+    "title": "This page took a wrong turn",
+    "text": "The page you were looking for does not exist or has moved. Our tours and the homepage are a good place to start again.",
+    "home": "Back to the homepage",
+    "tours": "Browse tours"
+  }
+}

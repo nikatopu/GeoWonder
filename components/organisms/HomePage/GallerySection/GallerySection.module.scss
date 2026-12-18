@@ -82,3 +82,12 @@
     grid-row: span 2;
   }
 }
+
+/* Arrow after the link text; points the other way on right-to-left pages. */
+.arrow {
+  display: inline-block;
+}
+
+:global([dir="rtl"]) .arrow {
+  transform: scaleX(-1);
+}

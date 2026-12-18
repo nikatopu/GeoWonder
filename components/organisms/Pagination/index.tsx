@@ -6,6 +6,8 @@ import {
   faChevronLeft,
   faChevronRight,
 } from "@fortawesome/free-solid-svg-icons";
+import { fmt } from "@/lib/i18n";
+import { useI18n } from "@/lib/i18n/client";
 import styles from "./Pagination.module.scss";
 
 type PaginationProps = {
@@ -95,6 +97,7 @@ const Pagination = ({
   hrefForPage,
   className,
 }: PaginationProps) => {
+  const { t } = useI18n();
   if (totalPages <= 1) return null;
 
   const pageItems = getPageItems(currentPage, totalPages);
@@ -102,7 +105,7 @@ const Pagination = ({
   return (
     <nav
       className={`${styles.pagination} ${className || ""}`}
-      aria-label="Pagination"
+      aria-label={t.pagination.label}
     >
       <PageControl
         hrefForPage={hrefForPage}
@@ -110,10 +113,10 @@ const Pagination = ({
         page={currentPage - 1}
         className={styles.navButton}
         disabled={currentPage === 1}
-        aria-label="Previous page"
+        aria-label={t.pagination.previous}
         rel="prev"
       >
-        <FontAwesomeIcon icon={faChevronLeft} />
+        <FontAwesomeIcon icon={faChevronLeft} className={styles.directional} />
       </PageControl>
 
       {pageItems.map((item, index) =>
@@ -131,7 +134,7 @@ const Pagination = ({
               item === currentPage ? styles.active : ""
             }`}
             aria-current={item === currentPage ? "page" : undefined}
-            aria-label={`Page ${item}`}
+            aria-label={fmt(t.pagination.page, { page: item })}
           >
             {item}
           </PageControl>
@@ -144,10 +147,10 @@ const Pagination = ({
         page={currentPage + 1}
         className={styles.navButton}
         disabled={currentPage === totalPages}
-        aria-label="Next page"
+        aria-label={t.pagination.next}
         rel="next"
       >
-        <FontAwesomeIcon icon={faChevronRight} />
+        <FontAwesomeIcon icon={faChevronRight} className={styles.directional} />
       </PageControl>
     </nav>
   );

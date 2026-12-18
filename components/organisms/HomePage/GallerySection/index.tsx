@@ -3,8 +3,16 @@ import Image from "next/image";
 import Link from "next/link";
 import Title from "@/components/atoms/Title";
 import styles from "./GallerySection.module.scss";
+import { localizePath, type Locale } from "@/lib/i18n";
+import type { HomeMessages } from "@/lib/i18n/messages";
 
-export default async function GallerySection() {
+export default async function GallerySection({
+  t,
+  locale,
+}: {
+  t: HomeMessages["gallery"];
+  locale: Locale;
+}) {
   const images = await prisma.galleryImage.findMany({
     take: 4,
     orderBy: { createdAt: "desc" },
@@ -17,11 +25,11 @@ export default async function GallerySection() {
       <div className={styles.header}>
         <div className={styles.headerText}>
           <div className={styles.accentLine} />
-          <span className={styles.eyebrow}>The Gallery</span>
-          <Title level={2}>Georgia in Frame</Title>
+          <span className={styles.eyebrow}>{t.eyebrow}</span>
+          <Title level={2}>{t.title}</Title>
         </div>
-        <Link href="/gallery" className={styles.softLink}>
-          See the full gallery &#8594;
+        <Link href={localizePath("/gallery", locale)} className={styles.softLink}>
+          {t.seeAll} <span className={styles.arrow} aria-hidden="true">&#8594;</span>
         </Link>
       </div>
 

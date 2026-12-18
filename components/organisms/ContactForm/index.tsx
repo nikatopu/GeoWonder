@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
@@ -12,6 +12,8 @@ import {
 } from "@fortawesome/free-solid-svg-icons";
 import { faWhatsapp } from "@fortawesome/free-brands-svg-icons";
 import { useAppContext } from "@/lib/AppContext";
+import { fmt } from "@/lib/i18n";
+import type { PagesMessages } from "@/lib/i18n/messages";
 import Title from "@/components/atoms/Title";
 import Paragraph from "@/components/atoms/Paragraph";
 import styles from "./ContactForm.module.scss";
@@ -19,33 +21,30 @@ import styles from "./ContactForm.module.scss";
 /** Used until the settings request resolves, so the form is never dead on arrival. */
 const FALLBACK_PHONE = "+995 591 275 008";
 
-const SUBJECTS = [
-  "Booking a tour",
-  "A custom or private tour",
-  "Airport transfer or transport",
-  "Accommodation",
-  "Group or corporate trip",
-  "Something else",
-] as const;
+/** Topic keys; their labels are in messages/<locale>/pages.json → contact.form.subjects. */
+const SUBJECTS = ["booking", "custom", "transfer", "accommodation", "group", "other"] as const;
 
-const contactSchema = z.object({
-  name: z.string().trim().min(2, "Please tell us your name."),
-  phone: z
-    .string()
-    .trim()
-    .min(6, "Please enter a phone number we can reach you on.")
-    .regex(/^[+\d][\d\s()\-]{5,}$/, "That does not look like a phone number."),
-  subject: z.enum(SUBJECTS, "Please choose what this is about."),
-  message: z.string().trim().min(10, "A little more detail helps us help you."),
-});
+function contactSchema(errors: PagesMessages["contact"]["form"]["errors"]) {
+  return z.object({
+    name: z.string().trim().min(2, errors.name),
+    phone: z
+      .string()
+      .trim()
+      .min(6, errors.phoneShort)
+      .regex(/^[+\d][\d\s()\-]{5,}$/, errors.phoneInvalid),
+    subject: z.enum(SUBJECTS, errors.subject),
+    message: z.string().trim().min(10, errors.message),
+  });
+}
 
-type ContactValues = z.infer<typeof contactSchema>;
+type ContactValues = z.infer<ReturnType<typeof contactSchema>>;
 
 type ContactFormProps = {
   tourName?: string;
+  t: PagesMessages["contact"]["form"];
 };
 
-export default function ContactForm({ tourName }: ContactFormProps) {
+export default function ContactForm({ tourName, t }: ContactFormProps) {
   const { contactEmail, contactPhone } = useAppContext();
   const [whatsappUrl, setWhatsappUrl] = useState<string | null>(null);
 
@@ -56,21 +55,21 @@ export default function ContactForm({ tourName }: ContactFormProps) {
     handleSubmit,
     formState: { errors, isSubmitting },
   } = useForm<ContactValues>({
-    resolver: zodResolver(contactSchema),
+    resolver: zodResolver(useMemo(() => contactSchema(t.errors), [t.errors])),
     defaultValues: {
-      message: tourName
-        ? `Hello! I am interested in the "${tourName}" tour.`
-        : "",
+      message: tourName ? fmt(t.messageDefaultTour, { tour: tourName }) : "",
     },
   });
 
+  // Written in a language the team reads (English for German and Arabic pages).
   const buildMessage = (values: ContactValues) => {
+    const template = t.whatsappTemplate;
     const lines = [
-      `Hello GeoWonder! My name is ${values.name}.`,
+      fmt(template.greeting, { name: values.name }),
       "",
-      `About: ${values.subject}`,
-      ...(tourName ? [`Tour: ${tourName}`] : []),
-      `My number: ${values.phone}`,
+      fmt(template.about, { subject: t.whatsappSubjects[values.subject] }),
+      ...(tourName ? [fmt(template.tour, { tour: tourName })] : []),
+      fmt(template.phone, { phone: values.phone }),
       "",
       values.message,
     ];
@@ -109,12 +108,9 @@ export default function ContactForm({ tourName }: ContactFormProps) {
           <FontAwesomeIcon icon={faCheck} />
         </span>
         <Title level={2} className={styles.confirmationTitle}>
-          Your message is ready
+          {t.confirmation.title}
         </Title>
-        <Paragraph className={styles.confirmationText}>
-          WhatsApp should have opened with your message already written. Just
-          press send and we&apos;ll reply shortly — usually within a few hours.
-        </Paragraph>
+        <Paragraph className={styles.confirmationText}>{t.confirmation.text}</Paragraph>
         <a
           href={whatsappUrl}
           target="_blank"
@@ -123,14 +119,14 @@ export default function ContactForm({ tourName }: ContactFormProps) {
           data-track="contact_form_confirmation"
         >
           <FontAwesomeIcon icon={faWhatsapp} />
-          Didn&apos;t open? Tap here
+          {t.confirmation.retry}
         </a>
         <button
           type="button"
           className={styles.resetLink}
           onClick={() => setWhatsappUrl(null)}
         >
-          Write another message
+          {t.confirmation.reset}
         </button>
       </div>
     );
@@ -140,13 +136,10 @@ export default function ContactForm({ tourName }: ContactFormProps) {
     <>
       {tourName && (
         <Title level={2} className={styles.personalizedTitle}>
-          Inquiring about the &ldquo;{tourName}&rdquo; tour?
+          {fmt(t.personalizedTitle, { tour: tourName })}
         </Title>
       )}
-      <Paragraph className={styles.intro}>
-        Tell us a little about your trip and we&apos;ll get straight back to you
-        on WhatsApp.
-      </Paragraph>
+      <Paragraph className={styles.intro}>{t.intro}</Paragraph>
 
       <form
         className={styles.form}
@@ -156,13 +149,13 @@ export default function ContactForm({ tourName }: ContactFormProps) {
         <div className={styles.row}>
           <div className={styles.field}>
             <label htmlFor="name" className={styles.label}>
-              Your Name
+              {t.name}
             </label>
             <input
               id="name"
               type="text"
               autoComplete="name"
-              placeholder="Jane Doe"
+              placeholder={t.namePlaceholder}
               className={styles.input}
               aria-invalid={!!errors.name}
               {...register("name")}
@@ -174,14 +167,15 @@ export default function ContactForm({ tourName }: ContactFormProps) {
 
           <div className={styles.field}>
             <label htmlFor="phone" className={styles.label}>
-              Phone Number
+              {t.phone}
             </label>
             <input
               id="phone"
               type="tel"
               inputMode="tel"
               autoComplete="tel"
-              placeholder="+995 555 123 456"
+              placeholder={t.phonePlaceholder}
+              dir="ltr"
               className={styles.input}
               aria-invalid={!!errors.phone}
               {...register("phone")}
@@ -194,7 +188,7 @@ export default function ContactForm({ tourName }: ContactFormProps) {
 
         <div className={styles.field}>
           <label htmlFor="subject" className={styles.label}>
-            What is this about?
+            {t.subject}
           </label>
           <select
             id="subject"
@@ -204,11 +198,11 @@ export default function ContactForm({ tourName }: ContactFormProps) {
             {...register("subject")}
           >
             <option value="" disabled>
-              Choose a topic…
+              {t.subjectPlaceholder}
             </option>
             {SUBJECTS.map((subject) => (
               <option key={subject} value={subject}>
-                {subject}
+                {t.subjects[subject]}
               </option>
             ))}
           </select>
@@ -219,12 +213,12 @@ export default function ContactForm({ tourName }: ContactFormProps) {
 
         <div className={styles.field}>
           <label htmlFor="message" className={styles.label}>
-            Your Message
+            {t.message}
           </label>
           <textarea
             id="message"
             rows={5}
-            placeholder="How many travellers, which dates, and anything you would love to see…"
+            placeholder={t.messagePlaceholder}
             className={styles.textarea}
             aria-invalid={!!errors.message}
             {...register("message")}
@@ -240,21 +234,19 @@ export default function ContactForm({ tourName }: ContactFormProps) {
           disabled={isSubmitting}
         >
           <FontAwesomeIcon icon={faWhatsapp} />
-          Send on WhatsApp
+          {t.submit}
         </button>
 
-        <span className={styles.reassurance}>
-          Opens WhatsApp with your message ready to send. Prefer to call or
-          email? Details are just below.
-        </span>
+        <span className={styles.reassurance}>{t.reassurance}</span>
       </form>
 
       <div className={styles.alternatives}>
-        <span className={styles.alternativesLabel}>Or reach us directly</span>
+        <span className={styles.alternativesLabel}>{t.alternatives}</span>
         <div className={styles.alternativeLinks}>
           <a
             href={`tel:+${businessNumber}`}
             className={styles.alternativeLink}
+            dir="ltr"
             data-track="contact_form_alternatives"
           >
             <FontAwesomeIcon icon={faPhone} />
@@ -263,9 +255,7 @@ export default function ContactForm({ tourName }: ContactFormProps) {
           {contactEmail && (
             <a
               href={`mailto:${contactEmail}?subject=${encodeURIComponent(
-                tourName
-                  ? `Inquiry about the "${tourName}" tour`
-                  : "Inquiry about GeoWonder Tours",
+                tourName ? fmt(t.emailSubjectTour, { tour: tourName }) : t.emailSubject,
               )}`}
               className={styles.alternativeLink}
               data-track="contact_form_alternatives"

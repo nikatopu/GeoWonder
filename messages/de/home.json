@@ -1,0 +1,85 @@
+{
+  "meta": {
+    "title": "GeoWonder | Privattouren & lokale Guides in Georgien",
+    "description": "Privattouren durch Georgien mit Guides auf Englisch, Russisch oder Georgisch: Tiflis, Kasbegi, Kachetien, Swanetien und mehr. Auf WhatsApp rund um die Uhr."
+  },
+  "hero": {
+    "heading": "Privattouren & lokale Guides in Georgien",
+    "lineOne": "Georgien besucht man",
+    "lineTwo": "nicht einfach",
+    "tagline": "Man erlebt es.",
+    "primaryCta": "Ihre Reise beginnen",
+    "whatsappCta": "Auf WhatsApp schreiben",
+    "scroll": "Scrollen"
+  },
+  "about": {
+    "imageAlt": "Eine wunderschöne georgische Landschaft",
+    "eyebrow": "Unsere Geschichte",
+    "titlePlural": {
+      "one": "{years} Jahr unvergesslicher Reisen",
+      "other": "{years} Jahre unvergesslicher Reisen"
+    },
+    "textPlural": {
+      "one": "Hinter unserem Reisebüro steht {years} Jahr Erfahrung und die Leidenschaft, die Schönheit Georgiens zu zeigen. Mit einem engagierten, professionellen Team gestalten wir unvergessliche Reisen ganz nach Ihren Wünschen, und darauf sind wir stolz. Für uns zählt vor allem, dass Sie sich wohlfühlen, glücklich sind und schöne Erinnerungen mit nach Hause nehmen.",
+      "other": "Hinter unserem Reisebüro stehen {years} Jahre Erfahrung und die Leidenschaft, die Schönheit Georgiens zu zeigen. Mit einem engagierten, professionellen Team gestalten wir unvergessliche Reisen ganz nach Ihren Wünschen, und darauf sind wir stolz. Für uns zählt vor allem, dass Sie sich wohlfühlen, glücklich sind und schöne Erinnerungen mit nach Hause nehmen."
+    },
+    "stats": {
+      "years": "Jahre Erfahrung",
+      "travelers": "Zufriedene Reisende",
+      "customizable": "Individuelle Touren"
+    },
+    "softLink": "Wie entsteht bei uns eine Reiseroute? Sehen Sie sich unsere Touren an"
+  },
+  "featured": {
+    "eyebrow": "Unsere Erlebnisse",
+    "title": "Ausgewählte Reisen",
+    "viewAll": "Alle Touren ansehen"
+  },
+  "services": {
+    "eyebrow": "Unsere Leistungen",
+    "title": "Alles, was Sie brauchen, aus einer Hand.",
+    "text": "Wir kümmern uns um alles, was Sie für eine reibungslose und angenehme Reise brauchen.",
+    "items": [
+      {
+        "title": "Komfortable Fahrzeuge",
+        "description": "Limousinen, Geländewagen, Minivans und Kleinbusse, die für Georgiens Straßen gerüstet sind."
+      },
+      {
+        "title": "Reibungslose Transfers",
+        "description": "Wir organisieren alle Flughafentransfers und Fahrten zwischen den Städten, damit Sie ganz entspannt reisen."
+      },
+      {
+        "title": "Passende Unterkünfte",
+        "description": "Wir buchen Hotels, Gästehäuser oder Apartments, die genau zu Ihnen passen."
+      }
+    ]
+  },
+  "experiences": {
+    "imageAlt": "Eindrucksvolle georgische Landschaft",
+    "eyebrow": "Georgien entdecken",
+    "title": "Erleben Sie das Beste von Georgien",
+    "paragraphs": [
+      "Von majestätischen Bergen, Wasserfällen und Seen bis zu Wanderwegen, Skigebieten und der Schwarzmeerküste. Wer Abenteuer sucht, kann Ziplining, Paragliding, Rafting, Quadfahren, Reiten und Bootsausflüge erleben.",
+      "Für Kultur und Erholung bieten wir Besichtigungstouren zu den bekanntesten Sehenswürdigkeiten, traditionelle Folkloreauftritte und kulinarische Touren mit authentischen georgischen Gerichten. Und natürlich dürfen Verkostungen der weltberühmten georgischen Weine nicht fehlen."
+    ]
+  },
+  "beyond": {
+    "sideLabel": ["Mehr", "als"],
+    "sideLabelAccent": "eine Tour",
+    "eyebrow": "Mehr als Tourismus",
+    "title": "Persönlich geplant, von Anfang bis Ende",
+    "text": "Auf Wunsch organisieren wir auch Leistungen im Bereich Medizintourismus, etwa Zahnbehandlungen und Haartransplantationen in vertrauenswürdigen Kliniken. Was immer Sie sich wünschen: Wir achten auf jedes Detail, damit Ihr Urlaub perfekt wird."
+  },
+  "gallery": {
+    "eyebrow": "Die Galerie",
+    "title": "Georgien im Bild",
+    "seeAll": "Zur ganzen Galerie"
+  },
+  "cta": {
+    "eyebrow": "Gemeinsam planen",
+    "title": "Sagen Sie uns, wohin Sie möchten",
+    "text": "Kein Druck, keine Verpflichtung – einfach eine echte Antwort von jemandem, der die Straßen kennt.",
+    "primary": "Jetzt planen",
+    "whatsapp": "oder schreiben Sie uns auf WhatsApp"
+  }
+}

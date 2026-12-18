@@ -100,7 +100,7 @@
 .scrollIndicator {
   position: absolute;
   bottom: 3rem;
-  right: 7%;
+  inset-inline-end: 7%;
   z-index: 3;
   display: flex;
   flex-direction: column;
@@ -180,4 +180,22 @@
     background-color: #1fbe5a;
     text-decoration: none;
   }
+}
+
+/*
+ * The Georgian and Russian lines run about half as long again as the English
+ * and the Georgian letters are taller, so the headline is set smaller there
+ * to keep it to the two or three lines the design is built around.
+ */
+:global(html[lang="ka"]) .headlinePrimary,
+:global(html[lang="ka"]) .headlineSecondary {
+  font-size: clamp(2rem, 4.4vw, 3.9rem);
+  line-height: 1.15;
+}
+
+:global(html[lang="ru"]) .headlinePrimary,
+:global(html[lang="ru"]) .headlineSecondary,
+:global(html[lang="de"]) .headlinePrimary,
+:global(html[lang="de"]) .headlineSecondary {
+  font-size: clamp(2.4rem, 5.4vw, 4.75rem);
 }

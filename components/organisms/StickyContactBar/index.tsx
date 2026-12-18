@@ -6,13 +6,14 @@ import { faPhone } from "@fortawesome/free-solid-svg-icons";
 import { faWhatsapp } from "@fortawesome/free-brands-svg-icons";
 import { useAppContext } from "@/lib/AppContext";
 import { telLink, whatsappLink } from "@/lib/settings";
-import { UI, localeFromPath } from "@/lib/i18n";
+import { fmt, stripLocale } from "@/lib/i18n";
+import { useI18n } from "@/lib/i18n/client";
 import styles from "./StickyContactBar.module.scss";
 
-/** Routes where the bar is redundant (contact) or out of place (admin). */
+/** Routes where the bar is redundant (contact, in any language) or out of place (admin). */
 export function isContactBarSuppressed(pathname: string): boolean {
   return (
-    pathname === "/contact" ||
+    stripLocale(pathname) === "/contact" ||
     pathname.startsWith("/admin") ||
     pathname.startsWith("/login")
   );
@@ -28,8 +29,8 @@ export function isContactBarSuppressed(pathname: string): boolean {
 export default function StickyContactBar() {
   const { contactPhone } = useAppContext();
   const pathname = usePathname();
-  const locale = localeFromPath(pathname);
-  const ui = UI[locale];
+  const { t } = useI18n();
+  const ui = t.contact;
 
   // Stays visible while the cookie banner is open — the banner lifts itself
   // above the bar, so a first-time visitor is never without a way to reach us.
@@ -38,7 +39,7 @@ export default function StickyContactBar() {
   return (
     <>
       <div className={styles.spacer} aria-hidden="true" />
-      <div className={styles.bar} lang={locale === "en" ? undefined : locale}>
+      <div className={styles.bar}>
         <a
           href={whatsappLink(contactPhone, ui.whatsappMessage)}
           target="_blank"
@@ -53,7 +54,7 @@ export default function StickyContactBar() {
           href={telLink(contactPhone)}
           className={`${styles.action} ${styles.call}`}
           data-track="sticky_bar"
-          aria-label={ui.callAria(contactPhone)}
+          aria-label={fmt(ui.callAria, { phone: contactPhone })}
         >
           <FontAwesomeIcon icon={faPhone} />
           <span>{ui.stickyCall}</span>

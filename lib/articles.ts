@@ -1,4 +1,5 @@
 import { htmlToText, truncate } from "@/lib/seo";
+import { DEFAULT_LOCALE, localizePath, type Locale } from "@/lib/i18n";
 
 /** Pure article helpers. Safe to import from client components — no Prisma here. */
 
@@ -38,6 +39,16 @@ export function articleDescription(article: ArticleLike): string {
 /** Short teaser for article cards. */
 export function articleExcerpt(article: ArticleLike, max = 150): string {
   return truncate(articleDescription(article), max);
+}
+
+/**
+ * Points a translation's site links at its own language: an admin writing
+ * the Russian version can paste "/tours/kazbegi…" and readers land on
+ * "/ru/tours/kazbegi…". English articles are left as written.
+ */
+export function localizeHtmlLinks(html: string, locale: Locale): string {
+  if (locale === DEFAULT_LOCALE) return html;
+  return html.replace(/\bhref="(\/[^"]*)"/gi, (_, path: string) => `href="${localizePath(path, locale)}"`);
 }
 
 /**

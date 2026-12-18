@@ -8,9 +8,13 @@ import Image from "next/image";
 import { motion } from "framer-motion";
 import { useAppContext } from "@/lib/AppContext";
 import { whatsappLink } from "@/lib/settings";
+import { localizePath, type Locale } from "@/lib/i18n";
+import { useI18n } from "@/lib/i18n/client";
+import type { HomeMessages } from "@/lib/i18n/messages";
 
-const CtaSection = () => {
+const CtaSection = ({ t, locale }: { t: HomeMessages["cta"]; locale: Locale }) => {
   const { contactPhone } = useAppContext();
+  const { t: common } = useI18n();
 
   return (
     <section className={styles.section}>
@@ -30,28 +34,22 @@ const CtaSection = () => {
         viewport={{ once: true }}
       >
         <div className={styles.accentLine} />
-        <span className={styles.eyebrow}>Let&apos;s Plan It Together</span>
-        <Heading level={2}>Tell Us Where You Want to Go</Heading>
-        <Paragraph>
-          No pressure, no obligation — just a real reply from someone who
-          knows the roads.
-        </Paragraph>
+        <span className={styles.eyebrow}>{t.eyebrow}</span>
+        <Heading level={2}>{t.title}</Heading>
+        <Paragraph>{t.text}</Paragraph>
         <div className={styles.actions}>
-          <Button as="a" href="/contact" variant="primary">
-            Start Planning
+          <Button as="a" href={localizePath("/contact", locale)} variant="primary">
+            {t.primary}
           </Button>
           {contactPhone && (
             <a
-              href={whatsappLink(
-                contactPhone,
-                "Hello! I'd like to ask about a tour in Georgia."
-              )}
+              href={whatsappLink(contactPhone, common.contact.whatsappMessage)}
               target="_blank"
               rel="noopener noreferrer"
               className={styles.softLink}
               data-track="home_closing_cta"
             >
-              or message us on WhatsApp
+              {t.whatsapp}
             </a>
           )}
         </div>

@@ -9,7 +9,7 @@
 
 .icon {
   position: absolute;
-  left: 1rem;
+  inset-inline-start: 1rem;
   font-size: 0.9rem;
   color: rgba(2, 8, 0, 0.4);
   pointer-events: none;
@@ -44,7 +44,7 @@
 
 .clearButton {
   position: absolute;
-  right: 0.9rem;
+  inset-inline-end: 0.9rem;
   display: flex;
   align-items: center;
   justify-content: center;

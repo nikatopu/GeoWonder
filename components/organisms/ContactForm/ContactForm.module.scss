@@ -91,7 +91,12 @@
   background-repeat: no-repeat;
   background-position: right 15px center;
   background-size: 12px;
-  padding-right: 40px;
+  padding-inline-end: 40px;
+
+  /* The chevron sits on the end side in right-to-left pages too. */
+  :global([dir="rtl"]) & {
+    background-position: left 15px center;
+  }
 
   &:invalid,
   option[value=""] {

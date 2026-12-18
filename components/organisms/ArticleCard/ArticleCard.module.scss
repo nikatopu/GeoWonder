@@ -84,3 +84,35 @@
   aspect-ratio: 16 / 10;
   background-color: var(--background-deep);
 }
+
+/* Right-to-left pages: the arrow points, and nudges, the other way. */
+:global([dir="rtl"]) .readMore::after {
+  transform: scaleX(-1);
+}
+
+:global([dir="rtl"]) .card:hover .readMore::after {
+  transform: scaleX(-1) translateX(5px);
+}
+
+/* Shown on articles not translated into the page's language yet. */
+.languageBadge {
+  position: absolute;
+  top: 0.85rem;
+  inset-inline-start: 0.85rem;
+  z-index: 1;
+  padding: 4px 9px;
+  border-radius: var(--radius-sm);
+  background-color: rgba(20, 23, 15, 0.78);
+  color: var(--background-color);
+  font-family: var(--title-font);
+  font-size: 0.6rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* Without a photo the badge sits in the text column instead. */
+.inlineBadge {
+  position: static;
+  align-self: flex-start;
+  margin-bottom: 0.75rem;
+}
