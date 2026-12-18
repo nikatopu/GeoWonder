@@ -17,7 +17,7 @@ import Paragraph from "@/components/atoms/Paragraph";
 import styles from "./ContactForm.module.scss";
 
 /** Used until the settings request resolves, so the form is never dead on arrival. */
-const FALLBACK_PHONE = "+995 598 420 242";
+const FALLBACK_PHONE = "+995 591 275 008";
 
 const SUBJECTS = [
   "Booking a tour",
@@ -79,7 +79,7 @@ export default function ContactForm({ tourName }: ContactFormProps) {
 
   const onSubmit = (values: ContactValues) => {
     const url = `https://wa.me/${businessNumber}?text=${encodeURIComponent(
-      buildMessage(values)
+      buildMessage(values),
     )}`;
 
     setWhatsappUrl(url);
@@ -265,7 +265,7 @@ export default function ContactForm({ tourName }: ContactFormProps) {
               href={`mailto:${contactEmail}?subject=${encodeURIComponent(
                 tourName
                   ? `Inquiry about the "${tourName}" tour`
-                  : "Inquiry about GeoWonder Tours"
+                  : "Inquiry about GeoWonder Tours",
               )}`}
               className={styles.alternativeLink}
               data-track="contact_form_alternatives"
