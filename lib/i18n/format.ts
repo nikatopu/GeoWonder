@@ -21,11 +21,19 @@ export function plural(
   return fmt(forms[category] ?? forms.other, values);
 }
 
-/** "18 December 2026" in the page's language. */
+/**
+ * "18 December 2026" in the page's language. Call it on the server only and
+ * pass the text to client components: browsers do not all carry every
+ * language's date names (Chrome has none for Georgian and falls back to
+ * English), so a date formatted again in the browser can differ from the
+ * server's and break hydration. In UTC, so the day never depends on where
+ * the code runs.
+ */
 export function formatDate(date: Date | string, locale: Locale): string {
   return new Date(date).toLocaleDateString(LOCALE_INFO[locale].intl, {
     year: "numeric",
     month: "long",
     day: "numeric",
+    timeZone: "UTC",
   });
 }

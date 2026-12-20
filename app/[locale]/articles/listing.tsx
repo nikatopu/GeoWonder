@@ -12,7 +12,14 @@ import {
   isOwnImage,
 } from "@/lib/articles";
 import { buildMetadata, htmlToText } from "@/lib/seo";
-import { DEFAULT_LOCALE, fmt, isLocale, localizePath, type Locale } from "@/lib/i18n";
+import {
+  DEFAULT_LOCALE,
+  fmt,
+  formatDate,
+  isLocale,
+  localizePath,
+  type Locale,
+} from "@/lib/i18n";
 import { getMessages } from "@/lib/i18n/messages";
 import styles from "./Articles.module.scss";
 
@@ -74,12 +81,15 @@ export async function ArticlesListing({ locale: param, page }: { locale: string;
           }
         : firstImageInHtml(content);
 
+      const createdAt = translation?.createdAt ?? article.createdAt;
+
       return {
         id: article.id,
         slug: article.slug,
         href: localizePath(`/articles/${article.slug}`, translation ? locale : DEFAULT_LOCALE),
         title: translation?.title ?? article.title,
-        createdAt: (translation?.createdAt ?? article.createdAt).toISOString(),
+        createdAt: createdAt.toISOString(),
+        dateLabel: formatDate(createdAt, locale),
         excerpt: articleExcerpt({
           title: translation?.title ?? article.title,
           content,

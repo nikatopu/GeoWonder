@@ -5,7 +5,6 @@ import Link from "next/link";
 import Title from "@/components/atoms/Title";
 import Paragraph from "@/components/atoms/Paragraph";
 import styles from "./ArticleCard.module.scss";
-import { formatDate } from "@/lib/i18n";
 import { useI18n } from "@/lib/i18n/client";
 import { motion } from "framer-motion";
 
@@ -16,6 +15,8 @@ export type ArticleSummary = {
   href: string;
   title: string;
   createdAt: string;
+  /** createdAt as text in the page's language, made on the server (see formatDate). */
+  dateLabel: string;
   excerpt: string;
   image: { src: string; alt: string } | null;
   /** No translation in the page's language: the card links to the English article. */
@@ -28,7 +29,7 @@ type ArticleCardProps = {
 };
 
 const ArticleCard = ({ article, delay = 0 }: ArticleCardProps) => {
-  const { locale, t } = useI18n();
+  const { t } = useI18n();
   const lang = article.inEnglish ? "en" : undefined;
   const badge = article.inEnglish && (
     <span
@@ -63,7 +64,7 @@ const ArticleCard = ({ article, delay = 0 }: ArticleCardProps) => {
         <div className={styles.content}>
           {!article.image && badge}
           <p className={styles.date}>
-            <time dateTime={article.createdAt}>{formatDate(article.createdAt, locale)}</time>
+            <time dateTime={article.createdAt}>{article.dateLabel}</time>
           </p>
           <Title level={3} className={styles.title} lang={lang}>
             {article.title}
