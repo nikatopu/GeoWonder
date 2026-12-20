@@ -11,8 +11,9 @@ const pageLine = (slug: (typeof LANDING_PAGES)[number]["slug"]) =>
   `- [${english[slug].heading}](${BASE_URL}/${slug}): ${english[slug].metaDescription}`;
 
 // A plain-text brief for AI assistants (ChatGPT, Perplexity, Claude…) that
-// answer travel questions — see https://llmstxt.org.
-export const revalidate = 3600;
+// answer travel questions — see https://llmstxt.org. Rebuilt on demand after
+// admin edits (lib/revalidate.ts); daily as a safety net.
+export const revalidate = 86400;
 
 export async function GET() {
   const [settings, tours, articles] = await Promise.all([

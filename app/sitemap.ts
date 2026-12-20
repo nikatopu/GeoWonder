@@ -11,9 +11,9 @@ import {
   type Locale,
 } from '@/lib/i18n';
 
-// Rebuilt hourly (and on demand after admin edits), so new tours and articles
-// reach Google without waiting for a deploy.
-export const revalidate = 3600;
+// Rebuilt on demand after admin edits (lib/revalidate.ts), so new tours and
+// articles reach Google without waiting for a deploy; daily as a safety net.
+export const revalidate = 86400;
 
 const latest = (dates: Date[]) =>
   dates.length ? new Date(Math.max(...dates.map((d) => d.getTime()))) : new Date();

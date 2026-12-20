@@ -31,7 +31,8 @@ import FAQ from "@/components/organisms/FAQ";
 import TourCard from "@/components/organisms/TourCard";
 import styles from "./Tour.module.scss";
 
-export const revalidate = 300;
+// Admin saves refresh it at once (lib/revalidate.ts); see the layout.
+export const revalidate = 86400;
 
 // Slugs not prerendered still render: previous slugs 301 to the current one,
 // and a language without a translation redirects to the English page.

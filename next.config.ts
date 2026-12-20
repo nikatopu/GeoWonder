@@ -13,6 +13,22 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   images: {
+    // Every photo URL is immutable (Vercel Blob adds a random suffix to each
+    // upload), so an optimised copy can be kept for 31 days instead of being
+    // re-made a minute after it was cached (Next's default).
+    minimumCacheTTL: 2678400,
+    // WebP only (the default, made explicit): AVIF would double the variants.
+    formats: ["image/webp"],
+    // Next's defaults minus 3840, which only 4K-wide screens ask for; they get
+    // the 2048 copy instead.
+    deviceSizes: [640, 750, 828, 1080, 1200, 1920, 2048],
+    // Public images all have `sizes` or a width of 420+, so smaller widths are
+    // never requested; 256 and 384 still serve the 33vw cards (and the admin
+    // thumbnails, which get the 256 copy).
+    imageSizes: [256, 384],
+    // The only quality the site uses (the default). Others are refused rather
+    // than optimised, so the image URL cannot be varied into new copies.
+    qualities: [75],
     remotePatterns: [
       {
         protocol: "https",

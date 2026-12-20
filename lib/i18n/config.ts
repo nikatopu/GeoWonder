@@ -67,6 +67,21 @@ export function stripLocale(pathname: string): string {
   return rest === "" ? "/" : rest;
 }
 
+/**
+ * Pages 2+ of the journal (/articles?page=N) are prerendered at this internal
+ * path, /<locale>/articles/pages/N, and middleware.ts serves them under their
+ * public URL. It is never a public address itself.
+ */
+export const ARTICLE_PAGES_PATH = "/articles/pages/";
+
+/**
+ * A locale-less path as visitors see it. During prerendering the pathname is
+ * the internal one, so client code that builds links from it maps it back.
+ */
+export function publicPath(bare: string): string {
+  return bare.startsWith(ARTICLE_PAGES_PATH) ? "/articles" : bare;
+}
+
 const UNLOCALIZED = /^\/(api|admin|login|_next|_vercel)(\/|$)/;
 
 /**

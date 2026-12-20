@@ -2,12 +2,14 @@
 import { NextRequest, NextResponse } from "next/server";
 import { jwtVerify } from "jose";
 import {
+  ARTICLE_PAGES_PATH,
   COUNTRY_LOCALE,
   DEFAULT_LOCALE,
   LOCALE_COOKIE,
   isLocale,
   localeFromLanguageList,
   parseAcceptLanguage,
+  stripLocale,
   type Locale,
 } from "@/lib/i18n/config";
 
@@ -100,6 +102,23 @@ function preferredLocale(req: NextRequest): Locale {
 }
 
 /**
+ * The journal's pages 2+ are prerendered at an internal path, because a page
+ * that reads ?page= renders on every request. /articles?page=N is served
+ * from /<locale>/articles/pages/N; the internal path asked for directly goes
+ * to /<locale>/articles/pages/0, which is not a page, so it 404s as it
+ * always has. Returns the path to rewrite to, if any.
+ */
+function articlePagesRewrite(req: NextRequest, locale: Locale, bare: string): string | null {
+  if (bare === "/articles") {
+    // Parsed exactly as the page used to parse it: "2abc" is page 2, junk is page 1.
+    const page = Number.parseInt(req.nextUrl.searchParams.get("page") ?? "1", 10);
+    return Number.isFinite(page) && page > 1 ? `/${locale}${ARTICLE_PAGES_PATH}${page}` : null;
+  }
+  if (bare.startsWith(ARTICLE_PAGES_PATH)) return `/${locale}${ARTICLE_PAGES_PATH}0`;
+  return null;
+}
+
+/**
  * Public site routing. English has no prefix (/tours) and every other
  * language does (/ka/tours). Pages are all rendered by app/[locale]/…, so:
  *  - /ka/…, /ru/…, /de/…, /ar/… pass straight through;
@@ -117,7 +136,19 @@ function localeRouting(req: NextRequest): NextResponse {
     return NextResponse.redirect(url, 308);
   }
 
-  if (isLocale(first)) return NextResponse.next();
+  const prefixed = isLocale(first);
+  const internal = articlePagesRewrite(
+    req,
+    prefixed ? first : DEFAULT_LOCALE,
+    prefixed ? stripLocale(pathname) : pathname
+  );
+  if (internal) {
+    const url = req.nextUrl.clone();
+    url.pathname = internal;
+    return NextResponse.rewrite(url);
+  }
+
+  if (prefixed) return NextResponse.next();
 
   if (pathname === "/" && isFreshVisit(req)) {
     const locale = preferredLocale(req);

@@ -8,7 +8,8 @@ import { LOCALES, isLocale } from "@/lib/i18n";
  * /ka/private-driver-georgia, … The slugs are listed in lib/landing.ts and
  * nothing else is accepted here, so unknown one-segment URLs are a 404.
  */
-export const revalidate = 300;
+// Admin saves refresh it at once (lib/revalidate.ts); see the layout.
+export const revalidate = 86400;
 export const dynamicParams = false;
 
 type PageProps = { params: Promise<{ locale: string; page: string }> };

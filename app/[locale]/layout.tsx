@@ -111,7 +111,13 @@ type LayoutProps = {
 
 // Keeps the settings query on an ISR schedule so pages stay statically
 // rendered instead of going dynamic just to read a phone number.
-export const revalidate = 3600;
+//
+// Every admin save already revalidates the whole site at once (refreshSite in
+// lib/revalidate.ts), so this timer is only a safety net for database changes
+// made outside the admin (scripts/). It is long on purpose: each expiry means
+// a server render, and crawlers would trigger one on nearly every visit.
+// The shortest revalidate on a route wins, so no page below can go lower.
+export const revalidate = 86400;
 
 // The five languages are prerendered. Anything else under /xx/ reaches the
 // isLocale check below and 404s. (No `dynamicParams = false` here: it would

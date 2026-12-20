@@ -1,21 +1,25 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { buildMetadata } from "@/lib/seo";
-import Image from "next/image";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faPhone } from "@fortawesome/free-solid-svg-icons";
-import { faWhatsapp } from "@fortawesome/free-brands-svg-icons";
 import Title from "@/components/atoms/Title";
-import { getSettings, telLink, whatsappLink } from "@/lib/settings";
-import ContactForm from "@/components/organisms/ContactForm";
+import { getSettings, telLink } from "@/lib/settings";
 import FAQ from "@/components/organisms/FAQ";
-import { fmt, isLocale } from "@/lib/i18n";
+import { isLocale } from "@/lib/i18n";
 import { getMessages } from "@/lib/i18n/messages";
+import { EnquiryContactForm, EnquiryImage, EnquiryWhatsappLink } from "./TourEnquiry";
 import styles from "./Contact.module.scss";
+
+// Prerendered: the ?tour= and ?image= a tour page's enquiry link adds are
+// read in the browser by ./TourEnquiry.tsx, not here.
+export const revalidate = 86400;
+
+const DEFAULT_IMAGE =
+  "https://rbucnusnulj41l89.public.blob.vercel-storage.com/WhatsApp%20Image%202025-07-27%20at%2016.35.27.jpeg";
 
 type ContactPageProps = {
   params: Promise<{ locale: string }>;
-  searchParams: Promise<{ tour?: string; image?: string }>;
 };
 
 export async function generateMetadata({ params }: ContactPageProps): Promise<Metadata> {
@@ -31,19 +35,11 @@ export async function generateMetadata({ params }: ContactPageProps): Promise<Me
   });
 }
 
-export default async function ContactPage({ params, searchParams }: ContactPageProps) {
-  const [{ locale }, resolvedSearchParams, settings] = await Promise.all([
-    params,
-    searchParams,
-    getSettings(),
-  ]);
+export default async function ContactPage({ params }: ContactPageProps) {
+  const [{ locale }, settings] = await Promise.all([params, getSettings()]);
   if (!isLocale(locale)) notFound();
   const { pages, faqs } = getMessages(locale);
   const t = pages.contact;
-  const tourName = resolvedSearchParams?.tour;
-  const tourImage =
-    resolvedSearchParams?.image ||
-    "https://rbucnusnulj41l89.public.blob.vercel-storage.com/WhatsApp%20Image%202025-07-27%20at%2016.35.27.jpeg";
 
   return (
     <div className={styles.pageContainer}>
@@ -58,22 +54,14 @@ export default async function ContactPage({ params, searchParams }: ContactPageP
           <div className={styles.quickContact}>
             <p className={styles.quickContactText}>{t.quickText}</p>
             <div className={styles.quickContactActions}>
-              <a
-                href={whatsappLink(
-                  settings.contactPhone,
-                  tourName
-                    ? fmt(t.whatsappMessageTour, { tour: tourName })
-                    : t.whatsappMessage
-                )}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={styles.quickWhatsapp}
-                data-track="contact_page_top"
-                data-track-tour={tourName}
-              >
-                <FontAwesomeIcon icon={faWhatsapp} />
-                {t.whatsappCta}
-              </a>
+              <EnquiryWhatsappLink
+                phone={settings.contactPhone}
+                t={{
+                  whatsappMessage: t.whatsappMessage,
+                  whatsappMessageTour: t.whatsappMessageTour,
+                  whatsappCta: t.whatsappCta,
+                }}
+              />
               <a
                 href={telLink(settings.contactPhone)}
                 className={styles.quickCall}
@@ -85,15 +73,12 @@ export default async function ContactPage({ params, searchParams }: ContactPageP
               </a>
             </div>
           </div>
-          <ContactForm tourName={tourName} t={t.form} />
+          <EnquiryContactForm t={t.form} />
         </div>
         <div className={styles.visualPanel}>
-          <Image
-            src={tourImage}
-            alt={tourName ? fmt(t.imageAltTour, { tour: tourName }) : t.imageAlt}
-            fill
-            sizes="(max-width: 768px) 100vw, 50vw"
-            style={{ objectFit: "cover" }}
+          <EnquiryImage
+            defaultImage={DEFAULT_IMAGE}
+            t={{ imageAlt: t.imageAlt, imageAltTour: t.imageAltTour }}
           />
         </div>
       </div>

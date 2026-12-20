@@ -88,7 +88,7 @@ async function main() {
 
   console.log(
     apply
-      ? "\nApplied. Pages refresh within 5 minutes (or redeploy to refresh at once)."
+      ? "\nApplied. Pages refresh within a day, or at once on the next admin save or redeploy."
       : "\nDry run only — nothing written. Add --apply to write these changes."
   );
 }

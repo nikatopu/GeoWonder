@@ -34,8 +34,9 @@ import { fmtRich } from "@/lib/i18n/rich";
 import { PageAlternates } from "@/lib/i18n/client";
 import styles from "./Article.module.scss";
 
-// Without this an edited article would stay stale until the next deploy.
-export const revalidate = 300;
+// Admin saves refresh it at once (lib/revalidate.ts); this is the safety net
+// for edits made outside the admin. See the layout.
+export const revalidate = 86400;
 
 // Slugs not prerendered still render: previous slugs 301 to the current one,
 // and a language without a translation redirects to the English page.

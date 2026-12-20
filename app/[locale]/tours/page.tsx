@@ -9,7 +9,8 @@ import { ORGANIZATION_ID, absoluteUrl, buildMetadata } from "@/lib/seo";
 import { isLocale, localizePath, type Locale } from "@/lib/i18n";
 import { getMessages } from "@/lib/i18n/messages";
 
-export const revalidate = 300;
+// Admin saves refresh it at once (lib/revalidate.ts); see the layout.
+export const revalidate = 86400;
 
 type PageProps = { params: Promise<{ locale: string }> };
 

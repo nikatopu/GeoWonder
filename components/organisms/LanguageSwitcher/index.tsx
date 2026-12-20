@@ -14,6 +14,7 @@ import {
   LOCALE_INFO,
   fmt,
   localizePath,
+  publicPath,
   stripLocale,
   type Locale,
 } from "@/lib/i18n";
@@ -45,7 +46,7 @@ export function useLanguageLinks(): LanguageLink[] {
   const pathname = usePathname() ?? "/";
 
   return useMemo(() => {
-    const base = stripLocale(pathname);
+    const base = publicPath(stripLocale(pathname));
     return LOCALES.map((target) => {
       const declared = pageAlternates?.[target];
       const available = pageAlternates ? Boolean(declared) : true;
