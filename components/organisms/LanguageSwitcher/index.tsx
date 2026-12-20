@@ -60,17 +60,6 @@ export function useLanguageLinks(): LanguageLink[] {
   }, [locale, pageAlternates, pathname]);
 }
 
-/** "Georgian" in the page's language ("грузинский" on a Russian page). */
-function languageNameIn(locale: Locale, target: Locale): string {
-  try {
-    const name = new Intl.DisplayNames([LOCALE_INFO[locale].intl], { type: "language" }).of(target);
-    if (name) return name.charAt(0).toLocaleUpperCase(locale) + name.slice(1);
-  } catch {
-    // Older browsers: fall through to the English name.
-  }
-  return LOCALE_INFO[target].englishName;
-}
-
 type LanguageSwitcherProps = {
   /** "header": globe button with a dropdown. "menu": a list for the mobile menu. */
   variant?: "header" | "menu";
@@ -153,7 +142,9 @@ export default function LanguageSwitcher({ variant = "header", onNavigate }: Lan
             {info.nativeName}
           </span>
           {link.locale !== locale && (
-            <span className={styles.translated}>{languageNameIn(locale, link.locale)}</span>
+            // "Georgian" in the page's language, from the messages: browsers
+            // lack some languages' names (Chrome has none in Georgian).
+            <span className={styles.translated}>{t.language.names[link.locale]}</span>
           )}
         </span>
         {link.current ? (

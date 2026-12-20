@@ -24,6 +24,13 @@
     "menuTitle": "Language",
     "tourLanguagesNote": "Tours are guided in English, Russian and Georgian.",
     "notTranslated": "Not translated yet",
+    "names": {
+      "en": "English",
+      "ka": "Georgian",
+      "ru": "Russian",
+      "de": "German",
+      "ar": "Arabic"
+    },
     "suggestion": "This page is also available in English.",
     "suggestionAction": "View in English",
     "suggestionDismiss": "No thanks"

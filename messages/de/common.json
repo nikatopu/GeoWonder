@@ -24,6 +24,13 @@
     "menuTitle": "Sprache",
     "tourLanguagesNote": "Touren werden nur auf Englisch, Russisch oder Georgisch geführt, nicht auf Deutsch.",
     "notTranslated": "Noch nicht übersetzt",
+    "names": {
+      "en": "Englisch",
+      "ka": "Georgisch",
+      "ru": "Russisch",
+      "de": "Deutsch",
+      "ar": "Arabisch"
+    },
     "suggestion": "Diese Seite gibt es auch auf Deutsch.",
     "suggestionAction": "Auf Deutsch ansehen",
     "suggestionDismiss": "Nein, danke"
